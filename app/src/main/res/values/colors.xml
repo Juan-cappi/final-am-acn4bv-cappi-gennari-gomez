@@ -1,5 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="rojo_principal">#C8102E</color>
+    <color name="rojo_oscuro">#8C0B20</color>
+    <color name="negro">#1A1A1A</color>
+    <color name="blanco">#FFFFFF</color>
+
+    <!-- Fondos -->
+    <color name="fondo_pantalla">#FFFFFF</color>
+    <color name="fondo_tarjeta">#FFFFFF</color>
+    <color name="fondo_gris_claro">#F5F5F5</color>
+
+    <!-- Textos -->
+    <color name="texto_principal">#1A1A1A</color>
+    <color name="texto_secundario">#757575</color>
+
+    <!-- Bordes -->
+    <color name="borde_gris">#E0E0E0</color>
 </resources>

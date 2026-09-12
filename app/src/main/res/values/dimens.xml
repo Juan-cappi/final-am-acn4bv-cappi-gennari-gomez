@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="padding_screen">16dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="search_bar_height">48dp</dimen>
+    <dimen name="category_icon_size">48dp</dimen>
+    <dimen name="category_item_width">70dp</dimen>
+    <dimen name="text_size_small">10sp</dimen>
+</resources>
