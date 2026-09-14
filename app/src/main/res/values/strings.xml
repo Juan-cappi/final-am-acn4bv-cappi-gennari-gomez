@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- INICIO -->
     <string name="app_name">JSJ Ferretería</string>
     <string name="hint_buscar">Buscar productos, marcas...</string>
+    <!--CARRUSEL-->
     <string name="categoria_herramientas">Herramientas</string>
     <string name="categoria_construccion">Construcción</string>
     <string name="categoria_pintura">Pintura</string>
     <string name="categoria_fijaciones">Fijaciones</string>
+    <string name="categoria_sanitarios">Sanitarios</string>
+
+    <!-- LOGIN -->
+    <string name="titulo_login">Ingrese Sesion</string>
+    <string name="lbl_usuario">Usuario</string>
+    <string name="txt_usuario">Ingrese Usuario</string>
+    <string name="lbl_password">Constraseña</string>
+    <string name="txt_password">Ingrese Contraseña</string>
+    <string name="btn_ingresar">Ingresar</string>
+    <string name="lbl_crear_cuenta">No tienes cuenta?, Registrate</string>
+
+    <!-- REGISTRO -->
+    <!--TUTURURURU-->
 </resources>
