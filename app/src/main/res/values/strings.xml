@@ -9,7 +9,6 @@
     <string name="categoria_pintura">Pintura</string>
     <string name="categoria_fijaciones">Fijaciones</string>
     <string name="categoria_sanitarios">Sanitarios</string>
-
     <!-- LOGIN -->
     <string name="titulo_login">Ingrese Sesion</string>
     <string name="lbl_usuario">Usuario</string>
@@ -19,6 +18,7 @@
     <string name="btn_ingresar">Ingresar</string>
     <string name="lbl_crear_cuenta">No tienes cuenta?, Registrate</string>
 
+
     <!-- REGISTRO -->
-    <!--TUTURURURU-->
+    <!---->
 </resources>
