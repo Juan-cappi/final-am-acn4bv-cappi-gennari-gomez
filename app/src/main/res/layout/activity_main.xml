@@ -92,7 +92,7 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@color/fondo_gris_claro"
+                    android:background="@drawable/clipart28467"
                     android:contentDescription="@string/categoria_herramientas" />
 
                 <TextView
@@ -112,7 +112,7 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@color/fondo_gris_claro"
+                    android:background="@drawable/clipart605076"
                     android:contentDescription="@string/categoria_sanitarios" />
 
                 <TextView
@@ -132,7 +132,7 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@color/fondo_gris_claro"
+                    android:background="@drawable/clipart21054"
                     android:contentDescription="@string/categoria_construccion" />
 
                 <TextView
@@ -152,7 +152,7 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@color/fondo_gris_claro"
+                    android:background="@drawable/clipart335467"
                     android:contentDescription="@string/categoria_pintura" />
 
                 <TextView
@@ -172,7 +172,7 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@color/fondo_gris_claro"
+                    android:background="@drawable/clipart4165269"
                     android:contentDescription="@string/categoria_fijaciones" />
 
                 <TextView
