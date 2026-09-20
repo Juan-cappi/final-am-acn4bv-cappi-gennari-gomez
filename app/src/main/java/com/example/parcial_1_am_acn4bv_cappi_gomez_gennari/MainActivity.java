@@ -1,14 +1,28 @@
 package com.example.parcial_1_am_acn4bv_cappi_gomez_gennari;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 public class MainActivity extends AppCompatActivity {
+
+    private LinearLayout llProductos;
+    private final List<Producto> productos = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -20,5 +34,72 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        llProductos = findViewById(R.id.llProductos);
+        cargarProductos();
+        mostrarProductos();
+    }
+
+    // Lista de productos. Para agregar uno, se suma una línea acá.
+    private void cargarProductos() {
+        productos.add(new Producto("Martillo carpintero", "Herramientas", 8500));
+        productos.add(new Producto("Taladro percutor 750W", "Herramientas", 68000));
+        productos.add(new Producto("Cemento 50 kg", "Construcción", 9200));
+        productos.add(new Producto("Látex interior 20 L", "Pintura", 54000));
+        productos.add(new Producto("Caja de tornillos x100", "Fijaciones", 3200));
+        productos.add(new Producto("Grifería mezcladora", "Sanitarios", 41000));
+    }
+
+    // Recorre la lista y agrega una tarjeta por producto (elemento dinámico).
+    private void mostrarProductos() {
+        for (Producto p : productos) {
+            llProductos.addView(crearTarjeta(p));
+        }
+    }
+
+    private LinearLayout crearTarjeta(Producto p) {
+        int espacio = getResources().getDimensionPixelSize(R.dimen.spacing_medium);
+
+        LinearLayout tarjeta = new LinearLayout(this);
+        tarjeta.setOrientation(LinearLayout.VERTICAL);
+        tarjeta.setBackgroundColor(ContextCompat.getColor(this, R.color.fondo_gris_claro));
+        tarjeta.setPadding(espacio, espacio, espacio, espacio);
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.setMargins(0, 0, 0, espacio);
+        tarjeta.setLayoutParams(params);
+
+        TextView tvNombre = new TextView(this);
+        tvNombre.setText(p.getNombre());
+        tvNombre.setTextSize(16);
+        tvNombre.setTextColor(ContextCompat.getColor(this, R.color.negro));
+
+        TextView tvCategoria = new TextView(this);
+        tvCategoria.setText(p.getCategoria());
+        tvCategoria.setTextColor(ContextCompat.getColor(this, R.color.texto_secundario));
+
+        TextView tvPrecio = new TextView(this);
+        tvPrecio.setText(String.format(new Locale("es", "AR"), "$ %,.2f", p.getPrecio()));
+        tvPrecio.setTextSize(18);
+        tvPrecio.setTextColor(ContextCompat.getColor(this, R.color.rojo_principal));
+
+        Button btnAgregar = new Button(this);
+        btnAgregar.setText("Agregar");
+        btnAgregar.setTextColor(ContextCompat.getColor(this, R.color.blanco));
+        btnAgregar.setBackgroundTintList(ColorStateList.valueOf(
+                ContextCompat.getColor(this, R.color.rojo_principal)));
+
+        // Evento: click en el botón
+        btnAgregar.setOnClickListener(v ->
+                Toast.makeText(this, p.getNombre() + " agregado al carrito", Toast.LENGTH_SHORT).show());
+
+        tarjeta.addView(tvNombre);
+        tarjeta.addView(tvCategoria);
+        tarjeta.addView(tvPrecio);
+        tarjeta.addView(btnAgregar);
+
+        return tarjeta;
     }
 }
