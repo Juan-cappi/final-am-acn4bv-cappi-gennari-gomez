@@ -31,14 +31,13 @@ android {
     }
 }
 
-dependencies {
-    implementation libs.activity.ktx
-    implementation libs.appcompat
-    implementation libs.constraintlayout
-    implementation libs.material
-    //Lib de animacion Para un futuro
-    implementation libs.animated.vector.drawable
-    testImplementation libs.junit
-    androidTestImplementation libs.espresso.core
-    androidTestImplementation libs.ext.junit
-}
+
+    dependencies {
+        implementation libs.activity.ktx
+        implementation libs.appcompat
+        implementation libs.constraintlayout
+        implementation libs.material
+        testImplementation libs.junit
+        androidTestImplementation libs.espresso.core
+        androidTestImplementation libs.ext.junit
+    }
