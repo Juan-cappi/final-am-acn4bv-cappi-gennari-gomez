@@ -1,9 +1,12 @@
 package com.example.parcial_1_am_acn4bv_cappi_gomez_gennari;
 
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -24,6 +27,8 @@ public class MainActivity extends AppCompatActivity {
     private LinearLayout llProductos;
     private final List<Producto> productos = new ArrayList<>();
 
+    private Carrito miCarrito = new Carrito();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -38,6 +43,25 @@ public class MainActivity extends AppCompatActivity {
         llProductos = findViewById(R.id.llProductos);
         cargarProductos();
         mostrarProductos();
+
+        //cree la variable java y la enlace a XML
+        ImageView ivCarrito = findViewById(R.id.ivCarrito);
+
+        // Le asigno un escuchado de eventos al carrito
+
+        ivCarrito.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Con el metodo onClick, cuando hace click en el carrito dispara esta accion de mostrar el mensaje mediante el Toast Make
+                Toast.makeText(MainActivity.this, "Abriendo carrito de JSJ ", Toast.LENGTH_SHORT).show();
+
+                // esta es la instancia para navegar a la vista del carrito cuando hace click en el carrito de la pantalla principal.
+                Intent intent = new Intent(MainActivity.this, CarritoActivity.class);
+                // el put lleva la lista de productos a la nueva vista.
+                intent.putExtra("paquete_carrito",miCarrito);
+                startActivity(intent);
+            }
+        });
     }
 
     // Lista de productos. Para agregar uno, se suma una línea acá.
@@ -92,8 +116,15 @@ public class MainActivity extends AppCompatActivity {
                 ContextCompat.getColor(this, R.color.rojo_principal)));
 
         // Evento: click en el botón
-        btnAgregar.setOnClickListener(v ->
-                Toast.makeText(this, p.getNombre() + " agregado al carrito", Toast.LENGTH_SHORT).show());
+        btnAgregar.setOnClickListener(v ->{
+
+            // agregue el metodo de agregar al carrito para que cuando aprete el boton el producto viaje hasta el carritoActivity
+
+                    miCarrito.agregarProducto(p);
+                    Toast.makeText(this, p.getNombre() + " agregado al carrito", Toast.LENGTH_SHORT).show();
+                    });
+
+
 
         tarjeta.addView(tvNombre);
         tarjeta.addView(tvCategoria);

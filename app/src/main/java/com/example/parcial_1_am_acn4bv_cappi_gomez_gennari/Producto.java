@@ -1,6 +1,8 @@
 package com.example.parcial_1_am_acn4bv_cappi_gomez_gennari;
 
-public class Producto {
+import java.io.Serializable;
+
+public class Producto implements Serializable {
     private final String nombre;
     private final String categoria;
     private final double precio;

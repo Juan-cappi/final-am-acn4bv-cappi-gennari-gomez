@@ -29,14 +29,14 @@
             android:layout_height="wrap_content"
             android:layout_margin="12dp"
             android:layout_weight="1"
-            android:text="JSJ Ferreteria"
+            android:text="@string/jsj_ferreteria"
             android:textSize="20sp"
             android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/ivCarrito"
             android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_height="wrap_content"
             app:srcCompat="@drawable/ic_shopping_cart" />
 
         <ImageView
@@ -184,6 +184,7 @@
 
         </LinearLayout>
     </HorizontalScrollView>
+
     <ScrollView
         android:id="@+id/svProductos"
         android:layout_width="0dp"
