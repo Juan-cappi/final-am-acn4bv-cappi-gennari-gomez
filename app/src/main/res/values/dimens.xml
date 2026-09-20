@@ -3,7 +3,7 @@
     <dimen name="padding_screen">16dp</dimen>
     <dimen name="spacing_medium">12dp</dimen>
     <dimen name="search_bar_height">48dp</dimen>
-    <dimen name="category_icon_size">48dp</dimen>
-    <dimen name="category_item_width">70dp</dimen>
-    <dimen name="text_size_small">10sp</dimen>
+    <dimen name="category_icon_size">72dp</dimen>
+    <dimen name="category_item_width">100dp</dimen>
+    <dimen name="text_size_small">12sp</dimen>
 </resources>
