@@ -66,14 +66,13 @@ public class MainActivity extends AppCompatActivity {
 
     // Lista de productos. Para agregar uno, se suma una línea acá.
     private void cargarProductos() {
-        productos.add(new Producto("Martillo carpintero", "Herramientas", 8500));
-        productos.add(new Producto("Taladro percutor 750W", "Herramientas", 68000));
-        productos.add(new Producto("Cemento 50 kg", "Construcción", 9200));
-        productos.add(new Producto("Látex interior 20 L", "Pintura", 54000));
-        productos.add(new Producto("Caja de tornillos x100", "Fijaciones", 3200));
-        productos.add(new Producto("Grifería mezcladora", "Sanitarios", 41000));
+        productos.add(new Producto("Martillo carpintero", "Herramientas", 8500, R.drawable.martillocarp));
+        productos.add(new Producto("Taladro percutor 750W", "Herramientas", 68000, R.drawable.taladroperc));
+        productos.add(new Producto("Cemento 50 kg", "Construcción", 9200, R.drawable.cemento));
+        productos.add(new Producto("Látex interior 20 L", "Pintura", 54000, R.drawable.latexint));
+        productos.add(new Producto("Caja de tornillos x100", "Fijaciones", 3200, R.drawable.tornillos));
+        productos.add(new Producto("Grifería mezcladora", "Sanitarios", 41000, R.drawable.grifomez));
     }
-
     // Recorre la lista y agrega una tarjeta por producto (elemento dinámico).
     private void mostrarProductos() {
         for (Producto p : productos) {
@@ -85,15 +84,30 @@ public class MainActivity extends AppCompatActivity {
         int espacio = getResources().getDimensionPixelSize(R.dimen.spacing_medium);
 
         LinearLayout tarjeta = new LinearLayout(this);
-        tarjeta.setOrientation(LinearLayout.VERTICAL);
+        tarjeta.setOrientation(LinearLayout.HORIZONTAL);
         tarjeta.setBackgroundColor(ContextCompat.getColor(this, R.color.fondo_gris_claro));
         tarjeta.setPadding(espacio, espacio, espacio, espacio);
+        tarjeta.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         params.setMargins(0, 0, 0, espacio);
         tarjeta.setLayoutParams(params);
+
+        ImageView imageView = new ImageView(this);
+        imageView.setImageResource(p.getImagenResId());
+
+        int imageSize = (int) (100 * getResources().getDisplayMetrics().density);
+        LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(imageSize, imageSize);
+        imageParams.setMargins(0, 0, espacio, 0);
+        imageView.setLayoutParams(imageParams);
+        imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
+
+        LinearLayout contenedorTextos = new LinearLayout(this);
+        contenedorTextos.setOrientation(LinearLayout.VERTICAL);
+        contenedorTextos.setLayoutParams(new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView tvNombre = new TextView(this);
         tvNombre.setText(p.getNombre());
@@ -108,6 +122,8 @@ public class MainActivity extends AppCompatActivity {
         tvPrecio.setText(String.format(new Locale("es", "AR"), "$ %,.2f", p.getPrecio()));
         tvPrecio.setTextSize(18);
         tvPrecio.setTextColor(ContextCompat.getColor(this, R.color.rojo_principal));
+        tvPrecio.setTypeface(null, android.graphics.Typeface.BOLD);
+
 
         Button btnAgregar = new Button(this);
         btnAgregar.setText("Agregar");
@@ -125,11 +141,13 @@ public class MainActivity extends AppCompatActivity {
                     });
 
 
+        contenedorTextos.addView(tvNombre);
+        contenedorTextos.addView(tvCategoria);
+        contenedorTextos.addView(tvPrecio);
+        contenedorTextos.addView(btnAgregar);
 
-        tarjeta.addView(tvNombre);
-        tarjeta.addView(tvCategoria);
-        tarjeta.addView(tvPrecio);
-        tarjeta.addView(btnAgregar);
+        tarjeta.addView(imageView);
+        tarjeta.addView(contenedorTextos);
 
         return tarjeta;
     }
