@@ -1,9 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="padding_screen">16dp</dimen>
-    <dimen name="spacing_medium">12dp</dimen>
-    <dimen name="search_bar_height">48dp</dimen>
-    <dimen name="category_icon_size">72dp</dimen>
-    <dimen name="category_item_width">100dp</dimen>
-    <dimen name="text_size_small">12sp</dimen>
+        <!-- Espaciados -->
+        <dimen name="padding_screen">16dp</dimen>
+        <dimen name="spacing_medium">12dp</dimen>
+        <dimen name="margin_categorias_top">36dp</dimen>
+
+        <!-- Header -->
+        <dimen name="logo_size">48dp</dimen>
+        <dimen name="icon_size_header">32dp</dimen>
+        <dimen name="search_bar_height">48dp</dimen>
+
+        <!-- Categorias -->
+        <dimen name="category_icon_size">72dp</dimen>
+        <dimen name="category_item_width">100dp</dimen>
+
+        <!-- Tarjeta de producto -->
+        <dimen name="product_image_size">100dp</dimen>
+
+        <!-- Tamaños de texto -->
+        <dimen name="text_size_small">12sp</dimen>
+        <dimen name="text_size_product_name">16sp</dimen>
+        <dimen name="text_size_product_price">18sp</dimen>
+        <dimen name="text_size_subtitle">18sp</dimen>
+        <dimen name="text_size_title">20sp</dimen>
+
 </resources>

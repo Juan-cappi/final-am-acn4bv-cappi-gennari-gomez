@@ -1,26 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- INICIO -->
-    <string name="app_name">JSJ Ferretería</string>
-    <string name="hint_buscar">Buscar productos, marcas...</string>
-    <string name="productos_destacados">Productos Destacados</string>
-    <!--CARRUSEL-->
-    <string name="categoria_herramientas">Herramientas</string>
-    <string name="categoria_construccion">Construcción</string>
-    <string name="categoria_pintura">Pintura</string>
-    <string name="categoria_fijaciones">Fijaciones</string>
-    <string name="categoria_sanitarios">Sanitarios</string>
-    <!-- LOGIN -->
-    <string name="titulo_login">Ingrese Sesion</string>
-    <string name="lbl_usuario">Usuario</string>
-    <string name="txt_usuario">Ingrese Usuario</string>
-    <string name="lbl_password">Constraseña</string>
-    <string name="txt_password">Ingrese Contraseña</string>
-    <string name="btn_ingresar">Ingresar</string>
-    <string name="lbl_crear_cuenta">No tienes cuenta?, Registrate</string>
-    <string name="jsj_ferreteria">JSJ Ferreteria</string>
+        <!-- INICIO -->
+        <string name="app_name">JSJ Ferretería</string>
+        <string name="hint_buscar">Buscar productos, marcas...</string>
+        <string name="productos_destacados">Productos Destacados</string>
+        <string name="btn_agregar">Agregar</string>
+        <string name="toast_abriendo_carrito">Abriendo carrito de JSJ</string>
+        <string name="toast_producto_agregado">%1$s agregado al carrito</string>
 
+        <!-- Descripciones de accesibilidad -->
+        <string name="desc_logo">Logo de JSJ Ferretería</string>
+        <string name="desc_carrito">Carrito de compras</string>
+        <string name="desc_usuario">Usuario</string>
 
-    <!-- REGISTRO -->
-    <!---->
+        <!--CARRUSEL-->
+        <string name="categoria_herramientas">Herramientas</string>
+        <string name="categoria_construccion">Construcción</string>
+        <string name="categoria_pintura">Pintura</string>
+        <string name="categoria_fijaciones">Fijaciones</string>
+        <string name="categoria_sanitarios">Sanitarios</string>
+
+        <!-- PRODUCTOS -->
+        <string name="producto_martillo">Martillo carpintero</string>
+        <string name="producto_taladro">Taladro percutor 750W</string>
+        <string name="producto_cemento">Cemento 50 kg</string>
+        <string name="producto_latex">Látex interior 20 L</string>
+        <string name="producto_tornillos">Caja de tornillos x100</string>
+        <string name="producto_griferia">Grifería mezcladora</string>
+
+        <!-- LOGIN -->
+        <string name="titulo_login">Ingrese Sesión</string>
+        <string name="lbl_usuario">Usuario</string>
+        <string name="txt_usuario">Ingrese Usuario</string>
+        <string name="lbl_password">Contraseña</string>
+        <string name="txt_password">Ingrese Contraseña</string>
+        <string name="btn_ingresar">Ingresar</string>
+        <string name="lbl_crear_cuenta">No tienes cuenta?, Registrate</string>
+        <string name="jsj_ferreteria">JSJ Ferreteria</string>
+
 </resources>
