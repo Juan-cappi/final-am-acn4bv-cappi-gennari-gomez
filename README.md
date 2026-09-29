@@ -3,7 +3,7 @@
 
 **Materia:** Aplicaciones Móviles – Comisión ACN4BV
 **Profesor:** Sergio Medina
-**Integrantes:** Cappi [COMPLETAR NOMBRE], Gennari [COMPLETAR NOMBRE], Gomez [COMPLETAR NOMBRE]
+**Integrantes:** Cappi Juan Manuel, Gennari Jonathan Marcelo, Gomez Pereyra Santiago
 **Tecnología:** Android (Java), Android Studio
 
 ---
