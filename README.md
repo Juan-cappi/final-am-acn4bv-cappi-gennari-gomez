@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/32779554/README.md)
 # JSJ Ferretería – Informe de la pantalla (Parcial 1)
 
 **Materia:** Aplicaciones Móviles – Comisión ACN4BV
@@ -10,9 +9,9 @@
 
 ## 1. Descripción de la app
 
-**JSJ Ferretería** es una app de compra de productos de ferretería para clientes. Permite explorar un catálogo organizado por categorías (herramientas, sanitarios, construcción, pintura, fijaciones) y agregar productos a un carrito de compras.
+**JSJ Ferretería** es una app de compra de productos de ferretería para clientes. Permite ver un catálogo de productos, buscarlos por nombre o categoría y agregarlos a un carrito de compras.
 
-La app está pensada para seguir creciendo: en el futuro tendrá carrito con cantidades, inicio de sesión y registro. Para este parcial se eligió **una sola pantalla**, como pide la consigna.
+La app está pensada para seguir creciendo: en el futuro tendrá carrito completo con cantidades, inicio de sesión y registro. Para este parcial se eligió **una sola pantalla**, como pide la consigna: el catálogo de productos.
 
 ## 2. Pantalla elegida: Catálogo de productos (vista Cliente)
 
@@ -42,19 +41,20 @@ Los productos son realistas y tienen imagen propia:
 
 | Producto | Categoría | Precio |
 |---|---|---|
-| Martillo carpintero | Herramientas | $ 8.500,00 |
-| Taladro percutor 750W | Herramientas | $ 68.000,00 |
-| Cemento 50 kg | Construcción | $ 9.200,00 |
-| Látex interior 20 L | Pintura | $ 54.000,00 |
-| Caja de tornillos x100 | Fijaciones | $ 3.200,00 |
-| Grifería mezcladora | Sanitarios | $ 41.000,00 |
+| Martillo | Herramientas | $ 8.500,00 |
+| Taladro | Herramientas | $ 68.000,00 |
+| Cemento | Construcción | $ 9.200,00 |
+| Pintura Látex | Pintura | $ 54.000,00 |
+| Tornillos | Fijaciones | $ 3.200,00 |
+| Grifería | Sanitarios | $ 41.000,00 |
 
 ## 3. Funcionalidades y flujo de uso
 
 1. El cliente abre la app y ve el catálogo con el encabezado, el buscador, las categorías y los productos destacados.
 2. Puede deslizar horizontalmente las categorías y verticalmente la lista de productos.
-3. Al tocar **Agregar** en un producto, este se suma al carrito y aparece un mensaje (`Toast`) confirmando "<producto> agregado al carrito".
-4. Al tocar el **ícono del carrito** del encabezado, aparece un mensaje y se navega a la pantalla del carrito, que recibe los productos agregados.
+3. Puede escribir en el **buscador** y la lista se filtra en tiempo real por nombre o categoría del producto.
+4. Al tocar **Agregar** en un producto, este se suma al carrito y aparece un mensaje (`Toast`) que dice `Producto agregado: <nombre>`.
+5. Al tocar el **ícono del carrito** del encabezado, aparece un mensaje (`Toast`) y se abre la pantalla del carrito, que recibe los productos agregados y muestra el total a pagar.
 
 ### Requisitos del parcial y dónde se cumplen
 
@@ -65,8 +65,9 @@ Los productos son realistas y tienen imagen propia:
 | Button | Botón "Agregar" de cada tarjeta |
 | TextView | Título, nombre de app, categorías, nombre, categoría y precio de cada producto |
 | Contenido realista con imágenes | Productos con nombre y precio reales, imagen por producto e íconos de categoría |
-| Evento | `setOnClickListener` en el botón "Agregar" y en el ícono del carrito |
+| Evento | `setOnClickListener` en el botón "Agregar" y en el ícono del carrito; `TextWatcher` en el buscador |
 | Elemento dinámico | Las tarjetas de producto se crean por código Java (`crearTarjeta()` en `MainActivity.java`) |
+| Comportamiento dinámico | Agregar productos al carrito y filtrar la lista mientras se escribe |
 
 ## 4. Diseño y organización de recursos
 
@@ -86,7 +87,9 @@ Los productos son realistas y tienen imagen propia:
 
 ## 5. Próximas pantallas
 
-- **Carrito:** lista de productos agregados con cantidades, botón para eliminar, total a pagar y botón "Pagar".
+Fuera del alcance de este parcial, la app va a seguir creciendo con:
+
+- **Carrito completo:** lista de productos agregados con cantidades, botón para eliminar, total a pagar y botón "Pagar".
 
 <img src="docs/mock-carrito.png" alt="Mock del carrito" width="280">
 
@@ -98,6 +101,7 @@ Los productos son realistas y tienen imagen propia:
 |---|---|
 | Catálogo con productos, imágenes y botón "Agregar" | Implementado |
 | Envío de productos al carrito | Implementado |
-| Buscador y categorías | Solo visuales, todavía sin filtrar |
-| Pantalla del carrito | En desarrollo |
+| Buscador por nombre y categoría de producto | Implementado |
+| Carrusel de categorías | Solo visual, todavía sin filtrar por categoría |
+| Pantalla del carrito | Parcial: muestra el total, falta la lista con cantidades y eliminar |
 | Inicio de sesión y registro | Pendientes |
