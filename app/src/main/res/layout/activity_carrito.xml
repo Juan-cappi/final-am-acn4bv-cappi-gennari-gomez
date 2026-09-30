@@ -16,6 +16,6 @@
             android:id="@+id/tvTotalPagar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="TextView" />
+            android:text="@string/textview" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
