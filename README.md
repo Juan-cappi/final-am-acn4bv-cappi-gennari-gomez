@@ -1,9 +1,9 @@
 # JSJ Ferretería – Informe de la pantalla (Parcial 1)
 
-**Materia:** Aplicaciones Móviles – Comisión ACN4BV
-**Profesor:** Sergio Medina
-**Integrantes:** Cappi Juan Manuel, Gennari Jonathan Marcelo, Gomez Pereyra Santiago
-**Tecnología:** Android (Java), Android Studio
+- **Materia:** Aplicaciones Móviles – Comisión ACN4BV
+- **Profesor:** Sergio Medina
+- **Integrantes:** Cappi Juan Manuel, Gennari Jonathan Marcelo, Gomez Pereyra Santiago
+- **Tecnología:** Android (Java), Android Studio
 
 ---
 
