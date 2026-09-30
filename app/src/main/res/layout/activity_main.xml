@@ -20,31 +20,33 @@
 
         <ImageView
             android:id="@+id/ivLogo"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="@dimen/logo_size"
+            android:layout_height="@dimen/logo_size"
+            android:contentDescription="@string/desc_logo"
             app:srcCompat="@drawable/logo" />
 
         <TextView
             android:id="@+id/tvTituloApp"
-            android:layout_width="220dp"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="12dp"
+            android:layout_margin="@dimen/spacing_medium"
             android:layout_weight="1"
-            android:text="@string/jsj_ferreteria"
-            android:textSize="20sp"
+            android:text="@string/app_name"
+            android:textSize="@dimen/text_size_title"
             android:textStyle="bold" />
 
         <ImageView
             android:id="@+id/ivCarrito"
-            android:layout_width="32dp"
-            android:layout_height="wrap_content"
+            android:layout_width="@dimen/icon_size_header"
+            android:layout_height="@dimen/icon_size_header"
+            android:contentDescription="@string/desc_carrito"
             app:srcCompat="@drawable/ic_shopping_cart" />
 
         <ImageView
             android:id="@+id/ivUsuario"
-            android:layout_width="1dp"
-            android:layout_height="32dp"
-            android:layout_weight="1"
+            android:layout_width="@dimen/icon_size_header"
+            android:layout_height="@dimen/icon_size_header"
+            android:contentDescription="@string/desc_usuario"
             app:srcCompat="@drawable/baseline_person_24" />
 
     </LinearLayout>
@@ -69,8 +71,8 @@
         android:id="@+id/hsvCategorias"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:layout_marginTop="36dp"
+        android:layout_margin="@dimen/padding_screen"
+        android:layout_marginTop="@dimen/margin_categorias_top"
         android:paddingStart="@dimen/padding_screen"
         android:scrollbars="none"
         app:layout_constraintEnd_toEndOf="parent"
@@ -118,7 +120,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Sanitarios"
+                    android:text="@string/categoria_sanitarios"
                     android:textColor="@color/texto_secundario"
                     android:textSize="@dimen/text_size_small" />
             </LinearLayout>
@@ -212,10 +214,10 @@
                 android:id="@+id/tvProductosDestacados"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginTop="@dimen/padding_screen"
+                android:layout_marginBottom="@dimen/padding_screen"
                 android:text="@string/productos_destacados"
-                android:textSize="18sp"
+                android:textSize="@dimen/text_size_subtitle"
                 android:textStyle="bold" />
 
         </LinearLayout>
