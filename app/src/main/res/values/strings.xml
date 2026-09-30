@@ -21,6 +21,25 @@
     <string name="jsj_ferreteria">JSJ Ferreteria</string>
 
 
-    <!-- REGISTRO -->
-    <!---->
+    <string name="producto_martillo">Martillo</string>
+    <string name="producto_taladro">Taladro</string>
+    <string name="producto_cemento">Cemento</string>
+    <string name="producto_latex">Pintura Látex</string>
+    <string name="producto_tornillos">Tornillos</string>
+    <string name="producto_griferia">Grifería</string>
+
+    <string name="btn_agregar">Agregar</string>
+    <string name="toast_abriendo_carrito">Abriendo carrito…</string>
+    <string name="toast_producto_agregado">Producto agregado: %1$s</string>
+
+    <!-- TEXTOS VISTAS E IMAGENES -->
+    <string name="desc_logo">Logo de JSJ Ferretería</string>
+    <string name="desc_carrito">Icono del Carrito de compras</string>
+    <string name="desc_usuario">Icono del Perfil de usuario</string>
+
+    <!-- TARJETA CARRITO -->
+    <string name="precio_producto">Precio: $0.00</string>
+    <string name="btn_eliminar">Eliminar</string>
+    <string name="btn_restar">-</string>
+    <string name="btn_sumar">+</string>
 </resources>

@@ -11,6 +11,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.EditText;
+import android.text.Editable;
+import android.text.TextWatcher;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -47,9 +50,9 @@ public class MainActivity extends AppCompatActivity {
 
         //cree la variable java y la enlace a XML
         ImageView ivCarrito = findViewById(R.id.ivCarrito);
+        EditText etBuscar = findViewById(R.id.etBuscar);
 
         // Le asigno un escuchado de eventos al carrito
-
         ivCarrito.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -63,7 +66,50 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        // Buscador interactivo
+        etBuscar.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filtrarProductos(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
     }
+
+    private void filtrarProductos(String texto) {
+        // Limpiamos todo el contenedor
+        llProductos.removeAllViews();
+
+        // Volvemos a crear y agregar el título "Productos Destacados"
+        TextView tvProductosDestacados = new TextView(this);
+        tvProductosDestacados.setText(R.string.productos_destacados);
+        tvProductosDestacados.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_size_subtitle));
+        tvProductosDestacados.setTypeface(null, android.graphics.Typeface.BOLD);
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        int margin = getResources().getDimensionPixelSize(R.dimen.padding_screen);
+        params.setMargins(0, margin, 0, margin);
+        tvProductosDestacados.setLayoutParams(params);
+
+        llProductos.addView(tvProductosDestacados);
+
+        // Filtramos y agregamos solo las tarjetas que coincidan
+        for (Producto p : productos) {
+            if (p.getNombre().toLowerCase().contains(texto.toLowerCase()) ||
+                    p.getCategoria().toLowerCase().contains(texto.toLowerCase())) {
+                llProductos.addView(crearTarjeta(p));
+            }
+        }
+    }
+
 
     // Lista de productos. Para agregar uno, se suma una línea acá.
     private void cargarProductos() {
@@ -74,6 +120,7 @@ public class MainActivity extends AppCompatActivity {
         productos.add(new Producto(getString(R.string.producto_tornillos), getString(R.string.categoria_fijaciones), 3200, R.drawable.tornillos));
         productos.add(new Producto(getString(R.string.producto_griferia), getString(R.string.categoria_sanitarios), 41000, R.drawable.grifomez));
     }
+
     // Recorre la lista y agrega una tarjeta por producto (elemento dinámico).
     private void mostrarProductos() {
         for (Producto p : productos) {
