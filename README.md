@@ -20,7 +20,7 @@ Es la pantalla principal de la app: la primera que ve el cliente al abrirla. Se 
 
 ### Mock
 
-![Mock del catálogo](docs/mock-catalogo.png)
+<img src="docs/mock-catalogo.png" alt="Mock del catálogo" width="280">
 
 El mock fue diseñado antes de programar la pantalla y sirvió como guía de estructura y estilo.
 
@@ -88,7 +88,7 @@ Los productos son realistas y tienen imagen propia:
 
 - **Carrito:** lista de productos agregados con cantidades, botón para eliminar, total a pagar y botón "Pagar".
 
-![Mock del carrito](docs/mock-carrito.png)
+<img src="docs/mock-carrito.png" alt="Mock del carrito" width="280">
 
 - **Inicio de sesión y registro.**
 
