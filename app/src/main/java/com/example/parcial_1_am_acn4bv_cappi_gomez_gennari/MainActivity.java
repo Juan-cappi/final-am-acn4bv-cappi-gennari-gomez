@@ -126,7 +126,7 @@ public class MainActivity extends AppCompatActivity {
 
 
         Button btnAgregar = new Button(this);
-        btnAgregar.setText("Agregar");
+        btnAgregar.setText("Agregar al carrito");
         btnAgregar.setTextColor(ContextCompat.getColor(this, R.color.blanco));
         btnAgregar.setBackgroundTintList(ColorStateList.valueOf(
                 ContextCompat.getColor(this, R.color.rojo_principal)));
@@ -135,10 +135,9 @@ public class MainActivity extends AppCompatActivity {
         btnAgregar.setOnClickListener(v ->{
 
             // agregue el metodo de agregar al carrito para que cuando aprete el boton el producto viaje hasta el carritoActivity
-
-                    miCarrito.agregarProducto(p);
-                    Toast.makeText(this, p.getNombre() + " agregado al carrito", Toast.LENGTH_SHORT).show();
-                    });
+            miCarrito.agregarProducto(p);
+            Toast.makeText(this, p.getNombre() + " agregado al carrito", Toast.LENGTH_SHORT).show();
+            });
 
 
         contenedorTextos.addView(tvNombre);
