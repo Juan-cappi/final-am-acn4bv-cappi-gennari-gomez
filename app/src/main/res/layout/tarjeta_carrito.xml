@@ -3,90 +3,108 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/spacing_medium"
+    android:background="@color/fondo_gris_claro"
+    android:padding="@dimen/spacing_medium">
 
+    <!-- Foto del producto, a la izquierda y centrada en vertical -->
     <ImageView
         android:id="@+id/ivFotoProducto"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="@dimen/product_image_size"
+        android:layout_height="@dimen/product_image_size"
+        android:contentDescription="@string/desc_foto_producto"
+        android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/linearLayout"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:srcCompat="@tools:sample/avatars" />
 
-    <TextView
-        android:id="@+id/tvTituloProducto"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="19dp"
-        android:layout_marginBottom="10dp"
-        android:text="@string/tituloproducto"
-        app:layout_constraintBottom_toTopOf="@+id/tvPrecioProducto"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/tvPrecioProducto"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="26dp"
-        android:text="@string/precio_producto"
-        app:layout_constraintBottom_toTopOf="@+id/linearLayout"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/tvTituloProducto" />
-
+    <!-- Boton eliminar, arriba a la derecha -->
     <Button
         android:id="@+id/btnEliminar"
+        style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="27dp"
-        android:layout_marginBottom="29dp"
         android:text="@string/btn_eliminar"
-        app:layout_constraintBottom_toTopOf="@+id/linearLayout"
+        android:textColor="@color/rojo_principal"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.95"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Nombre: ocupa el espacio entre la foto y el boton eliminar (0dp = "lo que reste") -->
+    <TextView
+        android:id="@+id/tvTituloProducto"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_medium"
+        android:textColor="@color/negro"
+        android:textSize="@dimen/text_size_product_name"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toStartOf="@id/btnEliminar"
+        app:layout_constraintStart_toEndOf="@id/ivFotoProducto"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="@string/tituloproducto" />
+
+    <!-- Precio: debajo del nombre -->
+    <TextView
+        android:id="@+id/tvPrecioProducto"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_medium"
+        android:layout_marginTop="@dimen/spacing_small"
+        android:textColor="@color/rojo_principal"
+        android:textSize="@dimen/text_size_product_price"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/ivFotoProducto"
+        app:layout_constraintTop_toBottomOf="@id/tvTituloProducto"
+        tools:text="@string/precio_producto" />
+
+    <!-- Selector de cantidad: - 1 + -->
     <LinearLayout
-        android:id="@+id/linearLayout"
-        android:layout_width="194dp"
-        android:layout_height="48dp"
+        android:id="@+id/llCantidad"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_medium"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.658"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0">
+        app:layout_constraintStart_toEndOf="@id/ivFotoProducto">
 
         <Button
             android:id="@+id/btnRestar"
-            android:layout_width="48dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/btn_restar" />
+            android:layout_width="@dimen/boton_cantidad_size"
+            android:layout_height="@dimen/boton_cantidad_size"
+            android:insetBottom="0dp"
+            android:insetTop="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
+            android:text="@string/btn_restar"
+            android:textColor="@color/blanco"
+            app:backgroundTint="@color/rojo_principal" />
 
         <TextView
-            android:id="@+id/textView3"
-            android:layout_width="wrap_content"
+            android:id="@+id/tvCantidad"
+            android:layout_width="@dimen/cantidad_ancho_min"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/_1" />
+            android:gravity="center"
+            android:textColor="@color/negro"
+            android:textSize="@dimen/text_size_product_name"
+            tools:text="@string/_1" />
 
         <Button
             android:id="@+id/btnSumar"
-            android:layout_width="48dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:layout_width="@dimen/boton_cantidad_size"
+            android:layout_height="@dimen/boton_cantidad_size"
+            android:insetBottom="0dp"
+            android:insetTop="0dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:padding="0dp"
             android:text="@string/btn_sumar"
-            android:visibility="visible" />
+            android:textColor="@color/blanco"
+            app:backgroundTint="@color/rojo_principal" />
 
     </LinearLayout>
 
