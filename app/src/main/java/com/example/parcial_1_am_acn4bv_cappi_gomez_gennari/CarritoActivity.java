@@ -1,6 +1,5 @@
 package com.example.parcial_1_am_acn4bv_cappi_gomez_gennari;
 
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
@@ -10,8 +9,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 public class CarritoActivity extends AppCompatActivity {
+
+    private Carrito miCarrito;
+    private TextView totalPagar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,16 +28,22 @@ public class CarritoActivity extends AppCompatActivity {
             return insets;
         });
 
+        // Recibimos el carrito que viene de MainActivity (por Intent)
         Intent mensajero = getIntent();
+        miCarrito = (Carrito) mensajero.getSerializableExtra("paquete_carrito");
 
-        Carrito miCarritoRecibidido = (Carrito) mensajero.getSerializableExtra("paquete_carrito");
+        // Mostramos el total
+        totalPagar = findViewById(R.id.tvTotalPagar);
+        actualizarTotal();
 
-        // calculamos el total a pagar
-        double total = miCarritoRecibidido.calcularTotal();
+        // Armamos la lista de tarjetas
+        RecyclerView rvCarrito = findViewById(R.id.rvCarrito);
+        rvCarrito.setLayoutManager(new LinearLayoutManager(this));
+        rvCarrito.setAdapter(new CarritoAdapter(miCarrito.listaProducto, this::actualizarTotal));
+    }
 
-        // capturamos el textoView del xml
-        TextView totalPagar = findViewById(R.id.tvTotalPagar);
-        totalPagar.setText("Total a pagar: $" + total);
-
+    // Recalcula y muestra el total (se llama al abrir y al eliminar un producto)
+    private void actualizarTotal() {
+        totalPagar.setText(getString(R.string.total_a_pagar, miCarrito.calcularTotal()));
     }
 }

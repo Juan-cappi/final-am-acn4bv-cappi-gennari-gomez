@@ -50,4 +50,5 @@
     <!-- PANTALLA CARRITO -->
     <string name="titulo_carrito">Tu carrito</string>
     <string name="btn_pagar">Pagar</string>
+    <string name="total_a_pagar">Total a pagar: $ %1$,.2f</string>
 </resources>
