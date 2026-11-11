@@ -46,4 +46,8 @@
     <string name="_1">1</string>
     <string name="tituloproducto">TituloProducto</string>
     <string name="desc_foto_producto">Foto del producto</string>
+
+    <!-- PANTALLA CARRITO -->
+    <string name="titulo_carrito">Tu carrito</string>
+    <string name="btn_pagar">Pagar</string>
 </resources>
