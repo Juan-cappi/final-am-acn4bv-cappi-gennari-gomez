@@ -1,6 +1,7 @@
 package com.example.parcial_1_am_acn4bv_cappi_gomez_gennari;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +21,8 @@ public class RegistroActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        TextView tvIrALogin = findViewById(R.id.tvIrALogin);
+        tvIrALogin.setOnClickListener(v -> finish());
     }
 }
