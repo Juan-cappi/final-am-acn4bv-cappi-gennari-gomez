@@ -59,4 +59,12 @@
     <string name="olvidaste_tu_contrase_a">¿olvidaste tu contraseña?</string>
     <string name="no_tenes_cuenta">¿No tenes cuenta?</string>
     <string name="registrate">Registrate</string>
+
+    <!-- REGISTRO -->
+    <string name="titulo_registro">Crear cuenta</string>
+    <string name="subtitulo_registro">Completá tus datos para registrarte</string>
+    <string name="hint_confirmar_contrasena">Confirmar contraseña</string>
+    <string name="btn_registrarse">Registrarse</string>
+    <string name="ya_tenes_cuenta">¿Ya tenés cuenta?</string>
+    <string name="inicia_sesion">Iniciá sesión</string>
 </resources>
