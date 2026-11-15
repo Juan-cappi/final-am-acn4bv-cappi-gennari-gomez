@@ -3,6 +3,7 @@
         <!-- Espaciados -->
         <dimen name="padding_screen">16dp</dimen>
         <dimen name="spacing_medium">12dp</dimen>
+        <dimen name="spacing_large">22dp</dimen>
         <dimen name="margin_categorias_top">36dp</dimen>
 
         <!-- Header -->

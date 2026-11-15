@@ -51,6 +51,21 @@ public class MainActivity extends AppCompatActivity {
         //cree la variable java y la enlace a XML
         ImageView ivCarrito = findViewById(R.id.ivCarrito);
         EditText etBuscar = findViewById(R.id.etBuscar);
+        ImageView ivUsuario = findViewById(R.id.ivUsuario);
+
+
+    // le asigno un escuchado de eventos al login
+        ivUsuario.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                // hacemos el pasaje y le indicamos el origen y el destino del boton
+                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+
+                // ejecuta el viaje
+                startActivity(intent);
+            }
+        });
 
         // Le asigno un escuchado de eventos al carrito
         ivCarrito.setOnClickListener(new View.OnClickListener() {
