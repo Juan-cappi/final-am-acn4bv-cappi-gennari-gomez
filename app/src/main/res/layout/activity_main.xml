@@ -86,6 +86,7 @@
             android:orientation="horizontal">
 
             <LinearLayout
+                android:id="@+id/llCatHerramientas"
                 android:layout_width="@dimen/category_item_width"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -106,6 +107,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/llCatSanitarios"
                 android:layout_width="@dimen/category_item_width"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -126,6 +128,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/llCatConstruccion"
                 android:layout_width="@dimen/category_item_width"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -146,6 +149,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/llCatPintura"
                 android:layout_width="@dimen/category_item_width"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -166,6 +170,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/llCatFijaciones"
                 android:layout_width="@dimen/category_item_width"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -190,7 +195,6 @@
 
 
     <ScrollView
-
         android:id="@+id/svProductos"
         android:layout_width="0dp"
         android:layout_height="0dp"

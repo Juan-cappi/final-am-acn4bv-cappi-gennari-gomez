@@ -32,6 +32,7 @@ public class MainActivity extends AppCompatActivity {
     private final List<Producto> productos = new ArrayList<>();
 
     private Carrito miCarrito = new Carrito();
+    private String categoriaSeleccionada = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,36 +49,28 @@ public class MainActivity extends AppCompatActivity {
         cargarProductos();
         mostrarProductos();
 
-        //cree la variable java y la enlace a XML
+        // cree la variable java y la enlace a XML
         ImageView ivCarrito = findViewById(R.id.ivCarrito);
         EditText etBuscar = findViewById(R.id.etBuscar);
         ImageView ivUsuario = findViewById(R.id.ivUsuario);
 
-
-    // le asigno un escuchado de eventos al login
+        // le asigno un escuchador de eventos al login
         ivUsuario.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                // hacemos el pasaje y le indicamos el origen y el destino del boton
                 Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-
-                // ejecuta el viaje
                 startActivity(intent);
             }
         });
 
-        // Le asigno un escuchado de eventos al carrito
+        // Le asigno un escuchador de eventos al carrito
         ivCarrito.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Con el metodo onClick, cuando hace click en el carrito dispara esta accion de mostrar el mensaje mediante el Toast Make
                 Toast.makeText(MainActivity.this, getString(R.string.toast_abriendo_carrito), Toast.LENGTH_SHORT).show();
 
-                // esta es la instancia para navegar a la vista del carrito cuando hace click en el carrito de la pantalla principal.
                 Intent intent = new Intent(MainActivity.this, CarritoActivity.class);
-                // el put lleva la lista de productos a la nueva vista.
-                intent.putExtra("paquete_carrito",miCarrito);
+                intent.putExtra("paquete_carrito", miCarrito);
                 startActivity(intent);
             }
         });
@@ -94,6 +87,29 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void afterTextChanged(Editable s) {}
+        });
+
+        // Filtro por categorías en el carrusel
+        configurarCategoria(R.id.llCatHerramientas, getString(R.string.categoria_herramientas), etBuscar);
+        configurarCategoria(R.id.llCatSanitarios, getString(R.string.categoria_sanitarios), etBuscar);
+        configurarCategoria(R.id.llCatConstruccion, getString(R.string.categoria_construccion), etBuscar);
+        configurarCategoria(R.id.llCatPintura, getString(R.string.categoria_pintura), etBuscar);
+        configurarCategoria(R.id.llCatFijaciones, getString(R.string.categoria_fijaciones), etBuscar);
+    }
+
+    private void configurarCategoria(int viewId, String categoria, EditText etBuscar) {
+        LinearLayout llCategoria = findViewById(viewId);
+        llCategoria.setOnClickListener(v -> {
+            if (categoriaSeleccionada.equals(categoria)) {
+                categoriaSeleccionada = "";
+                etBuscar.setText("");
+                filtrarProductos("");
+                Toast.makeText(this, "Mostrando todas las categorías", Toast.LENGTH_SHORT).show();
+            } else {
+                categoriaSeleccionada = categoria;
+                etBuscar.setText("");
+                filtrarProductos(categoria);
+            }
         });
     }
 
@@ -124,7 +140,6 @@ public class MainActivity extends AppCompatActivity {
             }
         }
     }
-
 
     // Lista de productos. Para agregar uno, se suma una línea acá.
     private void cargarProductos() {
@@ -187,7 +202,6 @@ public class MainActivity extends AppCompatActivity {
         tvPrecio.setTextColor(ContextCompat.getColor(this, R.color.rojo_principal));
         tvPrecio.setTypeface(null, android.graphics.Typeface.BOLD);
 
-
         Button btnAgregar = new Button(this);
         btnAgregar.setText(R.string.btn_agregar);
         btnAgregar.setTextColor(ContextCompat.getColor(this, R.color.blanco));
@@ -195,14 +209,10 @@ public class MainActivity extends AppCompatActivity {
                 ContextCompat.getColor(this, R.color.rojo_principal)));
 
         // Evento: click en el botón
-        btnAgregar.setOnClickListener(v ->{
-
-            // agregue el metodo de agregar al carrito para que cuando aprete el boton el producto viaje hasta el carritoActivity
-
+        btnAgregar.setOnClickListener(v -> {
             miCarrito.agregarProducto(p);
             Toast.makeText(this, getString(R.string.toast_producto_agregado, p.getNombre()), Toast.LENGTH_SHORT).show();
         });
-
 
         contenedorTextos.addView(tvNombre);
         contenedorTextos.addView(tvCategoria);

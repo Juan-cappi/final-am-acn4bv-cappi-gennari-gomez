@@ -3,7 +3,8 @@ package com.example.parcial_1_am_acn4bv_cappi_gomez_gennari;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
-
+import android.widget.Button;
+import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -40,6 +41,19 @@ public class CarritoActivity extends AppCompatActivity {
         RecyclerView rvCarrito = findViewById(R.id.rvCarrito);
         rvCarrito.setLayoutManager(new LinearLayoutManager(this));
         rvCarrito.setAdapter(new CarritoAdapter(miCarrito.listaProducto, this::actualizarTotal));
+
+        // Botón Pagar: manda el total a la pantalla de compra realizada
+        Button btnPagar = findViewById(R.id.btnPagar);
+        btnPagar.setOnClickListener(v -> {
+            if (miCarrito.listaProducto.isEmpty()) {
+                Toast.makeText(this, R.string.toast_carrito_vacio, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            Intent intent = new Intent(CarritoActivity.this, CompraActivity.class);
+            intent.putExtra("total_pagado", miCarrito.calcularTotal());
+            startActivity(intent);
+            finish();
+        });
     }
 
     // Recalcula y muestra el total (se llama al abrir y al eliminar un producto)

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1009052542477",
+    "project_id": "jsj-ferreteria",
+    "storage_bucket": "jsj-ferreteria.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1009052542477:android:640e33c0dcae782d471744",
+        "android_client_info": {
+          "package_name": "com.example.parcial_1_am_acn4bv_cappi_gomez_gennari"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCZRPoiBFOyZQQsW0h15MaseYdiqjAXjj8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

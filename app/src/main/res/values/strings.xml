@@ -11,10 +11,10 @@
     <string name="categoria_fijaciones">Fijaciones</string>
     <string name="categoria_sanitarios">Sanitarios</string>
     <!-- LOGIN -->
-    <string name="titulo_login">Ingrese Sesión</string>
+    <string name="titulo_login">Ingrese Sesion</string>
     <string name="lbl_usuario">Usuario</string>
     <string name="txt_usuario">Ingrese Usuario</string>
-    <string name="lbl_password">Contraseña</string>
+    <string name="lbl_password">Constraseña</string>
     <string name="txt_password">Ingrese Contraseña</string>
     <string name="btn_ingresar">Ingresar</string>
     <string name="lbl_crear_cuenta">No tienes cuenta?, Registrate</string>
@@ -42,6 +42,9 @@
     <string name="btn_eliminar">Eliminar</string>
     <string name="btn_restar">-</string>
     <string name="btn_sumar">+</string>
+    <string name="textview">TextView</string>
+    <string name="_1">1</string>
+    <string name="tituloproducto">TituloProducto</string>
     <string name="desc_foto_producto">Foto del producto</string>
 
     <!-- PANTALLA CARRITO -->
@@ -56,6 +59,4 @@
     <string name="olvidaste_tu_contrase_a">¿olvidaste tu contraseña?</string>
     <string name="no_tenes_cuenta">¿No tenes cuenta?</string>
     <string name="registrate">Registrate</string>
-    <string name="consultar_api_google_books">Consultar API Google Books</string>
-    <string name="presiona_el_bot_n_para_realizar_la_consulta">Presiona el botón para realizar la consulta.</string>
 </resources>
