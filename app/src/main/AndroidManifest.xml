@@ -40,6 +40,10 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".CompraActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ApiActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
