@@ -67,4 +67,13 @@
     <string name="btn_registrarse">Registrarse</string>
     <string name="ya_tenes_cuenta">¿Ya tenés cuenta?</string>
     <string name="inicia_sesion">Iniciá sesión</string>
+
+    <!-- AUTH FEEDBACK -->
+    <string name="error_campos_vacios">Completá todos los campos</string>
+    <string name="error_passwords_no_coinciden">Las contraseñas no coinciden</string>
+    <string name="error_password_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="registro_exitoso">Cuenta creada con éxito</string>
+    <string name="error_registro">Error al registrar: %1$s</string>
+    <string name="login_exitoso">Bienvenido, %1$s</string>
+    <string name="error_login">Error al iniciar sesión: %1$s</string>
 </resources>
