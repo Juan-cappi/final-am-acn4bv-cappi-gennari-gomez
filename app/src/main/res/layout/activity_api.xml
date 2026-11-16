@@ -9,7 +9,7 @@
         android:id="@+id/btnConsultarApi"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Consultar API Google Books" />
+        android:text="@string/consultar_api_google_books" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -20,7 +20,7 @@
             android:id="@+id/tvResultadoApi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Presiona el botón para realizar la consulta."
+            android:text="@string/presiona_el_bot_n_para_realizar_la_consulta"
             android:textSize="14sp" />
     </ScrollView>
 

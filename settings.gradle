@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "parcial-1-am-acn4bv-cappi-gomez-gennari"
+rootProject.name = "JSJ Ferreteria"
 include ':app'
