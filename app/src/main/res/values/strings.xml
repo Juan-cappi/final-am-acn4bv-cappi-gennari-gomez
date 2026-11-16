@@ -76,4 +76,12 @@
     <string name="error_registro">Error al registrar: %1$s</string>
     <string name="login_exitoso">Bienvenido, %1$s</string>
     <string name="error_login">Error al iniciar sesión: %1$s</string>
+
+    <!-- COMPRA REALIZADA -->
+    <string name="titulo_compra_realizada">¡Compra realizada!</string>
+    <string name="subtitulo_compra_realizada">Gracias por comprar en JSJ Ferretería</string>
+    <string name="monto_pagado">Total pagado: $ %1$,.2f</string>
+    <string name="btn_volver_catalogo">Volver al catálogo</string>
+    <string name="toast_carrito_vacio">El carrito está vacío</string>
+
 </resources>
