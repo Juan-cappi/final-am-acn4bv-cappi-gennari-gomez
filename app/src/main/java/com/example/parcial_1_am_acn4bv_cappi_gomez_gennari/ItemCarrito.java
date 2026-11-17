@@ -30,7 +30,6 @@ public class ItemCarrito implements Serializable {
         this.cantidad = cantidad;
     }
 
-    // --- ACÁ ESTÁ LA MAGIA DEL CARRITO ---
 
     // Calcula el total de este ítem (precio unitario * cantidad)
     public double getSubtotal() {

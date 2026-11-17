@@ -19,7 +19,7 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
         void onCarritoCambiado();
     }
 
-    // 1) CAMBIO: Ahora usamos ItemCarrito, que tiene el producto y su cantidad
+    //  Ahora usamos ItemCarrito, que tiene el producto y su cantidad
     private final List<ItemCarrito> listaItems;
     private final OnCarritoCambiadoListener listener;
 
@@ -38,7 +38,7 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
 
     @Override
     public void onBindViewHolder(@NonNull ProductoViewHolder holder, int position) {
-        // 2) Extraemos el ItemCarrito y el Producto de adentro
+        // Extraemos el ItemCarrito y el Producto de adentro
         ItemCarrito item = listaItems.get(position);
         Producto p = item.getProducto();
 

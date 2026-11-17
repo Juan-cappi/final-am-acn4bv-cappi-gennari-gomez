@@ -38,12 +38,12 @@ public class CarritoActivity extends AppCompatActivity {
         RecyclerView rvCarrito = findViewById(R.id.rvCarrito);
         rvCarrito.setLayoutManager(new LinearLayoutManager(this));
 
-        // ACA ESTÁ EL ARREGLO: Pasamos listaItems al adaptador
+        //  Pasamos listaItems al adaptador
         rvCarrito.setAdapter(new CarritoAdapter(miCarrito.listaItems, this::actualizarTotal));
 
         Button btnPagar = findViewById(R.id.btnPagar);
         btnPagar.setOnClickListener(v -> {
-            // ACA TAMBIÉN: Revisamos si listaItems está vacía
+            //  Revisamos si listaItems está vacía
             if (miCarrito.listaItems.isEmpty()) {
                 Toast.makeText(this, R.string.toast_carrito_vacio, Toast.LENGTH_SHORT).show();
                 return;
