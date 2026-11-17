@@ -4,12 +4,14 @@
     <string name="app_name">JSJ Ferretería</string>
     <string name="hint_buscar">Buscar productos, marcas...</string>
     <string name="productos_destacados">Productos Destacados</string>
+
     <!--CARRUSEL-->
     <string name="categoria_herramientas">Herramientas</string>
     <string name="categoria_construccion">Construcción</string>
     <string name="categoria_pintura">Pintura</string>
     <string name="categoria_fijaciones">Fijaciones</string>
     <string name="categoria_sanitarios">Sanitarios</string>
+
     <!-- LOGIN -->
     <string name="titulo_login">Ingrese Sesion</string>
     <string name="lbl_usuario">Usuario</string>
@@ -19,7 +21,6 @@
     <string name="btn_ingresar">Ingresar</string>
     <string name="lbl_crear_cuenta">No tienes cuenta?, Registrate</string>
     <string name="jsj_ferreteria">JSJ Ferreteria</string>
-
 
     <string name="producto_martillo">Martillo</string>
     <string name="producto_taladro">Taladro</string>
@@ -59,4 +60,27 @@
     <string name="olvidaste_tu_contrase_a">¿olvidaste tu contraseña?</string>
     <string name="no_tenes_cuenta">¿No tenes cuenta?</string>
     <string name="registrate">Registrate</string>
+    <string name="toast_carrito_vacio">El carrito esta vacio</string>
+    <string name="monto_pagado">Total pagado: $ %.2f</string>
+    <string name="error_campos_vacios">Por favor, complete todos los campos</string>
+    <string name="login_exitoso">Bienvenido, %s!</string>
+    <string name="error_login">Error al iniciar sesión: %s</string>
+
+    <string name="error_password_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="error_passwords_no_coinciden">Las contraseñas no coinciden</string>
+    <string name="registro_exitoso">Registro Exitoso</string>
+    <string name="error_registro">Error en el registro: %s</string>
+
+    <!-- TEXTOS QUE FALTABAN PARA QUE COMPILE EL DISEÑO -->
+    <string name="consultar_api_google_books">Consultar API Google Books</string>
+    <string name="presiona_el_bot_n_para_realizar_la_consulta">Presiona el botón para realizar la consulta</string>
+    <string name="titulo_compra_realizada">¡Compra Realizada!</string>
+    <string name="subtitulo_compra_realizada">Tu pedido se procesó correctamente.</string>
+    <string name="btn_volver_catalogo">Volver al catálogo</string>
+    <string name="titulo_registro">Registro</string>
+    <string name="subtitulo_registro">Crear una nueva cuenta</string>
+    <string name="hint_confirmar_contrasena">Confirmar contraseña</string>
+    <string name="btn_registrarse">Registrarse</string>
+    <string name="ya_tenes_cuenta">¿Ya tenés cuenta?</string>
+    <string name="inicia_sesion">Iniciá sesión acá</string>
 </resources>

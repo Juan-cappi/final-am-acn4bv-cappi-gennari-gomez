@@ -29,23 +29,22 @@ public class CarritoActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Recibimos el carrito que viene de MainActivity (por Intent)
         Intent mensajero = getIntent();
         miCarrito = (Carrito) mensajero.getSerializableExtra("paquete_carrito");
 
-        // Mostramos el total
         totalPagar = findViewById(R.id.tvTotalPagar);
         actualizarTotal();
 
-        // Armamos la lista de tarjetas
         RecyclerView rvCarrito = findViewById(R.id.rvCarrito);
         rvCarrito.setLayoutManager(new LinearLayoutManager(this));
-        rvCarrito.setAdapter(new CarritoAdapter(miCarrito.listaProducto, this::actualizarTotal));
 
-        // Botón Pagar: manda el total a la pantalla de compra realizada
+        // ACA ESTÁ EL ARREGLO: Pasamos listaItems al adaptador
+        rvCarrito.setAdapter(new CarritoAdapter(miCarrito.listaItems, this::actualizarTotal));
+
         Button btnPagar = findViewById(R.id.btnPagar);
         btnPagar.setOnClickListener(v -> {
-            if (miCarrito.listaProducto.isEmpty()) {
+            // ACA TAMBIÉN: Revisamos si listaItems está vacía
+            if (miCarrito.listaItems.isEmpty()) {
                 Toast.makeText(this, R.string.toast_carrito_vacio, Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -56,8 +55,7 @@ public class CarritoActivity extends AppCompatActivity {
         });
     }
 
-    // Recalcula y muestra el total (se llama al abrir y al eliminar un producto)
     private void actualizarTotal() {
-        totalPagar.setText(getString(R.string.total_a_pagar, miCarrito.calcularTotal()));
+        totalPagar.setText("Total a pagar: $ " + miCarrito.calcularTotal());
     }
 }

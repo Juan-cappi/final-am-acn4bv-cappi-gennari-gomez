@@ -52,11 +52,11 @@ public class LoginActivity extends AppCompatActivity {
             mAuth.signInWithEmailAndPassword(email, password)
                     .addOnCompleteListener(this, task -> {
                         if (task.isSuccessful()) {
-                            Toast.makeText(this, getString(R.string.login_exitoso, email), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, getString(R.string.login_exitoso, email), Toast.LENGTH_SHORT).show();
                             finish();
                         } else {
                             String msg = task.getException() != null ? task.getException().getMessage() : "";
-                            Toast.makeText(this, getString(R.string.error_login, msg), Toast.LENGTH_LONG).show();
+                            Toast.makeText(LoginActivity.this, getString(R.string.error_login, msg), Toast.LENGTH_LONG).show();
                         }
                     });
         });

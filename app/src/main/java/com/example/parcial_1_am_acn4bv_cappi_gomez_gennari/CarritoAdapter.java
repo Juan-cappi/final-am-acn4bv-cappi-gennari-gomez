@@ -15,20 +15,19 @@ import java.util.Locale;
 
 public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.ProductoViewHolder> {
 
-    // Aviso a la pantalla cuando el carrito cambia (para recalcular el total)
     public interface OnCarritoCambiadoListener {
         void onCarritoCambiado();
     }
 
-    private final List<Producto> productos;
+    // 1) CAMBIO: Ahora usamos ItemCarrito, que tiene el producto y su cantidad
+    private final List<ItemCarrito> listaItems;
     private final OnCarritoCambiadoListener listener;
 
-    public CarritoAdapter(List<Producto> productos, OnCarritoCambiadoListener listener) {
-        this.productos = productos;
+    public CarritoAdapter(List<ItemCarrito> listaItems, OnCarritoCambiadoListener listener) {
+        this.listaItems = listaItems;
         this.listener = listener;
     }
 
-    // 1) Crea una tarjeta vacia a partir de tarjeta_carrito.xml
     @NonNull
     @Override
     public ProductoViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -37,38 +36,63 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
         return new ProductoViewHolder(vista);
     }
 
-    // 2) Llena la tarjeta con los datos del producto de esa posicion
     @Override
     public void onBindViewHolder(@NonNull ProductoViewHolder holder, int position) {
-        Producto p = productos.get(position);
+        // 2) Extraemos el ItemCarrito y el Producto de adentro
+        ItemCarrito item = listaItems.get(position);
+        Producto p = item.getProducto();
+
         holder.ivFoto.setImageResource(p.getImagenResId());
         holder.tvTitulo.setText(p.getNombre());
-        holder.tvPrecio.setText(String.format(new Locale("es", "AR"), "$ %,.2f", p.getPrecio()));
-        holder.tvCantidad.setText(String.valueOf(1));
 
+        // Muestra el subtotal del ítem (precio x cantidad)
+        holder.tvPrecio.setText(String.format(new Locale("es", "AR"), "$ %,.2f", item.getSubtotal()));
+
+        // Muestra la cantidad real que tiene el objeto
+        holder.tvCantidad.setText(String.valueOf(item.getCantidad()));
+
+        // --- LÓGICA DE BOTONES ---
+
+        // Botón Sumar (+)
+        holder.btnSumar.setOnClickListener(v -> {
+            item.sumarCantidad();
+            notifyItemChanged(position); // Refresca solo esta tarjeta (cantidad y subtotal)
+            listener.onCarritoCambiado(); // Le avisa a la Activity que sume el total final
+        });
+
+        // Botón Restar (-)
+        holder.btnRestar.setOnClickListener(v -> {
+            item.restarCantidad();
+            notifyItemChanged(position);
+            listener.onCarritoCambiado();
+        });
+
+        // Botón Eliminar
         holder.btnEliminar.setOnClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
             if (pos != RecyclerView.NO_POSITION) {
-                productos.remove(pos);
+                listaItems.remove(pos);
                 notifyItemRemoved(pos);
                 listener.onCarritoCambiado();
             }
         });
     }
 
-    // 3) Cuantas tarjetas hay que dibujar
     @Override
     public int getItemCount() {
-        return productos.size();
+        return listaItems.size();
     }
 
-    // ViewHolder: guarda las vistas de UNA tarjeta para no buscarlas cada vez
     static class ProductoViewHolder extends RecyclerView.ViewHolder {
         final ImageView ivFoto;
         final TextView tvTitulo;
         final TextView tvPrecio;
         final TextView tvCantidad;
         final Button btnEliminar;
+
+        // 3) CAMBIO: Declaramos los botones nuevos
+        final Button btnSumar;
+        final Button btnRestar;
 
         ProductoViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -77,6 +101,11 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
             tvPrecio = itemView.findViewById(R.id.tvPrecioProducto);
             tvCantidad = itemView.findViewById(R.id.tvCantidad);
             btnEliminar = itemView.findViewById(R.id.btnEliminar);
+
+            // ¡OJO ACÁ! Asegurate de que R.id.btnSumar y R.id.btnRestar
+            // sean exactamente los IDs que les pusiste en tarjeta_carrito.xml
+            btnSumar = itemView.findViewById(R.id.btnSumar);
+            btnRestar = itemView.findViewById(R.id.btnRestar);
         }
     }
 }
