@@ -56,6 +56,6 @@ public class CarritoActivity extends AppCompatActivity {
     }
 
     private void actualizarTotal() {
-        totalPagar.setText("Total a pagar: $ " + miCarrito.calcularTotal());
+        totalPagar.setText(getString(R.string.total_a_pagar, miCarrito.calcularTotal()));
     }
 }
