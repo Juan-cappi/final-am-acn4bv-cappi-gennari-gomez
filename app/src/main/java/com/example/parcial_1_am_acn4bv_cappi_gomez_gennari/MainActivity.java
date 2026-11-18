@@ -1,5 +1,5 @@
 package com.example.parcial_1_am_acn4bv_cappi_gomez_gennari;
-
+import com.bumptech.glide.Glide;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -174,7 +174,7 @@ public class MainActivity extends AppCompatActivity {
         tarjeta.setLayoutParams(params);
 
         ImageView imageView = new ImageView(this);
-        imageView.setImageResource(p.getImagenResId());
+        Glide.with(this).load(p.getImagenResId()).into(imageView);
 
         int imageSize = getResources().getDimensionPixelSize(R.dimen.product_image_size);
         LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(imageSize, imageSize);

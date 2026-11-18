@@ -10,6 +10,8 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+
 import java.util.List;
 import java.util.Locale;
 
@@ -42,7 +44,7 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
         ItemCarrito item = listaItems.get(position);
         Producto p = item.getProducto();
 
-        holder.ivFoto.setImageResource(p.getImagenResId());
+        Glide.with(holder.itemView.getContext()).load(p.getImagenResId()).into(holder.ivFoto);
         holder.tvTitulo.setText(p.getNombre());
 
         // Muestra el subtotal del ítem (precio x cantidad)
