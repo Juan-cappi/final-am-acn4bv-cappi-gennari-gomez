@@ -57,18 +57,21 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
 
         // Botón Sumar (+)
         holder.btnSumar.setOnClickListener(v -> {
-            item.sumarCantidad();
-            notifyItemChanged(position); // Refresca solo esta tarjeta (cantidad y subtotal)
-            listener.onCarritoCambiado(); // Le avisa a la Activity que sume el total final
+            int pos = holder.getBindingAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION) return;
+            listaItems.get(pos).sumarCantidad();
+            notifyItemChanged(pos);
+            listener.onCarritoCambiado();
         });
 
         // Botón Restar (-)
         holder.btnRestar.setOnClickListener(v -> {
-            item.restarCantidad();
-            notifyItemChanged(position);
+            int pos = holder.getBindingAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION) return;
+            listaItems.get(pos).restarCantidad();
+            notifyItemChanged(pos);
             listener.onCarritoCambiado();
         });
-
         // Botón Eliminar
         holder.btnEliminar.setOnClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
