@@ -1,4 +1,4 @@
-package com.example.parcial_1_am_acn4bv_cappi_gomez_gennari;
+package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
 
 import org.junit.Test;
 

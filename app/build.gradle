@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace 'com.example.parcial_1_am_acn4bv_cappi_gomez_gennari'
+    namespace 'com.example.parcial_2_am_acn4bv_cappi_gomez_gennari'
     compileSdk {
         version = release(37)
     }
