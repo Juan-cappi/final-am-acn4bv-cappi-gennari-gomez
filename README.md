@@ -131,7 +131,7 @@ Se abre al tocar el ícono de usuario del catálogo cuando ya hay una sesión in
 
 Se llega desde el botón **"Manuales y guías de bricolaje"** del catálogo. La pantalla tiene un botón que consulta la API pública de Open Library (`https://openlibrary.org/search.json`) y muestra una lista de libros de carpintería y bricolaje con su autor, pensada como material de consulta para los clientes de la ferretería.
 
-<img src="docs/mock-manuales.png" alt="Pantalla de manuales con la portada de un libro y la lista de resultados" width="260">
+<img src="docs/mock-apy-activity.png" alt="Pantalla de manuales con la portada de un libro y la lista de resultados" width="260">
 
 *Figura 7. Manuales y guías de bricolaje, con la portada del primer resultado.*
 
