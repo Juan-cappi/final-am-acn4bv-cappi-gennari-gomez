@@ -1,20 +1,21 @@
 package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
 
 import com.bumptech.glide.Glide;
+import com.google.firebase.auth.FirebaseAuth;
+
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.TypedValue;
-import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
-import android.widget.EditText;
-import android.text.Editable;
-import android.text.TextWatcher;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -58,23 +59,20 @@ public class MainActivity extends AppCompatActivity {
         btnLibrosApi.setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ApiActivity.class)));
 
-        ivUsuario.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, LoginActivity.class);
-                startActivity(intent);
+        ivUsuario.setOnClickListener(v -> {
+            if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+                startActivity(new Intent(MainActivity.this, PerfilActivity.class));
+            } else {
+                startActivity(new Intent(MainActivity.this, LoginActivity.class));
             }
         });
 
-        ivCarrito.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Toast.makeText(MainActivity.this, getString(R.string.toast_abriendo_carrito), Toast.LENGTH_SHORT).show();
+        ivCarrito.setOnClickListener(v -> {
+            Toast.makeText(MainActivity.this, getString(R.string.toast_abriendo_carrito), Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(MainActivity.this, CarritoActivity.class);
-                intent.putExtra("paquete_carrito", miCarrito);
-                startActivity(intent);
-            }
+            Intent intent = new Intent(MainActivity.this, CarritoActivity.class);
+            intent.putExtra("paquete_carrito", miCarrito);
+            startActivity(intent);
         });
 
         etBuscar.addTextChangedListener(new TextWatcher() {
