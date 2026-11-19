@@ -61,7 +61,7 @@
     <string name="no_tenes_cuenta">¿No tenes cuenta?</string>
     <string name="registrate">Registrate</string>
     <string name="toast_carrito_vacio">El carrito esta vacio</string>
-    <string name="monto_pagado">Total pagado: $ %.2f</string>
+    <string name="monto_pagado">Total pagado: $ %1$,.2f</string>
     <string name="error_campos_vacios">Por favor, complete todos los campos</string>
     <string name="login_exitoso">Bienvenido, %s!</string>
     <string name="error_login">Error al iniciar sesión: %s</string>
