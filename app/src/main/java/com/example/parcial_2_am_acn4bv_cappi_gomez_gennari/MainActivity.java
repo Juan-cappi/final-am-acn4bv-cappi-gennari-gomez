@@ -54,6 +54,10 @@ public class MainActivity extends AppCompatActivity {
         EditText etBuscar = findViewById(R.id.etBuscar);
         ImageView ivUsuario = findViewById(R.id.ivUsuario);
 
+        Button btnLibrosApi = findViewById(R.id.btnLibrosApi);
+        btnLibrosApi.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, ApiActivity.class)));
+
         // le asigno un escuchador de eventos al login
         ivUsuario.setOnClickListener(new View.OnClickListener() {
             @Override

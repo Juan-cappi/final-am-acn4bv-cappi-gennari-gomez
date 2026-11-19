@@ -49,6 +49,8 @@
             android:contentDescription="@string/desc_usuario"
             app:srcCompat="@drawable/baseline_person_24" />
 
+
+
     </LinearLayout>
 
     <EditText
@@ -213,6 +215,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnLibrosApi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/padding_screen"
+                android:text="@string/btn_libros_api" />
 
             <TextView
                 android:id="@+id/tvProductosDestacados"
