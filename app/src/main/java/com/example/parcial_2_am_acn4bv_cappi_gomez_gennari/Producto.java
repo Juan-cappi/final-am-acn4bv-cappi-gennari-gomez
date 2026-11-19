@@ -6,13 +6,13 @@ public class Producto implements Serializable {
     private final String nombre;
     private final String categoria;
     private final double precio;
-    private final int imagenResId;
+    private final String imagenUrl;
 
-    public Producto(String nombre, String categoria, double precio, int imagenResId) {
+    public Producto(String nombre, String categoria, double precio, String imagenUrl) {
         this.nombre = nombre;
         this.categoria = categoria;
         this.precio = precio;
-        this.imagenResId = imagenResId;
+        this.imagenUrl = imagenUrl;
     }
 
     public String getNombre() {
@@ -27,7 +27,7 @@ public class Producto implements Serializable {
         return precio;
     }
 
-    public int getImagenResId() {
-        return imagenResId;
+    public String getImagenUrl() {
+        return imagenUrl;
     }
 }
