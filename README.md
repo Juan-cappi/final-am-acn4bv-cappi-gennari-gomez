@@ -1,43 +1,52 @@
-# JSJ Ferretería – Informe de la pantalla (Parcial 1)
+# JSJ Ferretería
 
-- **Materia:** Aplicaciones Móviles – Comisión ACN4BV
-- **Profesor:** Sergio Medina
-- **Integrantes:** Cappi Juan Manuel, Gennari Jonathan Marcelo, Gomez Pereyra Santiago
-- **Tecnología:** Android (Java), Android Studio
+**Informe de la aplicación móvil Android (Java, Android Studio)**  
+*APLICACIONES MÓVILES • COMISIÓN ACN4BV • PARCIAL 2*
+
+| Dato | Detalle |
+|---|---|
+| **Materia** | Aplicaciones Móviles – Comisión ACN4BV |
+| **Profesor** | Sergio Medina |
+| **Integrantes** | Cappi, Juan Manuel · Gennari, Jonathan Marcelo · Gomez Pereyra, Santiago |
+| **Repositorio** | `parcial-2-am-acn4bv-cappi-gennari-gomez` |
+| **Tecnologías** | Android (Java), Android Studio, Firebase Authentication, Retrofit 2 + OkHttp + Gson, Glide |
+| **Entrega** | Noviembre 2026 |
 
 ---
 
-## 1. Descripción de la app
+## 1. De qué trata la app
 
-**JSJ Ferretería** es una app de compra de productos de ferretería para clientes. Permite ver un catálogo de productos, buscarlos por nombre o categoría y agregarlos a un carrito de compras.
+**JSJ Ferretería** es una tienda online pensada para los clientes de una ferretería de barrio. Elegimos esta temática porque es un caso real, con productos que cualquiera conoce (martillos, cemento, pintura, tornillos) y un flujo de compra claro que nos permitía usar todo lo visto en la materia.
 
-La app está pensada para seguir creciendo: en el futuro tendrá carrito completo con cantidades, inicio de sesión y registro. Para este parcial se eligió **una sola pantalla**, como pide la consigna: el catálogo de productos.
+En el Parcial 1 hicimos una sola pantalla: el catálogo. Para este Parcial 2 la app pasó a tener varias pantallas conectadas entre sí:
 
-## 2. Pantalla elegida: Catálogo de productos (vista Cliente)
+- Catálogo con buscador en tiempo real y filtro por categoría.
+- Carrito completo con cantidades, subtotales y total.
+- Pantalla de compra realizada.
+- Login y registro con Firebase Authentication.
+- Una pantalla que consume una API externa (Google Books) usando Retrofit.
 
-Es la pantalla principal de la app: la primera que ve el cliente al abrirla. Se eligió porque concentra la función central de la app (explorar y elegir productos) y permite usar todos los componentes pedidos en la consigna.
+---
 
-### Mock
+## 2. Pantallas y flujo de uso
 
-<img src="docs/mock-catalogo.png" alt="Mock del catálogo" width="280">
+### 2.1 Catálogo (`MainActivity`)
 
-El mock fue diseñado antes de programar la pantalla y sirvió como guía de estructura y estilo.
+Es la pantalla inicial. Desde acá se llega al carrito y al login.
 
-### Estructura de la pantalla (de arriba hacia abajo)
+<img src="docs/mock-catalogo.png" alt="Catálogo con buscador, categorías y tarjetas de producto" width="260">
+
+*Figura 1. Catálogo con buscador, categorías y tarjetas de producto.*
 
 | Zona | Contenido | Componentes |
 |---|---|---|
-| Encabezado | Logo, nombre "JSJ Ferretería", ícono de carrito e ícono de usuario | `LinearLayout` horizontal, `ImageView`, `TextView` |
-| Buscador | Campo "Buscar productos, marcas..." | `EditText` |
-| Categorías | Carrusel horizontal con ícono y nombre de cada categoría | `HorizontalScrollView`, `LinearLayout`, `ImageView`, `TextView` |
-| Productos destacados | Título y lista de tarjetas de producto | `ScrollView`, `LinearLayout` vertical, `TextView` |
-| Tarjeta de producto | Imagen, nombre, categoría, precio y botón "Agregar" | Creada por código Java: `LinearLayout`, `ImageView`, `TextView`, `Button` |
+| Encabezado | Logo, "JSJ Ferretería", ícono de carrito e ícono de usuario | `LinearLayout` horizontal, `ImageView`, `TextView` |
+| Buscador | Campo "Buscar productos, marcas..." que filtra mientras se escribe | `EditText`, `TextWatcher` |
+| Categorías | Carrusel horizontal; al tocar una se filtra y al volver a tocarla se quita el filtro | `HorizontalScrollView`, `LinearLayout`, `ImageView`, `TextView` |
+| Productos destacados | Lista vertical de tarjetas armadas desde Java | `ScrollView`, `LinearLayout` vertical |
+| Tarjeta de producto | Imagen, nombre, categoría, precio y botón "Agregar" | `LinearLayout`, `ImageView`, `TextView`, `Button` |
 
-El contenedor raíz de la pantalla es un `ConstraintLayout`, que ubica el encabezado, el buscador, las categorías y la lista de productos.
-
-### Contenido
-
-Los productos son realistas y tienen imagen propia:
+**Productos cargados:**
 
 | Producto | Categoría | Precio |
 |---|---|---|
@@ -48,60 +57,149 @@ Los productos son realistas y tienen imagen propia:
 | Tornillos | Fijaciones | $ 3.200,00 |
 | Grifería | Sanitarios | $ 41.000,00 |
 
-## 3. Funcionalidades y flujo de uso
+**Qué pasa al usarla:**
 
-1. El cliente abre la app y ve el catálogo con el encabezado, el buscador, las categorías y los productos destacados.
-2. Puede deslizar horizontalmente las categorías y verticalmente la lista de productos.
-3. Puede escribir en el **buscador** y la lista se filtra en tiempo real por nombre o categoría del producto.
-4. Al tocar **Agregar** en un producto, este se suma al carrito y aparece un mensaje (`Toast`) que dice `Producto agregado: <nombre>`.
-5. Al tocar el **ícono del carrito** del encabezado, aparece un mensaje (`Toast`) y se abre la pantalla del carrito, que recibe los productos agregados y muestra el total a pagar.
+- Se puede escribir en el buscador y la lista se filtra por nombre o categoría.
+- Se puede tocar una categoría del carrusel para ver solo esos productos.
+- Al tocar **Agregar**, el producto va al carrito y sale un `Toast` (`"Producto agregado: ..."`).
+- Al tocar el carrito se abre `CarritoActivity`, y al tocar el usuario se abre `LoginActivity`.
 
-### Requisitos del parcial y dónde se cumplen
+---
 
-| Requisito | Dónde |
+### 2.2 Carrito (`CarritoActivity`)
+
+Muestra lo que el cliente fue agregando en un `RecyclerView`.
+
+<img src="docs/mock-carrito.png" alt="Carrito con controles de cantidad, eliminar y total a pagar" width="260">
+
+*Figura 2. Carrito con controles de cantidad (+ / −), eliminar y total a pagar.*
+
+- Si se agrega un producto que ya estaba, se suma la cantidad en lugar de duplicar la tarjeta.
+- Los botones `+` y `−` cambian la cantidad (mínimo 1) y recalculan el subtotal y el total al instante.
+- Cada tarjeta tiene un botón **Eliminar**.
+- Al tocar **Pagar** se valida que el carrito no esté vacío; si lo está, aparece un `Toast` y no se avanza.
+
+---
+
+### 2.3 Compra realizada (`CompraActivity`)
+
+<img src="docs/mock-compra.png" alt="Confirmación de compra con el monto abonado" width="260">
+
+*Figura 3. Confirmación de compra con el monto abonado.*
+
+Recibe por `Intent` el monto total (`total_pagado`) y lo muestra con dos decimales. El botón **Volver al catálogo** limpia el historial de pantallas (`FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK`) y reinicia la app con el carrito vacío.
+
+---
+
+### 2.4 Login y registro (`LoginActivity` y `RegistroActivity`)
+
+Se abren desde el ícono de usuario del catálogo. Usan **Firebase Authentication** con correo y contraseña.
+
+| <img src="docs/mock-login.png" alt="Inicio de sesión" width="240"> | <img src="docs/mock-registro.png" alt="Registro de usuario" width="240"> |
+| :---: | :---: |
+| *Figura 4. Inicio de sesión.* | *Figura 5. Registro de usuario.* |
+
+- **Registro:** antes de llamar a Firebase se valida que no haya campos vacíos, que la contraseña tenga al menos 6 caracteres y que las dos contraseñas coincidan.
+- **Login:** valida campos vacíos y después hace `signInWithEmailAndPassword`.
+- En ambos casos se informa el resultado con `Toast`, incluyendo el mensaje de error de Firebase si algo falla.
+
+---
+
+### 2.5 Consumo de API (`ApiActivity`)
+
+Pantalla con un botón que consulta la API pública de Google Books (`https://www.googleapis.com/books/v1/volumes`) y muestra la respuesta.
+
+- Primero se verifica la conexión con `ConnectivityManager`; si no hay internet se avisa en pantalla.
+- La consulta está declarada en la interfaz `GoogleBooksApi` (`@GET("volumes")` con `@Query`) y se ejecuta con Retrofit usando `Call.enqueue(...)`. Reemplaza la versión anterior con `AsyncTask` y `HttpURLConnection`, que está deprecada.
+
+---
+
+## 3. Estructura del código
+
+| Archivo | Qué hace |
 |---|---|
-| ConstraintLayout | Raíz de `activity_main.xml` |
-| LinearLayout vertical y horizontal | Encabezado (horizontal) y lista de productos (vertical) en `activity_main.xml`; tarjetas en `MainActivity.java` |
-| Button | Botón "Agregar" de cada tarjeta |
-| TextView | Título, nombre de app, categorías, nombre, categoría y precio de cada producto |
-| Contenido realista con imágenes | Productos con nombre y precio reales, imagen por producto e íconos de categoría |
-| Evento | `setOnClickListener` en el botón "Agregar" y en el ícono del carrito; `TextWatcher` en el buscador |
-| Elemento dinámico | Las tarjetas de producto se crean por código Java (`crearTarjeta()` en `MainActivity.java`) |
-| Comportamiento dinámico | Agregar productos al carrito y filtrar la lista mientras se escribe |
+| `MainActivity.java` | Catálogo, buscador, filtro por categorías, tarjetas dinámicas con Glide y navegación |
+| `Producto.java` | Modelo del producto (nombre, categoría, precio, imagen). Es `Serializable` |
+| `ItemCarrito.java` | Un producto con su cantidad; suma, resta (mínimo 1) y calcula el subtotal |
+| `Carrito.java` | Lógica del carrito: agrupa repetidos, guarda los `ItemCarrito` y calcula el total |
+| `CarritoActivity.java` | Arma el `RecyclerView`, muestra el total y valida el pago |
+| `CarritoAdapter.java` | Adaptador del `RecyclerView`: imágenes con Glide y eventos de `+`, `−` y Eliminar |
+| `CompraActivity.java` | Comprobante de compra y vuelta al catálogo |
+| `LoginActivity.java` | Inicio de sesión con Firebase |
+| `RegistroActivity.java` | Alta de usuarios con validaciones y Firebase |
+| `GoogleBooksApi.java` | Interfaz de Retrofit con el endpoint de Google Books |
+| `ApiActivity.java` | Ejecuta la consulta asíncrona y muestra el resultado |
 
-## 4. Diseño y organización de recursos
+**Pasaje de datos entre activities:** `MainActivity` le manda el `Carrito` a `CarritoActivity` con `putExtra("paquete_carrito", miCarrito)` (por eso `Carrito` es `Serializable`), y `CarritoActivity` le manda el total a `CompraActivity` con `putExtra("total_pagado", ...)`.
 
-**Colores:** paleta roja, blanca y negra, definida en `res/values/colors.xml`.
+---
 
-| Nombre | Valor | Uso |
-|---|---|---|
-| `rojo_principal` | `#C8102E` | Botones y precios |
-| `negro` | `#1A1A1A` | Textos principales |
-| `blanco` | `#FFFFFF` | Fondo y texto de botones |
-| `fondo_gris_claro` | `#F5F5F5` | Buscador y tarjetas |
-| `texto_secundario` | `#757575` | Categorías |
+## 4. Librerías
 
-**Strings:** todos los textos de la interfaz están en `res/values/strings.xml`.
+- **Firebase Authentication:** registro e inicio de sesión (proyecto `jsj-ferreteria`, configurado con `google-services.json`).
+- **Glide `4.16.0`:** descarga y muestra las imágenes de los productos en el catálogo y en el carrito.
+- **Retrofit `2.9.0` + `converter-gson` + OkHttp:** consumo de la API REST y conversión del JSON.
+- **RecyclerView y ConstraintLayout (AndroidX):** lista del carrito y layouts.
 
-**Dimensiones:** espaciados, tamaños de íconos, imágenes y textos están en `res/values/dimens.xml`.
+---
 
-## 5. Próximas pantallas
+## 5. Diseño y recursos
 
-Fuera del alcance de este parcial, la app va a seguir creciendo con:
+Usamos una paleta roja, negra y blanca, parecida a la de las ferreterías, y dejamos todo centralizado en `res/values/`:
 
-- **Carrito completo:** lista de productos agregados con cantidades, botón para eliminar, total a pagar y botón "Pagar".
-
-<img src="docs/mock-carrito.png" alt="Mock del carrito" width="280">
-
-- **Inicio de sesión y registro.**
-
-## 6. Estado actual
-
-| Elemento | Estado |
+| Archivo | Contenido |
 |---|---|
-| Catálogo con productos, imágenes y botón "Agregar" | Implementado |
-| Envío de productos al carrito | Implementado |
-| Buscador por nombre y categoría de producto | Implementado |
+| `colors.xml` | `rojo_principal` `#C8102E` (botones y precios), `negro` `#1A1A1A` (títulos), `blanco` `#FFFFFF`, `fondo_gris_claro` `#F5F5F5` (tarjetas e inputs), `texto_secundario` `#757575` (categorías) |
+| `strings.xml` | Todos los textos: nombres de productos, categorías, formularios, mensajes `Toast` y formato de precios |
+| `dimens.xml` | Márgenes, paddings, tamaños de íconos e imágenes, botones de cantidad y tamaños de texto |
+
+Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas de login y registro con el mismo estilo del catálogo.
+
+---
+
+## 6. Requisitos de la consigna
+
+### Mínimos
+
+| Requisito | Dónde se cumple |
+|---|---|
+| Varias pantallas con navegación | Catálogo → Carrito → Compra, Catálogo → Login ↔ Registro, y `ApiActivity` |
+| Informe por pantalla con flujo de uso y mock | Sección 2 de este informe |
+| `ConstraintLayout` | Layouts de las pantallas principales |
+| `LinearLayout` vertical y horizontal | Encabezado (horizontal), lista de productos (vertical) y tarjetas |
+| `Button` | "Agregar", "Pagar", "Ingresar", "Registrarse", "Volver al catálogo" |
+| `TextView` | Títulos, nombres, categorías, precios y totales |
+| Contenido real con imágenes | Productos con nombre y precio reales, con foto e íconos de categoría |
+| Al menos un evento | `setOnClickListener` en botones e íconos y `TextWatcher` en el buscador |
+| Comportamiento dinámico | Se agregan productos al carrito, se modifican cantidades y se filtra la lista en vivo |
+| Commits de ambos integrantes | Ver historial del repositorio en GitHub |
+
+### Agregados
+
+| Punto | Dónde |
+|---|---|
+| Colores, strings y dimens organizados | `colors.xml`, `strings.xml`, `dimens.xml` |
+| Más interacciones | Buscador en vivo, filtro por categoría con deselección, `+/−/eliminar`, validación de carrito vacío |
+| Pasaje de datos y uso de extras | `Intent` con `paquete_carrito` y `total_pagado` |
+| Descarga de imágenes desde URL | Glide |
+| Contenido desde URL con una librería | Retrofit + OkHttp + Gson (Google Books) |
+| Firebase Auth | `LoginActivity` y `RegistroActivity` |
+| Convención de commits | Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`) |
+
+---
+
+## 7. Estado actual
+
+| Funcionalidad | Estado |
+|---|---|
+| Catálogo con imágenes y botón "Agregar" | Implementado |
+| Buscador por nombre y categoría | Implementado |
+| Filtro desde el carrusel de categorías | Implementado |
+| Carrito con `RecyclerView`, cantidades, subtotales y eliminar | Implementado |
+| Validación de carrito vacío y compra realizada | Implementado |
+| Login y registro con Firebase | Implementado |
+| Consumo de API con Retrofit | Implementado |
+
 | Carrusel de categorías | Solo visual, todavía sin filtrar por categoría |
 | Pantalla del carrito | Parcial: muestra el total, falta la lista con cantidades y eliminar |
 | Inicio de sesión y registro | Pendientes |
