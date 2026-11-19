@@ -35,14 +35,15 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name="com.example.parcial_2_am_acn4bv_cappi_gomez_gennari.PerfilActivity"
+            android:exported="false" />
+        <activity
             android:name="com.example.parcial_2_am_acn4bv_cappi_gomez_gennari.CarritoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-
         <activity
             android:name="com.example.parcial_2_am_acn4bv_cappi_gomez_gennari.CompraActivity"
             android:exported="false" />
-
         <activity
             android:name="com.example.parcial_2_am_acn4bv_cappi_gomez_gennari.ApiActivity"
             android:exported="false"
