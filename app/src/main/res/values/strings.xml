@@ -90,5 +90,16 @@
     <string name="api_sin_resultados">No se encontraron resultados.</string>
     <string name="btn_libros_api">Manuales y guias de bricolaje </string>
 
-
+    <!-- VALIDACIONES AUTH -->
+    <string name="error_email_vacio">Ingresá tu correo electrónico</string>
+    <string name="error_email_invalido">Ingresá un correo electrónico válido</string>
+    <string name="error_password_vacia">Ingresá una contraseña</string>
+    <string name="error_password_espacios">La contraseña no puede contener espacios</string>
+    <string name="error_confirmar_password_vacia">Confirmá tu contraseña</string>
+    <string name="error_firebase_credenciales">Correo o contraseña incorrectos</string>
+    <string name="error_firebase_usuario_no_existe">No existe una cuenta con ese correo</string>
+    <string name="error_firebase_email_en_uso">Ese correo ya está registrado</string>
+    <string name="error_firebase_red">Sin conexión a internet. Revisá tu red</string>
+    <string name="reset_password_enviado">Te enviamos un correo a %1$s para restablecer tu contraseña</string>
+    <string name="error_reset_password">No se pudo enviar el correo: %1$s</string>
 </resources>
