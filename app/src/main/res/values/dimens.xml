@@ -20,7 +20,7 @@
 
         <!-- Tarjeta del carrito -->
         <dimen name="spacing_small">8dp</dimen>
-        <dimen name="boton_cantidad_size">48dp</dimen>
+        <dimen name="boton_cantidad_size">36dp</dimen>
         <dimen name="cantidad_ancho_min">36dp</dimen>
 
         <!-- Tamaños de texto -->
