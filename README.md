@@ -9,7 +9,7 @@
 | **Profesor** | Sergio Medina |
 | **Integrantes** | Cappi, Juan Manuel · Gennari, Jonathan Marcelo · Gomez Pereyra, Santiago |
 | **Repositorio** | `parcial-2-am-acn4bv-cappi-gennari-gomez` |
-| **Tecnologías** | Android (Java), Android Studio, Firebase Authentication, Retrofit 2 + OkHttp + Gson, Glide |
+| **Tecnologías** | Android (Java), Android Studio, Firebase Authentication, Firebase Firestore, Glide, Retrofit |
 | **Entrega** | Noviembre 2026 |
 
 ---
@@ -24,7 +24,10 @@ En el Parcial 1 hicimos una sola pantalla: el catálogo. Para este Parcial 2 la 
 - Carrito completo con cantidades, subtotales y total.
 - Pantalla de compra realizada.
 - Login y registro con Firebase Authentication.
-- Una pantalla que consume una API externa (Google Books) usando Retrofit.
+- Una pantalla de manuales y guías de bricolaje que consume la API pública de Open Library con Retrofit, accesible desde un botón del catálogo.
+- Guardado del pedido en Firebase Firestore al pagar.
+- Pantalla de perfil con el correo del usuario logueado y cierre de sesión.
+- Recuperación de contraseña desde el login (correo de restablecimiento de Firebase).
 
 ---
 
@@ -32,7 +35,7 @@ En el Parcial 1 hicimos una sola pantalla: el catálogo. Para este Parcial 2 la 
 
 ### 2.1 Catálogo (`MainActivity`)
 
-Es la pantalla inicial. Desde acá se llega al carrito y al login.
+Es la pantalla inicial. Desde acá se llega al carrito, al login o al perfil (según haya o no una sesión iniciada) y a la sección de manuales.
 
 <img src="docs/mock-catalogo.png" alt="Catálogo con buscador, categorías y tarjetas de producto" width="260">
 
@@ -62,7 +65,9 @@ Es la pantalla inicial. Desde acá se llega al carrito y al login.
 - Se puede escribir en el buscador y la lista se filtra por nombre o categoría.
 - Se puede tocar una categoría del carrusel para ver solo esos productos.
 - Al tocar **Agregar**, el producto va al carrito y sale un `Toast` (`"Producto agregado: ..."`).
-- Al tocar el carrito se abre `CarritoActivity`, y al tocar el usuario se abre `LoginActivity`.
+- Al tocar el carrito se abre `CarritoActivity`.
+- Al tocar el ícono de usuario se abre `PerfilActivity` si hay una sesión iniciada, o `LoginActivity` si no la hay.
+- El botón **"Manuales y guías de bricolaje"** abre `ApiActivity`.
 
 ---
 
@@ -78,6 +83,7 @@ Muestra lo que el cliente fue agregando en un `RecyclerView`.
 - Los botones `+` y `−` cambian la cantidad (mínimo 1) y recalculan el subtotal y el total al instante.
 - Cada tarjeta tiene un botón **Eliminar**.
 - Al tocar **Pagar** se valida que el carrito no esté vacío; si lo está, aparece un `Toast` y no se avanza.
+- Si el carrito tiene productos, el pedido (usuario, productos con cantidad y subtotal, total y fecha) se guarda en **Firebase Firestore**, en la colección `pedidos`, y se avanza a la compra realizada.
 
 ---
 
@@ -95,22 +101,45 @@ Recibe por `Intent` el monto total (`total_pagado`) y lo muestra con dos decimal
 
 Se abren desde el ícono de usuario del catálogo. Usan **Firebase Authentication** con correo y contraseña.
 
-| <img src="docs/mock-login.png" alt="Inicio de sesión" width="240"> | <img src="docs/mock-registro.png" alt="Registro de usuario" width="240"> |
+| <img src="docs/mock-login.jpg" alt="Inicio de sesión" width="240"> | <img src="docs/mock-registro.jpg" alt="Registro de usuario" width="240"> |
 | :---: | :---: |
 | *Figura 4. Inicio de sesión.* | *Figura 5. Registro de usuario.* |
 
 - **Registro:** antes de llamar a Firebase se valida que no haya campos vacíos, que la contraseña tenga al menos 6 caracteres y que las dos contraseñas coincidan.
 - **Login:** valida campos vacíos y después hace `signInWithEmailAndPassword`.
+- **¿Olvidaste tu contraseña?:** valida el correo y envía el mail de restablecimiento con `sendPasswordResetEmail`.
 - En ambos casos se informa el resultado con `Toast`, incluyendo el mensaje de error de Firebase si algo falla.
 
 ---
 
-### 2.5 Consumo de API (`ApiActivity`)
+### 2.5 Perfil (`PerfilActivity`)
 
-Pantalla con un botón que consulta la API pública de Google Books (`https://www.googleapis.com/books/v1/volumes`) y muestra la respuesta.
+Se abre al tocar el ícono de usuario del catálogo cuando ya hay una sesión iniciada.
+
+<img src="docs/mock-perfil.png" alt="Perfil con el correo del usuario y botón para cerrar sesión" width="260">
+
+*Figura 6. Perfil del usuario.*
+
+- Muestra el correo electrónico de la cuenta de Firebase (`FirebaseAuth.getCurrentUser()`).
+- El botón **Cerrar sesión** hace `signOut()`, avisa con un `Toast` y vuelve al catálogo.
+- El enlace **Volver al catálogo** cierra la pantalla.
+- Si por algún motivo no hay sesión, redirige a `LoginActivity`.
+
+---
+
+### 2.6 Manuales y guías de bricolaje (`ApiActivity`)
+
+Se llega desde el botón **"Manuales y guías de bricolaje"** del catálogo. La pantalla tiene un botón que consulta la API pública de Open Library (`https://openlibrary.org/search.json`) y muestra una lista de libros de carpintería y bricolaje con su autor, pensada como material de consulta para los clientes de la ferretería.
+
+<img src="docs/mock-manuales.png" alt="Pantalla de manuales con la portada de un libro y la lista de resultados" width="260">
+
+*Figura 7. Manuales y guías de bricolaje, con la portada del primer resultado.*
 
 - Primero se verifica la conexión con `ConnectivityManager`; si no hay internet se avisa en pantalla.
-- La consulta está declarada en la interfaz `GoogleBooksApi` (`@GET("volumes")` con `@Query`) y se ejecuta con Retrofit usando `Call.enqueue(...)`. Reemplaza la versión anterior con `AsyncTask` y `HttpURLConnection`, que está deprecada.
+- La consulta se hace con **Retrofit** (interfaz `GoogleBooksApi`, conversor Gson) de forma asíncrona con `enqueue`, fuera del hilo principal.
+- Se informan los estados: consultando, sin conexión, error y sin resultados.
+- Si el primer libro con portada tiene `cover_i`, se arma la URL de la imagen en `covers.openlibrary.org` y se muestra con **Glide** cargándola desde internet.
+- Nota: la interfaz conserva el nombre `GoogleBooksApi` porque empezamos con Google Books, que limitaba las consultas anónimas (error 429), y pasamos a Open Library, que no requiere clave.
 
 ---
 
@@ -122,13 +151,14 @@ Pantalla con un botón que consulta la API pública de Google Books (`https://ww
 | `Producto.java` | Modelo del producto (nombre, categoría, precio, imagen). Es `Serializable` |
 | `ItemCarrito.java` | Un producto con su cantidad; suma, resta (mínimo 1) y calcula el subtotal |
 | `Carrito.java` | Lógica del carrito: agrupa repetidos, guarda los `ItemCarrito` y calcula el total |
-| `CarritoActivity.java` | Arma el `RecyclerView`, muestra el total y valida el pago |
+| `CarritoActivity.java` | Arma el `RecyclerView`, muestra el total, valida el pago y guarda el pedido en Firestore |
 | `CarritoAdapter.java` | Adaptador del `RecyclerView`: imágenes con Glide y eventos de `+`, `−` y Eliminar |
 | `CompraActivity.java` | Comprobante de compra y vuelta al catálogo |
-| `LoginActivity.java` | Inicio de sesión con Firebase |
+| `LoginActivity.java` | Inicio de sesión con Firebase y recuperación de contraseña |
+| `PerfilActivity.java` | Muestra el correo del usuario logueado y cierra la sesión |
 | `RegistroActivity.java` | Alta de usuarios con validaciones y Firebase |
-| `GoogleBooksApi.java` | Interfaz de Retrofit con el endpoint de Google Books |
-| `ApiActivity.java` | Ejecuta la consulta asíncrona y muestra el resultado |
+| `ApiActivity.java` | Consulta la API de Open Library con Retrofit y muestra el resultado |
+| `GoogleBooksApi.java` | Interfaz de Retrofit con el pedido `GET search.json` |
 
 **Pasaje de datos entre activities:** `MainActivity` le manda el `Carrito` a `CarritoActivity` con `putExtra("paquete_carrito", miCarrito)` (por eso `Carrito` es `Serializable`), y `CarritoActivity` le manda el total a `CompraActivity` con `putExtra("total_pagado", ...)`.
 
@@ -137,8 +167,9 @@ Pantalla con un botón que consulta la API pública de Google Books (`https://ww
 ## 4. Librerías
 
 - **Firebase Authentication:** registro e inicio de sesión (proyecto `jsj-ferreteria`, configurado con `google-services.json`).
-- **Glide `4.16.0`:** descarga y muestra las imágenes de los productos en el catálogo y en el carrito.
-- **Retrofit `2.9.0` + `converter-gson` + OkHttp:** consumo de la API REST y conversión del JSON.
+- **Firebase Firestore:** guarda los pedidos en la colección `pedidos`.
+- **Retrofit `2.9.0` con conversor Gson:** consulta la API de Open Library en `ApiActivity`.
+- **Glide `4.16.0`:** carga las imágenes de los productos en el catálogo y en el carrito (recursos locales) y la portada de los libros desde una URL en `ApiActivity`.
 - **RecyclerView y ConstraintLayout (AndroidX):** lista del carrito y layouts.
 
 ---
@@ -163,7 +194,7 @@ Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas d
 
 | Requisito | Dónde se cumple |
 |---|---|
-| Varias pantallas con navegación | Catálogo → Carrito → Compra, Catálogo → Login ↔ Registro, y `ApiActivity` |
+| Varias pantallas con navegación | Catálogo → Carrito → Compra; Catálogo → Login ↔ Registro; Catálogo → Perfil; Catálogo → Manuales |
 | Informe por pantalla con flujo de uso y mock | Sección 2 de este informe |
 | `ConstraintLayout` | Layouts de las pantallas principales |
 | `LinearLayout` vertical y horizontal | Encabezado (horizontal), lista de productos (vertical) y tarjetas |
@@ -181,9 +212,11 @@ Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas d
 | Colores, strings y dimens organizados | `colors.xml`, `strings.xml`, `dimens.xml` |
 | Más interacciones | Buscador en vivo, filtro por categoría con deselección, `+/−/eliminar`, validación de carrito vacío |
 | Pasaje de datos y uso de extras | `Intent` con `paquete_carrito` y `total_pagado` |
-| Descarga de imágenes desde URL | Glide |
-| Contenido desde URL con una librería | Retrofit + OkHttp + Gson (Google Books) |
-| Firebase Auth | `LoginActivity` y `RegistroActivity` |
+| Imágenes con una biblioteca | Glide (recursos locales y portadas desde URL) |
+| Imágenes desde una URL | `ApiActivity` carga con Glide la portada de un libro desde `covers.openlibrary.org` |
+| Contenido desde una URL con una librería | `ApiActivity` consulta Open Library con Retrofit |
+| Firebase Auth | `LoginActivity`, `RegistroActivity` y `PerfilActivity` (recuperar contraseña y cerrar sesión) |
+| Firebase Firestore | `CarritoActivity` guarda el pedido en la colección `pedidos` |
 | Convención de commits | Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`) |
 
 ---
@@ -197,5 +230,8 @@ Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas d
 | Filtro desde el carrusel de categorías | Implementado |
 | Carrito con `RecyclerView`, cantidades, subtotales y eliminar | Implementado |
 | Validación de carrito vacío y compra realizada | Implementado |
-| Login y registro con Firebase | Implementado |
-| Consumo de API con Retrofit | Implementado |
+| Login, registro, recuperación de contraseña y perfil con Firebase | Implementado |
+| Pedido guardado en Firestore al pagar | Implementado |
+| Consumo de API (Open Library) con Retrofit y acceso desde el catálogo | Implementado |
+| Imagen desde URL con Glide (portada del libro en Manuales) | Implementado |
+| Imágenes de los productos del catálogo desde URL | Pendiente (siguen siendo recursos locales) |
