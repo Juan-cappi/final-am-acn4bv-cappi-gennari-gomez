@@ -2,6 +2,7 @@ package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -12,11 +13,18 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.FirebaseNetworkException;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 
 public class LoginActivity extends AppCompatActivity {
 
     private FirebaseAuth mAuth;
+    private EditText etEmail;
+    private EditText etPassword;
+    private Button btnIngresar;
+    private TextView tvOlvidastePassword;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,9 +38,10 @@ public class LoginActivity extends AppCompatActivity {
 
         mAuth = FirebaseAuth.getInstance();
 
-        EditText etEmail = findViewById(R.id.etEmail);
-        EditText etPassword = findViewById(R.id.etPassword);
-        Button btnIngresar = findViewById(R.id.button2);
+        etEmail = findViewById(R.id.etEmail);
+        etPassword = findViewById(R.id.etPassword);
+        btnIngresar = findViewById(R.id.button2);
+        tvOlvidastePassword = findViewById(R.id.textView5);
         TextView tvRegistrate = findViewById(R.id.textView7);
 
         tvRegistrate.setOnClickListener(v -> {
@@ -40,25 +49,99 @@ public class LoginActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        btnIngresar.setOnClickListener(v -> {
-            String email = etEmail.getText().toString().trim();
-            String password = etPassword.getText().toString().trim();
+        btnIngresar.setOnClickListener(v -> intentarLogin());
+        tvOlvidastePassword.setOnClickListener(v -> recuperarContrasena());
+    }
 
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, R.string.error_campos_vacios, Toast.LENGTH_SHORT).show();
-                return;
-            }
+    private void intentarLogin() {
+        String email = etEmail.getText().toString().trim();
+        String password = etPassword.getText().toString();
 
-            mAuth.signInWithEmailAndPassword(email, password)
-                    .addOnCompleteListener(this, task -> {
-                        if (task.isSuccessful()) {
-                            Toast.makeText(LoginActivity.this, getString(R.string.login_exitoso, email), Toast.LENGTH_SHORT).show();
-                            finish();
-                        } else {
-                            String msg = task.getException() != null ? task.getException().getMessage() : "";
-                            Toast.makeText(LoginActivity.this, getString(R.string.error_login, msg), Toast.LENGTH_LONG).show();
-                        }
-                    });
-        });
+        if (!validarCamposLogin(email, password)) {
+            return;
+        }
+
+        btnIngresar.setEnabled(false);
+
+        mAuth.signInWithEmailAndPassword(email, password)
+                .addOnCompleteListener(this, task -> {
+                    btnIngresar.setEnabled(true);
+
+                    if (task.isSuccessful()) {
+                        Toast.makeText(LoginActivity.this,
+                                getString(R.string.login_exitoso, email),
+                                Toast.LENGTH_SHORT).show();
+                        finish();
+                    } else {
+                        String mensajeError = obtenerMensajeErrorFirebase(task.getException(), false);
+                        Toast.makeText(LoginActivity.this, mensajeError, Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void recuperarContrasena() {
+        String email = etEmail.getText().toString().trim();
+
+        if (!validarEmail(email)) {
+            return;
+        }
+
+        tvOlvidastePassword.setEnabled(false);
+
+        mAuth.sendPasswordResetEmail(email)
+                .addOnCompleteListener(this, task -> {
+                    tvOlvidastePassword.setEnabled(true);
+
+                    if (task.isSuccessful()) {
+                        Toast.makeText(LoginActivity.this,
+                                getString(R.string.reset_password_enviado, email),
+                                Toast.LENGTH_LONG).show();
+                    } else {
+                        String mensajeError = obtenerMensajeErrorFirebase(task.getException(), true);
+                        Toast.makeText(LoginActivity.this, mensajeError, Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private boolean validarEmail(String email) {
+        if (email.isEmpty()) {
+            etEmail.setError(getString(R.string.error_email_vacio));
+            etEmail.requestFocus();
+            return false;
+        }
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etEmail.setError(getString(R.string.error_email_invalido));
+            etEmail.requestFocus();
+            return false;
+        }
+        return true;
+    }
+
+    private boolean validarCamposLogin(String email, String password) {
+        if (!validarEmail(email)) {
+            return false;
+        }
+        if (password.isEmpty()) {
+            etPassword.setError(getString(R.string.error_password_vacia));
+            etPassword.requestFocus();
+            return false;
+        }
+        return true;
+    }
+
+    private String obtenerMensajeErrorFirebase(Exception e, boolean esReset) {
+        if (e instanceof FirebaseAuthInvalidUserException) {
+            return getString(R.string.error_firebase_usuario_no_existe);
+        }
+        if (e instanceof FirebaseAuthInvalidCredentialsException) {
+            return getString(R.string.error_firebase_credenciales);
+        }
+        if (e instanceof FirebaseNetworkException) {
+            return getString(R.string.error_firebase_red);
+        }
+        String detalle = (e != null && e.getMessage() != null) ? e.getMessage() : "";
+        return esReset
+                ? getString(R.string.error_reset_password, detalle)
+                : getString(R.string.error_login, detalle);
     }
 }
