@@ -101,9 +101,9 @@ Recibe por `Intent` el monto total (`total_pagado`) y lo muestra con dos decimal
 
 Se abren desde el ícono de usuario del catálogo. Usan **Firebase Authentication** con correo y contraseña.
 
-| <img src="docs/mock-login.jpg" alt="Inicio de sesión" width="240"> | <img src="docs/mock-registro.jpg" alt="Registro de usuario" width="240"> |
-| :---: | :---: |
-| *Figura 4. Inicio de sesión.* | *Figura 5. Registro de usuario.* |
+| <img src="docs/mock-login.png" alt="Inicio de sesión" width="240"> | <img src="docs/mock-register.png" alt="Registro de usuario" width="240"> |
+|:-------------------------------------------------------------------:| :---: |
+|                    *Figura 4. Inicio de sesión.*                    | *Figura 5. Registro de usuario.* |
 
 - **Registro:** antes de llamar a Firebase se valida que no haya campos vacíos, que la contraseña tenga al menos 6 caracteres y que las dos contraseñas coincidan.
 - **Login:** valida campos vacíos y después hace `signInWithEmailAndPassword`.
