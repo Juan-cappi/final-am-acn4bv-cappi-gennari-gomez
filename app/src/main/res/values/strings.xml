@@ -102,4 +102,12 @@
     <string name="error_firebase_red">Sin conexión a internet. Revisá tu red</string>
     <string name="reset_password_enviado">Te enviamos un correo a %1$s para restablecer tu contraseña</string>
     <string name="error_reset_password">No se pudo enviar el correo: %1$s</string>
+
+    <!-- PERFIL -->
+    <string name="titulo_perfil">Mi Perfil</string>
+    <string name="subtitulo_perfil">Datos de tu cuenta</string>
+    <string name="lbl_correo_perfil">Correo electrónico</string>
+    <string name="lbl_estado_sesion">Sesión activa</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="toast_sesion_cerrada">Sesión cerrada correctamente</string>
 </resources>
