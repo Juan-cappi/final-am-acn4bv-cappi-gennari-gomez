@@ -3,136 +3,99 @@ package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
-import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Bundle;
-import android.view.View;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.lang.ref.WeakReference;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiActivity extends AppCompatActivity {
 
-    private TextView tvResultado;
+    private TextView tvResultadoApi;
     private Button btnConsultarApi;
+    private GoogleBooksApi api;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_api);
 
-        tvResultado = findViewById(R.id.tvResultadoApi);
+        tvResultadoApi = findViewById(R.id.tvResultadoApi);
         btnConsultarApi = findViewById(R.id.btnConsultarApi);
 
-        btnConsultarApi.setOnClickListener(new View.OnClickListener() {
+        Retrofit retrofit = new Retrofit.Builder()
+                .baseUrl("https://openlibrary.org/")
+                .addConverterFactory(GsonConverterFactory.create())
+                .build();
+        api = retrofit.create(GoogleBooksApi.class);
+
+        btnConsultarApi.setOnClickListener(v -> consultar());
+    }
+
+    private void consultar() {
+        if (!hayConexionRed()) {
+            tvResultadoApi.setText(R.string.api_sin_conexion);
+            return;
+        }
+        tvResultadoApi.setText(R.string.api_consultando);
+
+        api.buscarLibros("carpintería", 10).enqueue(new Callback<JsonObject>() {
             @Override
-            public void onClick(View v) {
-                ejecutarConsulta();
+            public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    Log.e("ApiActivity", "Codigo HTTP: " + response.code());
+                    tvResultadoApi.setText(R.string.api_error);
+                    return;
+                }
+                tvResultadoApi.setText(armarTexto(response.body()));
+            }
+
+            @Override
+            public void onFailure(Call<JsonObject> call, Throwable t) {
+                Log.e("ApiActivity", "Fallo de red", t);
+                tvResultadoApi.setText(R.string.api_error);
             }
         });
     }
 
+    private String armarTexto(JsonObject body) {
+        if (!body.has("docs") || !body.get("docs").isJsonArray()) {
+            return getString(R.string.api_sin_resultados);
+        }
+        JsonArray docs = body.getAsJsonArray("docs");
+        StringBuilder sb = new StringBuilder();
+        for (JsonElement el : docs) {
+            JsonObject libro = el.getAsJsonObject();
+            String titulo = libro.has("title") ? libro.get("title").getAsString() : "-";
+            String autores = "";
+            if (libro.has("author_name") && libro.get("author_name").isJsonArray()) {
+                for (JsonElement a : libro.getAsJsonArray("author_name")) {
+                    if (autores.length() > 0) autores += ", ";
+                    autores += a.getAsString();
+                }
+            }
+            sb.append("• ").append(titulo);
+            if (!autores.isEmpty()) sb.append(" (").append(autores).append(")");
+            sb.append("\n\n");
+        }
+        return sb.length() == 0 ? getString(R.string.api_sin_resultados) : sb.toString();
+    }
+
     private boolean hayConexionRed() {
-        ConnectivityManager connMgr = (ConnectivityManager)
-                getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo networkInfo = null;
-        if (connMgr != null) {
-            networkInfo = connMgr.getActiveNetworkInfo();
-        }
-        return networkInfo != null && networkInfo.isConnected();
-    }
-
-    private void ejecutarConsulta() {
-        if (hayConexionRed()) {
-            tvResultado.setText("Consultando la API...");
-            new FetchBookTask(tvResultado).execute();
-        } else {
-            // Muestra mensaje en el TextView si no hay conexión
-            tvResultado.setText("Sin conexión a Internet. Por favor, verifica tu red.");
-        }
-    }
-
-    private static class FetchBookTask extends AsyncTask<Void, Void, String> {
-
-        private final WeakReference<TextView> mTextViewRef;
-
-        FetchBookTask(TextView textView) {
-            this.mTextViewRef = new WeakReference<>(textView);
-        }
-
-        @Override
-        protected String doInBackground(Void... voids) {
-            HttpURLConnection urlConnection = null;
-            InputStream inputStream = null;
-            String jsonString = null;
-
-            try {
-
-                Uri builtUri = Uri.parse("https://www.googleapis.com/books/v1/volumes").buildUpon()
-                        .appendQueryParameter("q", "pride+prejudice")
-                        .appendQueryParameter("maxResults", "10")
-                        .appendQueryParameter("printType", "books")
-                        .build();
-
-                URL requestUrl = new URL(builtUri.toString());
-
-                urlConnection = (HttpURLConnection) requestUrl.openConnection();
-                urlConnection.setReadTimeout(10000);
-                urlConnection.setConnectTimeout(15000);
-                urlConnection.setRequestMethod("GET");
-                urlConnection.setDoInput(true);
-                urlConnection.connect();
-
-                inputStream = urlConnection.getInputStream();
-                InputStreamReader reader = new InputStreamReader(inputStream);
-
-                char[] buffer = new char[1024];
-                StringBuilder builder = new StringBuilder();
-                int numCharsRead;
-
-                while ((numCharsRead = reader.read(buffer)) != -1) {
-                    builder.append(buffer, 0, numCharsRead);
-                }
-
-                jsonString = builder.toString();
-
-            } catch (IOException e) {
-                e.printStackTrace();
-            } finally {
-                if (urlConnection != null) {
-                    urlConnection.disconnect();
-                }
-                if (inputStream != null) {
-                    try {
-                        inputStream.close();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-            }
-
-            return jsonString;
-        }
-
-        @Override
-        protected void onPostExecute(String result) {
-            super.onPostExecute(result);
-            TextView textView = mTextViewRef.get();
-            if (textView != null) {
-                if (result != null && !result.isEmpty()) {
-                    textView.setText(result);
-                } else {
-                    textView.setText("Error al consultar la API.");
-                }
-            }
-        }
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        if (cm == null) return false;
+        NetworkInfo info = cm.getActiveNetworkInfo();
+        return info != null && info.isConnected();
     }
 }

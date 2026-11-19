@@ -83,4 +83,12 @@
     <string name="btn_registrarse">Registrarse</string>
     <string name="ya_tenes_cuenta">¿Ya tenés cuenta?</string>
     <string name="inicia_sesion">Iniciá sesión acá</string>
+
+    <string name="api_consultando">Consultando la API…</string>
+    <string name="api_sin_conexion">Sin conexión a Internet. Revisá tu red e intentá de nuevo.</string>
+    <string name="api_error">Error al consultar la API.</string>
+    <string name="api_sin_resultados">No se encontraron resultados.</string>
+    <string name="btn_libros_api">Libros recomendados (API)</string>
+
+
 </resources>
