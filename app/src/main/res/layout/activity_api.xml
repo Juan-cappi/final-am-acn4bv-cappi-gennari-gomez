@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:padding="@dimen/padding_api">
 
     <Button
         android:id="@+id/btnConsultarApi"
@@ -14,8 +14,8 @@
     <ImageView
         android:id="@+id/ivPortada"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:layout_marginTop="16dp"
+        android:layout_height="@dimen/alto_portada"
+        android:layout_marginTop="@dimen/padding_api"
         android:contentDescription="@string/desc_portada"
         android:scaleType="fitCenter"
         android:visibility="gone" />
@@ -23,14 +23,14 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="16dp">
+        android:layout_marginTop="@dimen/padding_api">
 
         <TextView
             android:id="@+id/tvResultadoApi"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/presiona_el_bot_n_para_realizar_la_consulta"
-            android:textSize="14sp" />
+            android:textSize="@dimen/texto_resultado_api" />
     </ScrollView>
 
 </LinearLayout>
