@@ -137,12 +137,36 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void cargarProductos() {
-        productos.add(new Producto(getString(R.string.producto_martillo), getString(R.string.categoria_herramientas), 8500, R.drawable.martillocarp));
-        productos.add(new Producto(getString(R.string.producto_taladro), getString(R.string.categoria_herramientas), 68000, R.drawable.taladroperc));
-        productos.add(new Producto(getString(R.string.producto_cemento), getString(R.string.categoria_construccion), 9200, R.drawable.cemento));
-        productos.add(new Producto(getString(R.string.producto_latex), getString(R.string.categoria_pintura), 54000, R.drawable.latexint));
-        productos.add(new Producto(getString(R.string.producto_tornillos), getString(R.string.categoria_fijaciones), 3200, R.drawable.tornillos));
-        productos.add(new Producto(getString(R.string.producto_griferia), getString(R.string.categoria_sanitarios), 41000, R.drawable.grifomez));
+        productos.add(new Producto(
+                getString(R.string.producto_martillo),
+                getString(R.string.categoria_herramientas),
+                8500,
+                "https://media.falabella.com/sodimacAR/3323080_01/w=1160"));
+        productos.add(new Producto(
+                getString(R.string.producto_taladro),
+                getString(R.string.categoria_herramientas),
+                68000,
+                "https://acdn-us.mitiendanube.com/stores/005/852/900/products/diseno-sin-titulo-2025-02-27t192836-574-d3b1c0869cc31303a417406953211865-1024-1024.webp"));
+        productos.add(new Producto(
+                getString(R.string.producto_cemento),
+                getString(R.string.categoria_construccion),
+                9200,
+                "https://construnortar.vtexassets.com/unsafe/1440x0/center/middle/https%3A%2F%2Fconstrunortar.vtexassets.com%2Farquivos%2Fids%2F156595%2FCemento-Loma-negra-25kg.webp%3Fv%3D638900086575270000"));
+        productos.add(new Producto(
+                getString(R.string.producto_latex),
+                getString(R.string.categoria_pintura),
+                54000,
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7WRWEFfVqouw1RwQaeVm8gEp0ceObKzmmFx22aJBe5g&s=10"));
+        productos.add(new Producto(
+                getString(R.string.producto_tornillos),
+                getString(R.string.categoria_fijaciones),
+                3200,
+                "https://http2.mlstatic.com/D_NQ_NP_848665-MLU72636833719_112023-O.webp"));
+        productos.add(new Producto(
+                getString(R.string.producto_griferia),
+                getString(R.string.categoria_sanitarios),
+                41000,
+                "https://static.bidcom.com.ar/publicacionesML/productos/GRIFI11N/1000x1000-GRIFI11N.jpg"));
     }
 
     private void mostrarProductos() {
@@ -167,7 +191,11 @@ public class MainActivity extends AppCompatActivity {
         tarjeta.setLayoutParams(params);
 
         ImageView imageView = new ImageView(this);
-        Glide.with(this).load(p.getImagenResId()).into(imageView);
+        Glide.with(this)
+                .load(p.getImagenUrl())
+                .placeholder(R.drawable.logo)
+                .error(R.drawable.logo)
+                .into(imageView);
 
         int imageSize = getResources().getDimensionPixelSize(R.dimen.product_image_size);
         LinearLayout.LayoutParams imageParams = new LinearLayout.LayoutParams(imageSize, imageSize);

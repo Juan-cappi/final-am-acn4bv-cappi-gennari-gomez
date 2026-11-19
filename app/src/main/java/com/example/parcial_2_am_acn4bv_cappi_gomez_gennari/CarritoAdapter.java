@@ -21,7 +21,6 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
         void onCarritoCambiado();
     }
 
-    //  Ahora usamos ItemCarrito, que tiene el producto y su cantidad
     private final List<ItemCarrito> listaItems;
     private final OnCarritoCambiadoListener listener;
 
@@ -40,22 +39,19 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
 
     @Override
     public void onBindViewHolder(@NonNull ProductoViewHolder holder, int position) {
-        // Extraemos el ItemCarrito y el Producto de adentro
         ItemCarrito item = listaItems.get(position);
         Producto p = item.getProducto();
 
-        Glide.with(holder.itemView.getContext()).load(p.getImagenResId()).into(holder.ivFoto);
+        Glide.with(holder.itemView.getContext())
+                .load(p.getImagenUrl())
+                .placeholder(R.drawable.logo)
+                .error(R.drawable.logo)
+                .into(holder.ivFoto);
+
         holder.tvTitulo.setText(p.getNombre());
-
-        // Muestra el subtotal del ítem (precio x cantidad)
         holder.tvPrecio.setText(String.format(new Locale("es", "AR"), "$ %,.2f", item.getSubtotal()));
-
-        // Muestra la cantidad real que tiene el objeto
         holder.tvCantidad.setText(String.valueOf(item.getCantidad()));
 
-        // --- LÓGICA DE BOTONES ---
-
-        // Botón Sumar (+)
         holder.btnSumar.setOnClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
             if (pos == RecyclerView.NO_POSITION) return;
@@ -64,7 +60,6 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
             listener.onCarritoCambiado();
         });
 
-        // Botón Restar (-)
         holder.btnRestar.setOnClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
             if (pos == RecyclerView.NO_POSITION) return;
@@ -72,7 +67,7 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
             notifyItemChanged(pos);
             listener.onCarritoCambiado();
         });
-        // Botón Eliminar
+
         holder.btnEliminar.setOnClickListener(v -> {
             int pos = holder.getBindingAdapterPosition();
             if (pos != RecyclerView.NO_POSITION) {
@@ -94,8 +89,6 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
         final TextView tvPrecio;
         final TextView tvCantidad;
         final Button btnEliminar;
-
-        // 3) CAMBIO: Declaramos los botones nuevos
         final Button btnSumar;
         final Button btnRestar;
 
@@ -106,9 +99,6 @@ public class CarritoAdapter extends RecyclerView.Adapter<CarritoAdapter.Producto
             tvPrecio = itemView.findViewById(R.id.tvPrecioProducto);
             tvCantidad = itemView.findViewById(R.id.tvCantidad);
             btnEliminar = itemView.findViewById(R.id.btnEliminar);
-
-            // ¡OJO ACÁ! Asegurate de que R.id.btnSumar y R.id.btnRestar
-            // sean exactamente los IDs que les pusiste en tarjeta_carrito.xml
             btnSumar = itemView.findViewById(R.id.btnSumar);
             btnRestar = itemView.findViewById(R.id.btnRestar);
         }
