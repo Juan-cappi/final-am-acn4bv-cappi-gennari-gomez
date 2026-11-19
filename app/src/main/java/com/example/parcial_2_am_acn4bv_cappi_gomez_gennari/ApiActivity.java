@@ -5,11 +5,14 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.bumptech.glide.Glide;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -23,6 +26,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class ApiActivity extends AppCompatActivity {
 
     private TextView tvResultadoApi;
+    private ImageView ivPortada;
     private Button btnConsultarApi;
     private GoogleBooksApi api;
 
@@ -32,6 +36,7 @@ public class ApiActivity extends AppCompatActivity {
         setContentView(R.layout.activity_api);
 
         tvResultadoApi = findViewById(R.id.tvResultadoApi);
+        ivPortada = findViewById(R.id.ivPortada);
         btnConsultarApi = findViewById(R.id.btnConsultarApi);
 
         Retrofit retrofit = new Retrofit.Builder()
@@ -59,6 +64,7 @@ public class ApiActivity extends AppCompatActivity {
                     return;
                 }
                 tvResultadoApi.setText(armarTexto(response.body()));
+                mostrarPortada(response.body());
             }
 
             @Override
@@ -67,6 +73,21 @@ public class ApiActivity extends AppCompatActivity {
                 tvResultadoApi.setText(R.string.api_error);
             }
         });
+    }
+
+    private void mostrarPortada(JsonObject body) {
+        ivPortada.setVisibility(View.GONE);
+        if (!body.has("docs") || !body.get("docs").isJsonArray()) return;
+        for (JsonElement el : body.getAsJsonArray("docs")) {
+            JsonObject libro = el.getAsJsonObject();
+            if (libro.has("cover_i")) {
+                String url = "https://covers.openlibrary.org/b/id/"
+                        + libro.get("cover_i").getAsInt() + "-M.jpg";
+                ivPortada.setVisibility(View.VISIBLE);
+                Glide.with(this).load(url).into(ivPortada);
+                return;
+            }
+        }
     }
 
     private String armarTexto(JsonObject body) {

@@ -89,6 +89,7 @@
     <string name="api_error">Error al consultar la API.</string>
     <string name="api_sin_resultados">No se encontraron resultados.</string>
     <string name="btn_libros_api">Manuales y guias de bricolaje </string>
+    <string name="desc_portada">Portada del primer manual</string>
 
     <!-- VALIDACIONES AUTH -->
     <string name="error_email_vacio">Ingresá tu correo electrónico</string>

@@ -11,6 +11,15 @@
         android:layout_height="wrap_content"
         android:text="@string/consultar_api_google_books" />
 
+    <ImageView
+        android:id="@+id/ivPortada"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="@string/desc_portada"
+        android:scaleType="fitCenter"
+        android:visibility="gone" />
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
