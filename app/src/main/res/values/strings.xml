@@ -88,7 +88,7 @@
     <string name="api_sin_conexion">Sin conexión a Internet. Revisá tu red e intentá de nuevo.</string>
     <string name="api_error">Error al consultar la API.</string>
     <string name="api_sin_resultados">No se encontraron resultados.</string>
-    <string name="btn_libros_api">Manuales y guias de bricolaje (API)</string>
+    <string name="btn_libros_api">Manuales y guias de bricolaje </string>
 
 
 </resources>
