@@ -1,4 +1,5 @@
 package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
+
 import com.bumptech.glide.Glide;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -49,12 +50,10 @@ public class MainActivity extends AppCompatActivity {
         cargarProductos();
         mostrarProductos();
 
-        // cree la variable java y la enlace a XML
         ImageView ivCarrito = findViewById(R.id.ivCarrito);
         EditText etBuscar = findViewById(R.id.etBuscar);
         ImageView ivUsuario = findViewById(R.id.ivUsuario);
 
-        // le asigno un escuchador de eventos al login
         ivUsuario.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -63,7 +62,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Le asigno un escuchador de eventos al carrito
         ivCarrito.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -75,7 +73,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Buscador interactivo
         etBuscar.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -89,7 +86,6 @@ public class MainActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {}
         });
 
-        // Filtro por categorías en el carrusel
         configurarCategoria(R.id.llCatHerramientas, getString(R.string.categoria_herramientas), etBuscar);
         configurarCategoria(R.id.llCatSanitarios, getString(R.string.categoria_sanitarios), etBuscar);
         configurarCategoria(R.id.llCatConstruccion, getString(R.string.categoria_construccion), etBuscar);
@@ -114,10 +110,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void filtrarProductos(String texto) {
-        // Limpiamos todo el contenedor
         llProductos.removeAllViews();
 
-        // Volvemos a crear y agregar el título "Productos Destacados"
         TextView tvProductosDestacados = new TextView(this);
         tvProductosDestacados.setText(R.string.productos_destacados);
         tvProductosDestacados.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_size_subtitle));
@@ -132,7 +126,6 @@ public class MainActivity extends AppCompatActivity {
 
         llProductos.addView(tvProductosDestacados);
 
-        // Filtramos y agregamos solo las tarjetas que coincidan
         for (Producto p : productos) {
             if (p.getNombre().toLowerCase().contains(texto.toLowerCase()) ||
                     p.getCategoria().toLowerCase().contains(texto.toLowerCase())) {
@@ -141,7 +134,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    // Lista de productos. Para agregar uno, se suma una línea acá.
     private void cargarProductos() {
         productos.add(new Producto(getString(R.string.producto_martillo), getString(R.string.categoria_herramientas), 8500, R.drawable.martillocarp));
         productos.add(new Producto(getString(R.string.producto_taladro), getString(R.string.categoria_herramientas), 68000, R.drawable.taladroperc));
@@ -151,7 +143,6 @@ public class MainActivity extends AppCompatActivity {
         productos.add(new Producto(getString(R.string.producto_griferia), getString(R.string.categoria_sanitarios), 41000, R.drawable.grifomez));
     }
 
-    // Recorre la lista y agrega una tarjeta por producto (elemento dinámico).
     private void mostrarProductos() {
         for (Producto p : productos) {
             llProductos.addView(crearTarjeta(p));
@@ -208,7 +199,6 @@ public class MainActivity extends AppCompatActivity {
         btnAgregar.setBackgroundTintList(ColorStateList.valueOf(
                 ContextCompat.getColor(this, R.color.rojo_principal)));
 
-        // Evento: click en el botón
         btnAgregar.setOnClickListener(v -> {
             miCarrito.agregarProducto(p);
             Toast.makeText(this, getString(R.string.toast_producto_agregado, p.getNombre()), Toast.LENGTH_SHORT).show();
