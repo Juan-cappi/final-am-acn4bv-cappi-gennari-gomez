@@ -223,15 +223,15 @@ Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas d
 
 ## 7. Estado actual
 
-| Funcionalidad | Estado                                        |
-|---|-----------------------------------------------|
-| Catálogo con imágenes y botón "Agregar" | Implementado                                  |
-| Buscador por nombre y categoría | Implementado                                  |
-| Filtro desde el carrusel de categorías | Implementado                                  |
-| Carrito con `RecyclerView`, cantidades, subtotales y eliminar | Implementado                                  |
-| Validación de carrito vacío y compra realizada | Implementado                                  |
-| Login, registro, recuperación de contraseña y perfil con Firebase | Implementado                                  |
-| Pedido guardado en Firestore al pagar | Implementado                                  |
-| Consumo de API (Open Library) con Retrofit y acceso desde el catálogo | Implementado                                  |
-| Imagen desde URL con Glide (portada del libro en Manuales) | Implementado                                  |
-| Imágenes de los productos del catálogo desde URL | implementado (siguen siendo recursos locales) |
+| Funcionalidad | Estado                                       |
+|---|----------------------------------------------|
+| Catálogo con imágenes y botón "Agregar" | Implementado                                 |
+| Buscador por nombre y categoría | Implementado                                 |
+| Filtro desde el carrusel de categorías | Implementado                                 |
+| Carrito con `RecyclerView`, cantidades, subtotales y eliminar | Implementado                                 |
+| Validación de carrito vacío y compra realizada | Implementado                                 |
+| Login, registro, recuperación de contraseña y perfil con Firebase | Implementado                                 |
+| Pedido guardado en Firestore al pagar | Implementado                                 |
+| Consumo de API (Open Library) con Retrofit y acceso desde el catálogo | Implementado                                 |
+| Imagen desde URL con Glide (portada del libro en Manuales) | Implementado                                 |
+| Imágenes de los productos del catálogo desde URL | implementado |
