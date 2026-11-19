@@ -72,7 +72,7 @@
     <string name="error_registro">Error en el registro: %s</string>
 
     <!-- TEXTOS QUE FALTABAN PARA QUE COMPILE EL DISEÑO -->
-    <string name="consultar_api_google_books">Consultar API Google Books</string>
+    <string name="consultar_api_google_books">Consultar manuales</string>
     <string name="presiona_el_bot_n_para_realizar_la_consulta">Presiona el botón para realizar la consulta</string>
     <string name="titulo_compra_realizada">¡Compra Realizada!</string>
     <string name="subtitulo_compra_realizada">Tu pedido se procesó correctamente.</string>
@@ -88,7 +88,7 @@
     <string name="api_sin_conexion">Sin conexión a Internet. Revisá tu red e intentá de nuevo.</string>
     <string name="api_error">Error al consultar la API.</string>
     <string name="api_sin_resultados">No se encontraron resultados.</string>
-    <string name="btn_libros_api">Libros recomendados (API)</string>
+    <string name="btn_libros_api">Manuales y guias de bricolaje (API)</string>
 
 
 </resources>
