@@ -172,7 +172,7 @@ Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas d
 | Contenido real con imágenes | Productos con nombre y precio reales, con foto e íconos de categoría |
 | Al menos un evento | `setOnClickListener` en botones e íconos y `TextWatcher` en el buscador |
 | Comportamiento dinámico | Se agregan productos al carrito, se modifican cantidades y se filtra la lista en vivo |
-| Commits de ambos integrantes | Ver historial del repositorio en GitHub |
+| Commits de todos los integrantes | Ver historial del repositorio en GitHub |
 
 ### Agregados
 
@@ -199,7 +199,3 @@ Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas d
 | Validación de carrito vacío y compra realizada | Implementado |
 | Login y registro con Firebase | Implementado |
 | Consumo de API con Retrofit | Implementado |
-
-| Carrusel de categorías | Solo visual, todavía sin filtrar por categoría |
-| Pantalla del carrito | Parcial: muestra el total, falta la lista con cantidades y eliminar |
-| Inicio de sesión y registro | Pendientes |
