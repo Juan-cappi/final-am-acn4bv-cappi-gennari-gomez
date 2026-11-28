@@ -40,8 +40,7 @@ public class CarritoActivity extends AppCompatActivity {
             return insets;
         });
 
-        Intent mensajero = getIntent();
-        miCarrito = (Carrito) mensajero.getSerializableExtra("paquete_carrito");
+        miCarrito = Carrito.getInstance();
 
         totalPagar = findViewById(R.id.tvTotalPagar);
         actualizarTotal();
@@ -57,35 +56,42 @@ public class CarritoActivity extends AppCompatActivity {
                 return;
             }
 
-            guardarPedidoEnFirestore();
+            double totalAbonado = miCarrito.calcularTotal();
+            guardarPedidoEnFirestore(totalAbonado);
+            miCarrito.vaciarCarrito();
 
             Intent intent = new Intent(CarritoActivity.this, CompraActivity.class);
-            intent.putExtra("total_pagado", miCarrito.calcularTotal());
+            intent.putExtra("total_pagado", totalAbonado);
             startActivity(intent);
             finish();
         });
     }
 
-    private void guardarPedidoEnFirestore() {
+    private void guardarPedidoEnFirestore(double totalAbonado) {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
-        List productosPedido = new ArrayList<>();
+        ArrayList<Object> productosPedido = new ArrayList<>();
         for (ItemCarrito item : miCarrito.listaItems) {
-            Map<String, Object> prodMap = new HashMap<>();
+            HashMap<String, Object> prodMap = new HashMap<>();
             prodMap.put("nombre", item.getProducto().getNombre());
             prodMap.put("cantidad", item.getCantidad());
             prodMap.put("subtotal", item.getSubtotal());
             productosPedido.add(prodMap);
         }
 
-        Map<String, Object> pedido = new HashMap<>();
+        HashMap<String, Object> pedido = new HashMap<>();
         pedido.put("usuario", user != null ? user.getEmail() : "invitado");
-        pedido.put("total", miCarrito.calcularTotal());
+        pedido.put("total", totalAbonado);
         pedido.put("fecha", new Date());
         pedido.put("items", productosPedido);
 
-        db.collection("pedidos").add(pedido);
+        db.collection("pedidos")
+                .add(pedido)
+                .addOnSuccessListener(docRef ->
+                        Toast.makeText(getApplicationContext(), R.string.toast_pedido_guardado, Toast.LENGTH_SHORT).show())
+                .addOnFailureListener(e ->
+                        Toast.makeText(getApplicationContext(), R.string.toast_pedido_error, Toast.LENGTH_SHORT).show());
     }
 
     private void actualizarTotal() {
