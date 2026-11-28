@@ -2,6 +2,8 @@ package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
 
 import com.bumptech.glide.Glide;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -33,7 +35,7 @@ public class MainActivity extends AppCompatActivity {
     private LinearLayout llProductos;
     private final List<Producto> productos = new ArrayList<>();
 
-    private Carrito miCarrito = new Carrito();
+    private final Carrito miCarrito = Carrito.getInstance();
     private String categoriaSeleccionada = "";
 
     @Override
@@ -48,8 +50,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
         llProductos = findViewById(R.id.llProductos);
-        cargarProductos();
+        cargarProductosLocales();
         mostrarProductos();
+        cargarProductosDesdeFirestore();
 
         ImageView ivCarrito = findViewById(R.id.ivCarrito);
         EditText etBuscar = findViewById(R.id.etBuscar);
@@ -95,6 +98,34 @@ public class MainActivity extends AppCompatActivity {
         configurarCategoria(R.id.llCatFijaciones, getString(R.string.categoria_fijaciones), etBuscar);
     }
 
+    private void cargarProductosDesdeFirestore() {
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        db.collection("productos")
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    if (queryDocumentSnapshots.isEmpty()) {
+                        return;
+                    }
+                    productos.clear();
+                    for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
+                        String nombre = doc.getString("nombre");
+                        String categoria = doc.getString("categoria");
+                        Double precio = doc.getDouble("precio");
+                        String imagenUrl = doc.getString("imagenUrl");
+
+                        if (nombre != null && categoria != null && precio != null) {
+                            productos.add(new Producto(
+                                    nombre,
+                                    categoria,
+                                    precio,
+                                    imagenUrl != null ? imagenUrl : ""));
+                        }
+                    }
+                    filtrarProductos(categoriaSeleccionada);
+                    Toast.makeText(this, R.string.toast_catalogo_firestore, Toast.LENGTH_SHORT).show();
+                });
+    }
+
     private void configurarCategoria(int viewId, String categoria, EditText etBuscar) {
         LinearLayout llCategoria = findViewById(viewId);
         llCategoria.setOnClickListener(v -> {
@@ -136,7 +167,7 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void cargarProductos() {
+    private void cargarProductosLocales() {
         productos.add(new Producto(
                 getString(R.string.producto_martillo),
                 getString(R.string.categoria_herramientas),
