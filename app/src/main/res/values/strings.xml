@@ -111,4 +111,9 @@
     <string name="lbl_estado_sesion">Sesión activa</string>
     <string name="btn_cerrar_sesion">Cerrar sesión</string>
     <string name="toast_sesion_cerrada">Sesión cerrada correctamente</string>
+
+    <!-- FIRESTORE -->
+    <string name="toast_pedido_guardado">Pedido registrado en la nube</string>
+    <string name="toast_pedido_error">No se pudo guardar el pedido en la nube</string>
+    <string name="toast_catalogo_firestore">Catálogo actualizado desde Firestore</string>
 </resources>
