@@ -75,5 +75,16 @@ public class PerfilActivity extends AppCompatActivity {
                     .addOnFailureListener(e ->
                             Toast.makeText(this, R.string.toast_datos_error, Toast.LENGTH_SHORT).show());
         });
+
+        FirebaseFirestore.getInstance()
+                .collection("usuarios")
+                .document(usuarioActual.getUid())
+                .get()
+                .addOnSuccessListener(documento -> {
+                    if (documento.exists()) {
+                        etNombre.setText(documento.getString("nombre"));
+                        etDireccion.setText(documento.getString("direccion"));
+                    }
+                });
     }
 }
