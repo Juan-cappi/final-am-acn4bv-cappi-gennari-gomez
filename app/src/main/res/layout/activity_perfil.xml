@@ -84,6 +84,32 @@
             android:textColor="@color/rojo_principal"
             android:textSize="@dimen/text_size_small"
             android:textStyle="bold" />
+
+
+        <EditText
+            android:id="@+id/etNombrePerfil"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/auth_input_height"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:hint="@string/hint_nombre"
+            android:inputType="textPersonName" />
+
+        <EditText
+            android:id="@+id/etDireccionPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/auth_input_height"
+            android:hint="@string/hint_direccion"
+            android:inputType="textPostalAddress" />
+
+        <Button
+            android:id="@+id/btnGuardarDatos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:backgroundTint="@color/rojo_principal"
+            android:text="@string/btn_guardar_datos"
+            android:textColor="@color/blanco" />
+
     </LinearLayout>
 
     <Button

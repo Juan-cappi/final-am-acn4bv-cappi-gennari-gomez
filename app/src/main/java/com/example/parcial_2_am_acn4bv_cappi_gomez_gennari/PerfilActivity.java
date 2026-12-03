@@ -15,6 +15,10 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
+import android.widget.EditText;
+import com.google.firebase.firestore.FirebaseFirestore;
+import java.util.HashMap;
+
 public class PerfilActivity extends AppCompatActivity {
 
     private FirebaseAuth mAuth;
@@ -52,5 +56,24 @@ public class PerfilActivity extends AppCompatActivity {
         });
 
         tvVolverCatalogo.setOnClickListener(v -> finish());
+
+        EditText etNombre = findViewById(R.id.etNombrePerfil);
+        EditText etDireccion = findViewById(R.id.etDireccionPerfil);
+        Button btnGuardar = findViewById(R.id.btnGuardarDatos);
+
+        btnGuardar.setOnClickListener(v -> {
+            HashMap<String, Object> datos = new HashMap<>();
+            datos.put("nombre", etNombre.getText().toString().trim());
+            datos.put("direccion", etDireccion.getText().toString().trim());
+
+            FirebaseFirestore.getInstance()
+                    .collection("usuarios")
+                    .document(usuarioActual.getUid())
+                    .set(datos)
+                    .addOnSuccessListener(r ->
+                            Toast.makeText(this, R.string.toast_datos_guardados, Toast.LENGTH_SHORT).show())
+                    .addOnFailureListener(e ->
+                            Toast.makeText(this, R.string.toast_datos_error, Toast.LENGTH_SHORT).show());
+        });
     }
 }
