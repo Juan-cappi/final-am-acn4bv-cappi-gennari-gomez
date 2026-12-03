@@ -116,4 +116,6 @@
     <string name="toast_pedido_guardado">Pedido registrado en la nube</string>
     <string name="toast_pedido_error">No se pudo guardar el pedido en la nube</string>
     <string name="toast_catalogo_firestore">Catálogo actualizado desde Firestore</string>
+
+    <string name="toast_todas_categorias">Mostrando todas las categorías</string>
 </resources>

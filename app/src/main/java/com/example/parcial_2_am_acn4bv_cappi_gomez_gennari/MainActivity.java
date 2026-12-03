@@ -133,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
                 categoriaSeleccionada = "";
                 etBuscar.setText("");
                 filtrarProductos("");
-                Toast.makeText(this, "Mostrando todas las categorías", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.toast_todas_categorias, Toast.LENGTH_SHORT).show();
             } else {
                 categoriaSeleccionada = categoria;
                 etBuscar.setText("");
