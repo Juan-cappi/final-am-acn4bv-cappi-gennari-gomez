@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
@@ -23,6 +24,10 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+
 public class ApiActivity extends AppCompatActivity {
 
     private TextView tvResultadoApi;
@@ -33,7 +38,19 @@ public class ApiActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_api);
+
+        int espacio = getResources().getDimensionPixelSize(R.dimen.padding_api);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(
+                    barras.left + espacio,
+                    barras.top + espacio,
+                    barras.right + espacio,
+                    barras.bottom + espacio);
+            return insets;
+        });
 
         tvResultadoApi = findViewById(R.id.tvResultadoApi);
         ivPortada = findViewById(R.id.ivPortada);
