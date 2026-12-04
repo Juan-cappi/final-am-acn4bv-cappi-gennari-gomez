@@ -218,6 +218,7 @@
 
             <Button
                 android:id="@+id/btnLibrosApi"
+                android:backgroundTint="@color/rojo_principal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/padding_screen"
