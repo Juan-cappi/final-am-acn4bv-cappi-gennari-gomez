@@ -97,7 +97,9 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@drawable/clipart28467"
+                    android:background="@drawable/fondo_categoria"
+                    android:src="@drawable/clipart28467"
+                    android:padding="12dp"
                     android:contentDescription="@string/categoria_herramientas" />
 
                 <TextView
@@ -118,7 +120,9 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@drawable/clipart605076"
+                    android:background="@drawable/fondo_categoria"
+                    android:src="@drawable/clipart605076"
+                    android:padding="12dp"
                     android:contentDescription="@string/categoria_sanitarios" />
 
                 <TextView
@@ -139,7 +143,9 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@drawable/clipart21054"
+                    android:background="@drawable/fondo_categoria"
+                    android:src="@drawable/clipart21054"
+                    android:padding="12dp"
                     android:contentDescription="@string/categoria_construccion" />
 
                 <TextView
@@ -160,7 +166,9 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@drawable/clipart335467"
+                    android:background="@drawable/fondo_categoria"
+                    android:src="@drawable/clipart335467"
+                    android:padding="12dp"
                     android:contentDescription="@string/categoria_pintura" />
 
                 <TextView
@@ -181,7 +189,9 @@
                 <ImageView
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
-                    android:background="@drawable/clipart4165269"
+                    android:background="@drawable/fondo_categoria"
+                    android:src="@drawable/clipart4165269"
+                    android:padding="12dp"
                     android:contentDescription="@string/categoria_fijaciones" />
 
                 <TextView
