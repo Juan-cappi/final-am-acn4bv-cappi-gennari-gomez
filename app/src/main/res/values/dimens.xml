@@ -16,7 +16,7 @@
         <dimen name="category_item_width">100dp</dimen>
 
         <!-- Tarjeta de producto -->
-        <dimen name="product_image_size">100dp</dimen>
+        <dimen name="product_image_size">80dp</dimen>
 
         <!-- Tarjeta del carrito -->
         <dimen name="spacing_small">8dp</dimen>
