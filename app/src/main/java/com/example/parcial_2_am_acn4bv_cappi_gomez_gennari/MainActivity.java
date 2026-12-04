@@ -211,8 +211,9 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout tarjeta = new LinearLayout(this);
         tarjeta.setOrientation(LinearLayout.HORIZONTAL);
-        tarjeta.setBackgroundColor(ContextCompat.getColor(this, R.color.fondo_gris_claro));
         tarjeta.setPadding(espacio, espacio, espacio, espacio);
+        tarjeta.setBackground(ContextCompat.getDrawable(this, R.drawable.fondo_tarjeta));
+        tarjeta.setElevation(6f);
         tarjeta.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
