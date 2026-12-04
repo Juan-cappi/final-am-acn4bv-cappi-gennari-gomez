@@ -143,21 +143,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void filtrarProductos(String texto) {
-        llProductos.removeAllViews();
-
-        TextView tvProductosDestacados = new TextView(this);
-        tvProductosDestacados.setText(R.string.productos_destacados);
-        tvProductosDestacados.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_size_subtitle));
-        tvProductosDestacados.setTypeface(null, android.graphics.Typeface.BOLD);
-
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        int margin = getResources().getDimensionPixelSize(R.dimen.padding_screen);
-        params.setMargins(0, margin, 0, margin);
-        tvProductosDestacados.setLayoutParams(params);
-
-        llProductos.addView(tvProductosDestacados);
+        llProductos.removeViews(2, llProductos.getChildCount() - 2);
 
         for (Producto p : productos) {
             if (p.getNombre().toLowerCase().contains(texto.toLowerCase()) ||
