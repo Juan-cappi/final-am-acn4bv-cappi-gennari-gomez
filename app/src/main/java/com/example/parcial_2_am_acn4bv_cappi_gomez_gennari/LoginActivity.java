@@ -40,9 +40,9 @@ public class LoginActivity extends AppCompatActivity {
 
         etEmail = findViewById(R.id.etEmail);
         etPassword = findViewById(R.id.etPassword);
-        btnIngresar = findViewById(R.id.button2);
-        tvOlvidastePassword = findViewById(R.id.textView5);
-        TextView tvRegistrate = findViewById(R.id.textView7);
+        btnIngresar = findViewById(R.id.btnIngresar);
+        tvOlvidastePassword = findViewById(R.id.tvOlvidastePassword);
+        TextView tvRegistrate = findViewById(R.id.tvRegistrate);
 
         tvRegistrate.setOnClickListener(v -> {
             Intent intent = new Intent(LoginActivity.this, RegistroActivity.class);
