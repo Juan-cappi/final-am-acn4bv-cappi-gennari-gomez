@@ -139,9 +139,31 @@ public class MainActivity extends AppCompatActivity {
                 etBuscar.setText("");
                 filtrarProductos(categoria);
             }
+            pintarCategorias();
         });
     }
 
+
+    private void pintarCategorias() {
+        pintarCategoria(R.id.llCatHerramientas, getString(R.string.categoria_herramientas));
+        pintarCategoria(R.id.llCatSanitarios, getString(R.string.categoria_sanitarios));
+        pintarCategoria(R.id.llCatConstruccion, getString(R.string.categoria_construccion));
+        pintarCategoria(R.id.llCatPintura, getString(R.string.categoria_pintura));
+        pintarCategoria(R.id.llCatFijaciones, getString(R.string.categoria_fijaciones));
+    }
+
+    private void pintarCategoria(int viewId, String categoria) {
+        LinearLayout llCategoria = findViewById(viewId);
+        ImageView icono = (ImageView) llCategoria.getChildAt(0);
+
+        if (categoriaSeleccionada.equals(categoria)) {
+            icono.setBackgroundResource(R.drawable.fondo_categoria_activa);
+            icono.setColorFilter(ContextCompat.getColor(this, R.color.blanco));
+        } else {
+            icono.setBackgroundResource(R.drawable.fondo_categoria);
+            icono.clearColorFilter();
+        }
+    }
     private void filtrarProductos(String texto) {
         llProductos.removeViews(2, llProductos.getChildCount() - 2);
 
