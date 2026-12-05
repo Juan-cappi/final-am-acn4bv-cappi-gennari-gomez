@@ -5,33 +5,21 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/spacing_medium"
-    android:background="@color/fondo_gris_claro"
+    android:background="@drawable/fondo_tarjeta"
     android:padding="@dimen/spacing_medium">
 
-    <!-- Foto del producto, a la izquierda y centrada en vertical -->
+    <!-- Foto del producto, arriba a la izquierda -->
     <ImageView
         android:id="@+id/ivFotoProducto"
         android:layout_width="@dimen/product_image_size"
         android:layout_height="@dimen/product_image_size"
         android:contentDescription="@string/desc_foto_producto"
         android:scaleType="fitCenter"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:srcCompat="@tools:sample/avatars" />
 
-    <!-- Boton eliminar, arriba a la derecha -->
-    <Button
-        android:id="@+id/btnEliminar"
-        style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/btn_eliminar"
-        android:textColor="@color/rojo_principal"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Nombre: ocupa el espacio entre la foto y el boton eliminar (0dp = "lo que reste") -->
+    <!-- Nombre del producto, a la derecha de la foto -->
     <TextView
         android:id="@+id/tvTituloProducto"
         android:layout_width="0dp"
@@ -39,50 +27,58 @@
         android:layout_marginStart="@dimen/spacing_medium"
         android:textColor="@color/negro"
         android:textSize="@dimen/text_size_product_name"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@id/btnEliminar"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/ivFotoProducto"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="@string/tituloproducto" />
+        app:layout_constraintTop_toTopOf="@id/ivFotoProducto"
+        tools:text="Taladro Inalámbrico" />
 
-    <!-- Precio: debajo del nombre -->
+    <!-- Precio en negrita, debajo del nombre -->
     <TextView
         android:id="@+id/tvPrecioProducto"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/spacing_medium"
         android:layout_marginTop="@dimen/spacing_small"
-        android:textColor="@color/rojo_principal"
+        android:textColor="@color/negro"
         android:textSize="@dimen/text_size_product_price"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/ivFotoProducto"
         app:layout_constraintTop_toBottomOf="@id/tvTituloProducto"
-        tools:text="@string/precio_producto" />
+        tools:text="$ 15.000,00" />
 
-    <!-- Selector de cantidad: - 1 + -->
+    <!-- Barrera para asegurar que la fila inferior quede siempre debajo de la foto y el precio -->
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/barreraSuperior"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="ivFotoProducto,tvPrecioProducto" />
+
+    <!-- Selector de cantidad (- 1 +), abajo a la izquierda -->
     <LinearLayout
         android:id="@+id/llCantidad"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/spacing_medium"
+        android:layout_marginTop="@dimen/spacing_medium"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toEndOf="@id/ivFotoProducto">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/barreraSuperior">
 
         <Button
             android:id="@+id/btnRestar"
             android:layout_width="@dimen/boton_cantidad_size"
             android:layout_height="@dimen/boton_cantidad_size"
-            android:insetBottom="0dp"
             android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:minWidth="0dp"
             android:minHeight="0dp"
             android:padding="0dp"
             android:text="@string/btn_restar"
-            android:textColor="@color/blanco"
-            app:backgroundTint="@color/rojo_principal" />
+            android:textColor="@color/negro"
+            app:backgroundTint="@color/fondo_gris_claro" />
 
         <TextView
             android:id="@+id/tvCantidad"
@@ -97,15 +93,30 @@
             android:id="@+id/btnSumar"
             android:layout_width="@dimen/boton_cantidad_size"
             android:layout_height="@dimen/boton_cantidad_size"
-            android:insetBottom="0dp"
             android:insetTop="0dp"
+            android:insetBottom="0dp"
             android:minWidth="0dp"
             android:minHeight="0dp"
             android:padding="0dp"
             android:text="@string/btn_sumar"
-            android:textColor="@color/blanco"
-            app:backgroundTint="@color/rojo_principal" />
+            android:textColor="@color/negro"
+            app:backgroundTint="@color/fondo_gris_claro" />
 
     </LinearLayout>
+
+    <!-- Boton rojo solido Eliminar, abajo a la derecha -->
+    <Button
+        android:id="@+id/btnEliminar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:minHeight="@dimen/boton_cantidad_size"
+        android:text="@string/btn_eliminar"
+        android:textColor="@color/blanco"
+        app:backgroundTint="@color/rojo_principal"
+        app:layout_constraintBottom_toBottomOf="@id/llCantidad"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/llCantidad" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

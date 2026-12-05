@@ -98,3 +98,4 @@ public class CarritoActivity extends AppCompatActivity {
         String totalFormateado = String.format(new Locale("es", "AR"), "$ %,.2f", miCarrito.calcularTotal());
         totalPagar.setText(getString(R.string.total_a_pagar, totalFormateado));
     }
+}
