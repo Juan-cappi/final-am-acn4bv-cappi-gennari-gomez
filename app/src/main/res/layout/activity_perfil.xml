@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,7 +7,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fondo_pantalla"
+    android:fillViewport="true"
     tools:context=".PerfilActivity">
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/spacing_large">
 
     <ImageView
         android:id="@+id/ivAvatarPerfil"
@@ -111,7 +118,29 @@
             android:textColor="@color/blanco" />
 
     </LinearLayout>
+    <TextView
+        android:id="@+id/tvTituloPedidos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/padding_screen"
+        android:layout_marginTop="@dimen/spacing_large"
+        android:text="@string/titulo_pedidos"
+        android:textColor="@color/texto_principal"
+        android:textSize="@dimen/text_size_subtitle"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/llCardPerfil" />
 
+    <LinearLayout
+        android:id="@+id/llPedidos"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/padding_screen"
+        android:layout_marginTop="@dimen/spacing_small"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTituloPedidos" />
     <Button
         android:id="@+id/btnCerrarSesion"
         android:layout_width="0dp"
@@ -124,8 +153,7 @@
         android:textSize="@dimen/text_size_subtitle"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/llCardPerfil" />
-
+        app:layout_constraintTop_toBottomOf="@id/llPedidos" />
     <TextView
         android:id="@+id/tvVolverCatalogoPerfil"
         android:layout_width="wrap_content"
@@ -140,3 +168,4 @@
         app:layout_constraintTop_toBottomOf="@id/btnCerrarSesion" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

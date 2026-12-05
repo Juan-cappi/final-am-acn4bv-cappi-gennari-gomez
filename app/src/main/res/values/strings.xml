@@ -115,6 +115,8 @@
     <!-- FIRESTORE -->
     <string name="toast_pedido_guardado">Pedido registrado en la nube</string>
     <string name="toast_pedido_error">No se pudo guardar el pedido en la nube</string>
+    <string name="titulo_pedidos">Mis pedidos</string>
+    <string name="sin_pedidos">Todavía no hiciste pedidos</string>
     <string name="toast_catalogo_firestore">Catálogo actualizado desde Firestore</string>
     <string name="toast_datos_guardados">Datos guardados</string>
     <string name="toast_datos_error">No se pudieron guardar los datos</string>
