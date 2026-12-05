@@ -116,13 +116,13 @@
     <string name="toast_pedido_guardado">Pedido registrado en la nube</string>
     <string name="toast_pedido_error">No se pudo guardar el pedido en la nube</string>
     <string name="titulo_pedidos">Mis pedidos</string>
+    <string name="pedidos_error">No se pudieron cargar los pedidos</string>
+    <string name="total_pedido">Total: $ %1$,.2f</string>
     <string name="sin_pedidos">Todavía no hiciste pedidos</string>
     <string name="toast_catalogo_firestore">Catálogo actualizado desde Firestore</string>
     <string name="toast_datos_guardados">Datos guardados</string>
     <string name="toast_datos_error">No se pudieron guardar los datos</string>
     <string name="toast_todas_categorias">Mostrando todas las categorías</string>
-
-
     <string name="hint_nombre">Nombre</string>
     <string name="hint_direccion">Dirección</string>
     <string name="btn_guardar_datos">Guardar datos</string>

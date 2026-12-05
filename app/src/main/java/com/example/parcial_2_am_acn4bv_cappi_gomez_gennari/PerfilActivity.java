@@ -5,19 +5,27 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-
 import android.widget.EditText;
 import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
+import android.util.Log;
+import android.widget.LinearLayout;
+import com.google.firebase.firestore.DocumentSnapshot;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.Map;
+
+
 
 public class PerfilActivity extends AppCompatActivity {
 
@@ -86,5 +94,72 @@ public class PerfilActivity extends AppCompatActivity {
                         etDireccion.setText(documento.getString("direccion"));
                     }
                 });
+
+        cargarPedidos(usuarioActual.getEmail());
+    }
+    private void cargarPedidos(String email) {
+        LinearLayout llPedidos = findViewById(R.id.llPedidos);
+
+        FirebaseFirestore.getInstance()
+                .collection("pedidos")
+                .whereEqualTo("usuario", email)
+                .get()
+                .addOnSuccessListener(resultado -> {
+                    List<DocumentSnapshot> pedidos = new ArrayList<>(resultado.getDocuments());
+
+                    if (pedidos.isEmpty()) {
+                        llPedidos.addView(crearTexto(getString(R.string.sin_pedidos)));
+                        return;
+                    }
+
+                    // Ordena por fecha, el más nuevo primero
+                    Collections.sort(pedidos, (a, b) ->
+                            b.getDate("fecha").compareTo(a.getDate("fecha")));
+
+                    for (DocumentSnapshot pedido : pedidos) {
+                        llPedidos.addView(crearTexto(describirPedido(pedido)));
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    Log.e("PerfilActivity", "Error al cargar pedidos", e);
+                    llPedidos.addView(crearTexto(getString(R.string.pedidos_error)));
+                });
+    }
+    // Fabrica una tarjeta con el texto que recibe
+    private TextView crearTexto(String contenido) {
+        TextView texto = new TextView(this);
+        texto.setText(contenido);
+        texto.setTextColor(getColor(R.color.texto_principal));
+        texto.setBackgroundResource(R.drawable.fondo_tarjeta);
+
+        int espacio = getResources().getDimensionPixelSize(R.dimen.spacing_medium);
+        texto.setPadding(espacio, espacio, espacio, espacio);
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = espacio;
+        texto.setLayoutParams(params);
+
+        return texto;
+    }
+
+    // Arma el texto de un pedido: fecha, productos y total
+    private String describirPedido(DocumentSnapshot pedido) {
+        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("es", "AR"));
+        StringBuilder detalle = new StringBuilder(formato.format(pedido.getDate("fecha")));
+
+        List<Map<String, Object>> items = (List<Map<String, Object>>) pedido.get("items");
+        if (items != null) {
+            for (Map<String, Object> item : items) {
+                detalle.append("\n")
+                        .append(item.get("cantidad"))
+                        .append(" x ")
+                        .append(item.get("nombre"));
+            }
+        }
+
+        detalle.append("\n").append(getString(R.string.total_pedido, pedido.getDouble("total")));
+        return detalle.toString();
     }
 }
