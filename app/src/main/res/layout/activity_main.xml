@@ -49,8 +49,6 @@
             android:contentDescription="@string/desc_usuario"
             app:srcCompat="@drawable/baseline_person_24" />
 
-
-
     </LinearLayout>
 
     <EditText
@@ -98,9 +96,9 @@
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
                     android:background="@drawable/fondo_categoria"
-                    android:src="@drawable/clipart28467"
-                    android:padding="12dp"
-                    android:contentDescription="@string/categoria_herramientas" />
+                    android:contentDescription="@string/categoria_herramientas"
+                    android:padding="@dimen/spacing_medium"
+                    android:src="@drawable/clipart28467" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -121,9 +119,9 @@
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
                     android:background="@drawable/fondo_categoria"
-                    android:src="@drawable/clipart605076"
-                    android:padding="12dp"
-                    android:contentDescription="@string/categoria_sanitarios" />
+                    android:contentDescription="@string/categoria_sanitarios"
+                    android:padding="@dimen/spacing_medium"
+                    android:src="@drawable/clipart605076" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -144,9 +142,9 @@
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
                     android:background="@drawable/fondo_categoria"
-                    android:src="@drawable/clipart21054"
-                    android:padding="12dp"
-                    android:contentDescription="@string/categoria_construccion" />
+                    android:contentDescription="@string/categoria_construccion"
+                    android:padding="@dimen/spacing_medium"
+                    android:src="@drawable/clipart21054" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -167,9 +165,9 @@
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
                     android:background="@drawable/fondo_categoria"
-                    android:src="@drawable/clipart335467"
-                    android:padding="12dp"
-                    android:contentDescription="@string/categoria_pintura" />
+                    android:contentDescription="@string/categoria_pintura"
+                    android:padding="@dimen/spacing_medium"
+                    android:src="@drawable/clipart335467" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -190,9 +188,9 @@
                     android:layout_width="@dimen/category_icon_size"
                     android:layout_height="@dimen/category_icon_size"
                     android:background="@drawable/fondo_categoria"
-                    android:src="@drawable/clipart4165269"
-                    android:padding="12dp"
-                    android:contentDescription="@string/categoria_fijaciones" />
+                    android:contentDescription="@string/categoria_fijaciones"
+                    android:padding="@dimen/spacing_medium"
+                    android:src="@drawable/clipart4165269" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -228,10 +226,10 @@
 
             <Button
                 android:id="@+id/btnLibrosApi"
-                android:backgroundTint="@color/rojo_principal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/padding_screen"
+                android:backgroundTint="@color/rojo_principal"
                 android:text="@string/btn_libros_api" />
 
             <TextView
