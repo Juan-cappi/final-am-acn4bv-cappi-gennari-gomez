@@ -17,7 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
-
+import java.util.Locale;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -95,6 +95,6 @@ public class CarritoActivity extends AppCompatActivity {
     }
 
     private void actualizarTotal() {
-        totalPagar.setText(getString(R.string.total_a_pagar, miCarrito.calcularTotal()));
+        String totalFormateado = String.format(new Locale("es", "AR"), "$ %,.2f", miCarrito.calcularTotal());
+        totalPagar.setText(getString(R.string.total_a_pagar, totalFormateado));
     }
-}

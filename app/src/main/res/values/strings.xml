@@ -51,7 +51,7 @@
     <!-- PANTALLA CARRITO -->
     <string name="titulo_carrito">Tu carrito</string>
     <string name="btn_pagar">Pagar</string>
-    <string name="total_a_pagar">Total a pagar: $ %1$,.2f</string>
+    <string name="total_a_pagar">Total a pagar: %s</string>
     <string name="correo_electr_nico">Correo electrónico</string>
     <string name="contrase_a">Contraseña</string>
     <string name="ingresa_tu_cuenta">Ingresa tu cuenta</string>
@@ -61,7 +61,7 @@
     <string name="no_tenes_cuenta">¿No tenes cuenta?</string>
     <string name="registrate">Registrate</string>
     <string name="toast_carrito_vacio">El carrito esta vacio</string>
-    <string name="monto_pagado">Total pagado: $ %1$,.2f</string>
+    <string name="monto_pagado">Total pagado: %s</string>
     <string name="error_campos_vacios">Por favor, complete todos los campos</string>
     <string name="login_exitoso">Bienvenido, %s!</string>
     <string name="error_login">Error al iniciar sesión: %s</string>
@@ -117,7 +117,7 @@
     <string name="toast_pedido_error">No se pudo guardar el pedido en la nube</string>
     <string name="titulo_pedidos">Mis pedidos</string>
     <string name="pedidos_error">No se pudieron cargar los pedidos</string>
-    <string name="total_pedido">Total: $ %1$,.2f</string>
+    <string name="total_pedido">Total: %s</string>
     <string name="sin_pedidos">Todavía no hiciste pedidos</string>
     <string name="toast_catalogo_firestore">Catálogo actualizado desde Firestore</string>
     <string name="toast_datos_guardados">Datos guardados</string>

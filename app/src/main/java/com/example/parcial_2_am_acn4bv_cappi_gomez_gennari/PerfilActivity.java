@@ -159,7 +159,9 @@ public class PerfilActivity extends AppCompatActivity {
             }
         }
 
-        detalle.append("\n").append(getString(R.string.total_pedido, pedido.getDouble("total")));
+        Double total = pedido.getDouble("total");
+        String totalFormateado = String.format(new Locale("es", "AR"), "$ %,.2f", total != null ? total : 0.0);
+        detalle.append("\n").append(getString(R.string.total_pedido, totalFormateado));
         return detalle.toString();
     }
 }

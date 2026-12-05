@@ -10,6 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import java.util.Locale;
+
 
 public class CompraActivity extends AppCompatActivity {
 
@@ -28,7 +30,8 @@ public class CompraActivity extends AppCompatActivity {
         double total = getIntent().getDoubleExtra("total_pagado", 0);
 
         TextView tvMontoPagado = findViewById(R.id.tvMontoPagado);
-        tvMontoPagado.setText(getString(R.string.monto_pagado, total));
+        String totalFormateado = String.format(new Locale("es", "AR"), "$ %,.2f", total);
+        tvMontoPagado.setText(getString(R.string.monto_pagado, totalFormateado));
 
         // Volver al catálogo con el carrito vacío
         Button btnVolver = findViewById(R.id.btnVolverCatalogo);
