@@ -1,10 +1,5 @@
 package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
 
-import com.bumptech.glide.Glide;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
-
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -26,6 +21,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.bumptech.glide.Glide;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -33,6 +33,7 @@ import java.util.Locale;
 public class MainActivity extends AppCompatActivity {
 
     private LinearLayout llProductos;
+    private EditText etBuscar;
     private final List<Producto> productos = new ArrayList<>();
 
     private final Carrito miCarrito = Carrito.getInstance();
@@ -50,12 +51,13 @@ public class MainActivity extends AppCompatActivity {
         });
 
         llProductos = findViewById(R.id.llProductos);
+        etBuscar = findViewById(R.id.etBuscar);
+
         cargarProductosLocales();
         mostrarProductos();
         cargarProductosDesdeFirestore();
 
         ImageView ivCarrito = findViewById(R.id.ivCarrito);
-        EditText etBuscar = findViewById(R.id.etBuscar);
         ImageView ivUsuario = findViewById(R.id.ivUsuario);
 
         Button btnLibrosApi = findViewById(R.id.btnLibrosApi);
@@ -72,9 +74,7 @@ public class MainActivity extends AppCompatActivity {
 
         ivCarrito.setOnClickListener(v -> {
             Toast.makeText(MainActivity.this, getString(R.string.toast_abriendo_carrito), Toast.LENGTH_SHORT).show();
-
             Intent intent = new Intent(MainActivity.this, CarritoActivity.class);
-            intent.putExtra("paquete_carrito", miCarrito);
             startActivity(intent);
         });
 
@@ -84,6 +84,10 @@ public class MainActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (s.length() > 0 && !categoriaSeleccionada.isEmpty()) {
+                    categoriaSeleccionada = "";
+                    pintarCategorias();
+                }
                 filtrarProductos(s.toString());
             }
 
@@ -91,11 +95,82 @@ public class MainActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {}
         });
 
-        configurarCategoria(R.id.llCatHerramientas, getString(R.string.categoria_herramientas), etBuscar);
-        configurarCategoria(R.id.llCatSanitarios, getString(R.string.categoria_sanitarios), etBuscar);
-        configurarCategoria(R.id.llCatConstruccion, getString(R.string.categoria_construccion), etBuscar);
-        configurarCategoria(R.id.llCatPintura, getString(R.string.categoria_pintura), etBuscar);
-        configurarCategoria(R.id.llCatFijaciones, getString(R.string.categoria_fijaciones), etBuscar);
+        configurarCategoria(R.id.llCatHerramientas, getString(R.string.categoria_herramientas));
+        configurarCategoria(R.id.llCatSanitarios, getString(R.string.categoria_sanitarios));
+        configurarCategoria(R.id.llCatConstruccion, getString(R.string.categoria_construccion));
+        configurarCategoria(R.id.llCatPintura, getString(R.string.categoria_pintura));
+        configurarCategoria(R.id.llCatFijaciones, getString(R.string.categoria_fijaciones));
+        pintarCategorias();
+    }
+
+    private void configurarCategoria(int viewId, String categoria) {
+        LinearLayout llCategoria = findViewById(viewId);
+        llCategoria.setOnClickListener(v -> {
+            if (categoriaSeleccionada.equals(categoria)) {
+                categoriaSeleccionada = "";
+                etBuscar.setText("");
+                pintarCategorias();
+                filtrarProductos("");
+                Toast.makeText(this, "Mostrando todas las categorías", Toast.LENGTH_SHORT).show();
+            } else {
+                categoriaSeleccionada = categoria;
+                etBuscar.setText("");
+                pintarCategorias();
+                filtrarProductos(categoria);
+            }
+        });
+    }
+
+    private void pintarCategorias() {
+        actualizarEstadoCategoria(R.id.llCatHerramientas, getString(R.string.categoria_herramientas));
+        actualizarEstadoCategoria(R.id.llCatSanitarios, getString(R.string.categoria_sanitarios));
+        actualizarEstadoCategoria(R.id.llCatConstruccion, getString(R.string.categoria_construccion));
+        actualizarEstadoCategoria(R.id.llCatPintura, getString(R.string.categoria_pintura));
+        actualizarEstadoCategoria(R.id.llCatFijaciones, getString(R.string.categoria_fijaciones));
+    }
+
+    private void actualizarEstadoCategoria(int viewId, String categoria) {
+        LinearLayout llCategoria = findViewById(viewId);
+        if (categoriaSeleccionada.equals(categoria)) {
+            llCategoria.setBackgroundColor(ContextCompat.getColor(this, R.color.fondo_gris_claro));
+        } else {
+            llCategoria.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        }
+    }
+
+    private void filtrarProductos(String texto) {
+        llProductos.removeAllViews();
+
+        TextView tvProductosDestacados = new TextView(this);
+        tvProductosDestacados.setText(R.string.productos_destacados);
+        tvProductosDestacados.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_size_subtitle));
+        tvProductosDestacados.setTypeface(null, android.graphics.Typeface.BOLD);
+
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        int margin = getResources().getDimensionPixelSize(R.dimen.padding_screen);
+        params.setMargins(0, margin, 0, margin);
+        tvProductosDestacados.setLayoutParams(params);
+
+        llProductos.addView(tvProductosDestacados);
+
+        int agregados = 0;
+        for (Producto p : productos) {
+            if (p.getNombre().toLowerCase().contains(texto.toLowerCase()) ||
+                    p.getCategoria().toLowerCase().contains(texto.toLowerCase())) {
+                llProductos.addView(crearTarjeta(p));
+                agregados++;
+            }
+        }
+
+        if (agregados == 0) {
+            TextView tvSinResultados = new TextView(this);
+            tvSinResultados.setText(R.string.sin_productos_busqueda);
+            tvSinResultados.setTextColor(ContextCompat.getColor(this, R.color.texto_secundario));
+            tvSinResultados.setPadding(0, margin, 0, margin);
+            llProductos.addView(tvSinResultados);
+        }
     }
 
     private void cargarProductosDesdeFirestore() {
@@ -103,109 +178,67 @@ public class MainActivity extends AppCompatActivity {
         db.collection("productos")
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
-                    if (queryDocumentSnapshots.isEmpty()) {
-                        return;
-                    }
-                    productos.clear();
-                    for (QueryDocumentSnapshot doc : queryDocumentSnapshots) {
+                    if (queryDocumentSnapshots.isEmpty()) return;
+
+                    List<Producto> listaNube = new ArrayList<>();
+                    for (DocumentSnapshot doc : queryDocumentSnapshots) {
                         String nombre = doc.getString("nombre");
                         String categoria = doc.getString("categoria");
                         Double precio = doc.getDouble("precio");
                         String imagenUrl = doc.getString("imagenUrl");
 
-                        if (nombre != null && categoria != null && precio != null) {
-                            productos.add(new Producto(
-                                    nombre,
-                                    categoria,
-                                    precio,
-                                    imagenUrl != null ? imagenUrl : ""));
+                        if (nombre != null && categoria != null && precio != null && imagenUrl != null) {
+                            listaNube.add(new Producto(nombre, categoria, precio, imagenUrl));
                         }
                     }
-                    filtrarProductos(categoriaSeleccionada);
-                    Toast.makeText(this, R.string.toast_catalogo_firestore, Toast.LENGTH_SHORT).show();
-                });
-    }
 
-    private void configurarCategoria(int viewId, String categoria, EditText etBuscar) {
-        LinearLayout llCategoria = findViewById(viewId);
-        llCategoria.setOnClickListener(v -> {
-            if (categoriaSeleccionada.equals(categoria)) {
-                categoriaSeleccionada = "";
-                etBuscar.setText("");
-                filtrarProductos("");
-                Toast.makeText(this, R.string.toast_todas_categorias, Toast.LENGTH_SHORT).show();
-            } else {
-                categoriaSeleccionada = categoria;
-                etBuscar.setText("");
-                filtrarProductos(categoria);
-            }
-            pintarCategorias();
-        });
-    }
+                    if (!listaNube.isEmpty()) {
+                        productos.clear();
+                        productos.addAll(listaNube);
 
+                        String textoBuscador = etBuscar.getText().toString();
+                        String filtroActual = !textoBuscador.isEmpty() ? textoBuscador : categoriaSeleccionada;
+                        filtrarProductos(filtroActual);
 
-    private void pintarCategorias() {
-        pintarCategoria(R.id.llCatHerramientas, getString(R.string.categoria_herramientas));
-        pintarCategoria(R.id.llCatSanitarios, getString(R.string.categoria_sanitarios));
-        pintarCategoria(R.id.llCatConstruccion, getString(R.string.categoria_construccion));
-        pintarCategoria(R.id.llCatPintura, getString(R.string.categoria_pintura));
-        pintarCategoria(R.id.llCatFijaciones, getString(R.string.categoria_fijaciones));
-    }
-
-    private void pintarCategoria(int viewId, String categoria) {
-        LinearLayout llCategoria = findViewById(viewId);
-        ImageView icono = (ImageView) llCategoria.getChildAt(0);
-
-        if (categoriaSeleccionada.equals(categoria)) {
-            icono.setBackgroundResource(R.drawable.fondo_categoria_activa);
-            icono.setColorFilter(ContextCompat.getColor(this, R.color.blanco));
-        } else {
-            icono.setBackgroundResource(R.drawable.fondo_categoria);
-            icono.clearColorFilter();
-        }
-    }
-    private void filtrarProductos(String texto) {
-        llProductos.removeViews(2, llProductos.getChildCount() - 2);
-
-        for (Producto p : productos) {
-            if (p.getNombre().toLowerCase().contains(texto.toLowerCase()) ||
-                    p.getCategoria().toLowerCase().contains(texto.toLowerCase())) {
-                llProductos.addView(crearTarjeta(p));
-            }
-        }
+                        Toast.makeText(this, R.string.toast_catalogo_firestore, Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, R.string.toast_catalogo_firestore_error, Toast.LENGTH_SHORT).show());
     }
 
     private void cargarProductosLocales() {
+        productos.clear();
         productos.add(new Producto(
                 getString(R.string.producto_martillo),
                 getString(R.string.categoria_herramientas),
                 8500,
-                "https://media.falabella.com/sodimacAR/3323080_01/w=1160"));
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Claw-hammer.jpg/320px-Claw-hammer.jpg"));
         productos.add(new Producto(
                 getString(R.string.producto_taladro),
                 getString(R.string.categoria_herramientas),
                 68000,
-                "https://acdn-us.mitiendanube.com/stores/005/852/900/products/diseno-sin-titulo-2025-02-27t192836-574-d3b1c0869cc31303a417406953211865-1024-1024.webp"));
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Bosch_cordless_drill.jpg/320px-Bosch_cordless_drill.jpg"));
         productos.add(new Producto(
                 getString(R.string.producto_cemento),
                 getString(R.string.categoria_construccion),
                 9200,
-                "https://construnortar.vtexassets.com/unsafe/1440x0/center/middle/https%3A%2F%2Fconstrunortar.vtexassets.com%2Farquivos%2Fids%2F156595%2FCemento-Loma-negra-25kg.webp%3Fv%3D638900086575270000"));
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Portland_cement_bag.jpg/320px-Portland_cement_bag.jpg"));
         productos.add(new Producto(
                 getString(R.string.producto_latex),
                 getString(R.string.categoria_pintura),
                 54000,
-                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7WRWEFfVqouw1RwQaeVm8gEp0ceObKzmmFx22aJBe5g&s=10"));
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Paint_can_and_brush.jpg/320px-Paint_can_and_brush.jpg"));
         productos.add(new Producto(
                 getString(R.string.producto_tornillos),
                 getString(R.string.categoria_fijaciones),
                 3200,
-                "https://http2.mlstatic.com/D_NQ_NP_848665-MLU72636833719_112023-O.webp"));
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Screws_01.jpg/320px-Screws_01.jpg"));
         productos.add(new Producto(
                 getString(R.string.producto_griferia),
                 getString(R.string.categoria_sanitarios),
                 41000,
-                "https://static.bidcom.com.ar/publicacionesML/productos/GRIFI11N/1000x1000-GRIFI11N.jpg"));
+                "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Chrome_faucet.jpg/320px-Chrome_faucet.jpg"));
     }
 
     private void mostrarProductos() {
@@ -219,9 +252,8 @@ public class MainActivity extends AppCompatActivity {
 
         LinearLayout tarjeta = new LinearLayout(this);
         tarjeta.setOrientation(LinearLayout.HORIZONTAL);
+        tarjeta.setBackgroundColor(ContextCompat.getColor(this, R.color.fondo_gris_claro));
         tarjeta.setPadding(espacio, espacio, espacio, espacio);
-        tarjeta.setBackground(ContextCompat.getDrawable(this, R.drawable.fondo_tarjeta));
-        tarjeta.setElevation(6f);
         tarjeta.setGravity(android.view.Gravity.CENTER_VERTICAL);
 
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
