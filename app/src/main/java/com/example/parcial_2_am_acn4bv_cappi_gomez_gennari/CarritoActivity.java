@@ -17,7 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
-import java.util.Locale;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -28,6 +28,7 @@ public class CarritoActivity extends AppCompatActivity {
 
     private Carrito miCarrito;
     private TextView totalPagar;
+    private Button btnPagar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,7 +50,7 @@ public class CarritoActivity extends AppCompatActivity {
         rvCarrito.setLayoutManager(new LinearLayoutManager(this));
         rvCarrito.setAdapter(new CarritoAdapter(miCarrito.listaItems, this::actualizarTotal));
 
-        Button btnPagar = findViewById(R.id.btnPagar);
+        btnPagar = findViewById(R.id.btnPagar);
         btnPagar.setOnClickListener(v -> {
             if (miCarrito.listaItems.isEmpty()) {
                 Toast.makeText(this, R.string.toast_carrito_vacio, Toast.LENGTH_SHORT).show();
@@ -57,13 +58,8 @@ public class CarritoActivity extends AppCompatActivity {
             }
 
             double totalAbonado = miCarrito.calcularTotal();
+            btnPagar.setEnabled(false);
             guardarPedidoEnFirestore(totalAbonado);
-            miCarrito.vaciarCarrito();
-
-            Intent intent = new Intent(CarritoActivity.this, CompraActivity.class);
-            intent.putExtra("total_pagado", totalAbonado);
-            startActivity(intent);
-            finish();
         });
     }
 
@@ -71,16 +67,16 @@ public class CarritoActivity extends AppCompatActivity {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
-        ArrayList<Object> productosPedido = new ArrayList<>();
+        List< Map<String, Object> > productosPedido = new ArrayList<>();
         for (ItemCarrito item : miCarrito.listaItems) {
-            HashMap<String, Object> prodMap = new HashMap<>();
+            Map<String, Object> prodMap = new HashMap<>();
             prodMap.put("nombre", item.getProducto().getNombre());
             prodMap.put("cantidad", item.getCantidad());
             prodMap.put("subtotal", item.getSubtotal());
             productosPedido.add(prodMap);
         }
 
-        HashMap<String, Object> pedido = new HashMap<>();
+        Map<String, Object> pedido = new HashMap<>();
         pedido.put("usuario", user != null ? user.getEmail() : "invitado");
         pedido.put("total", totalAbonado);
         pedido.put("fecha", new Date());
@@ -88,14 +84,20 @@ public class CarritoActivity extends AppCompatActivity {
 
         db.collection("pedidos")
                 .add(pedido)
-                .addOnSuccessListener(docRef ->
-                        Toast.makeText(getApplicationContext(), R.string.toast_pedido_guardado, Toast.LENGTH_SHORT).show())
-                .addOnFailureListener(e ->
-                        Toast.makeText(getApplicationContext(), R.string.toast_pedido_error, Toast.LENGTH_SHORT).show());
+                .addOnSuccessListener(documentReference -> {
+                    miCarrito.vaciarCarrito();
+                    Intent intent = new Intent(CarritoActivity.this, CompraActivity.class);
+                    intent.putExtra("total_pagado", totalAbonado);
+                    startActivity(intent);
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    btnPagar.setEnabled(true);
+                    Toast.makeText(this, R.string.error_guardar_pedido, Toast.LENGTH_LONG).show();
+                });
     }
 
     private void actualizarTotal() {
-        String totalFormateado = String.format(new Locale("es", "AR"), "$ %,.2f", miCarrito.calcularTotal());
-        totalPagar.setText(getString(R.string.total_a_pagar, totalFormateado));
+        totalPagar.setText(getString(R.string.total_a_pagar, miCarrito.calcularTotal()));
     }
 }
