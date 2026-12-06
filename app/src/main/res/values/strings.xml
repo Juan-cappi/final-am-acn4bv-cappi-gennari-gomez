@@ -100,13 +100,26 @@
     <string name="error_firebase_usuario_no_existe">No existe una cuenta con ese correo</string>
     <string name="error_firebase_email_en_uso">Ese correo ya está registrado</string>
     <string name="error_firebase_red">Sin conexión a internet. Revisá tu red</string>
+    <string name="reset_password_enviado">Te enviamos un correo de recuperación a %1$s</string>
+    <string name="error_reset_password">No se pudo enviar el correo: %1$s</string>
 
     <!-- PERFIL -->
     <string name="titulo_perfil">Mi Perfil</string>
     <string name="subtitulo_perfil">Cuenta activa</string>
+    <string name="lbl_correo_perfil">Correo electrónico</string>
+    <string name="lbl_estado_sesion">Sesión activa</string>
+    <string name="hint_nombre">Nombre completo</string>
+    <string name="hint_direccion">Dirección de envío</string>
+    <string name="btn_guardar_datos">Guardar datos</string>
+    <string name="titulo_pedidos">Mis pedidos</string>
     <string name="btn_cerrar_sesion">Cerrar sesión</string>
     <string name="toast_sesion_cerrada">Sesión cerrada</string>
     <string name="desc_portada">Portada del primer manual</string>
+    <string name="toast_datos_guardados">Datos guardados correctamente</string>
+    <string name="toast_datos_error">Error al guardar los datos</string>
+    <string name="sin_pedidos">Todavía no realizaste ningún pedido</string>
+    <string name="pedidos_error">No se pudo cargar el historial de pedidos</string>
+    <string name="total_pedido">Total: $ %1$,.2f</string>
 
     <!-- CATALOGO Y CARRITO FIRESTORE -->
     <string name="toast_catalogo_firestore">Catálogo actualizado desde Firestore</string>
