@@ -119,7 +119,7 @@
     <string name="toast_datos_error">Error al guardar los datos</string>
     <string name="sin_pedidos">Todavía no realizaste ningún pedido</string>
     <string name="pedidos_error">No se pudo cargar el historial de pedidos</string>
-    <string name="total_pedido">Total: $ %1$,.2f</string>
+    <string name="total_pedido">Total: %1$s</string>
 
     <!-- CATALOGO Y CARRITO FIRESTORE -->
     <string name="toast_catalogo_firestore">Catálogo actualizado desde Firestore</string>

@@ -213,32 +213,32 @@ public class MainActivity extends AppCompatActivity {
                 getString(R.string.producto_martillo),
                 getString(R.string.categoria_herramientas),
                 8500,
-                "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Claw-hammer.jpg/320px-Claw-hammer.jpg"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/martillo.png"));
         productos.add(new Producto(
                 getString(R.string.producto_taladro),
                 getString(R.string.categoria_herramientas),
                 68000,
-                "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Bosch_cordless_drill.jpg/320px-Bosch_cordless_drill.jpg"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/taladro.png"));
         productos.add(new Producto(
                 getString(R.string.producto_cemento),
                 getString(R.string.categoria_construccion),
                 9200,
-                "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Portland_cement_bag.jpg/320px-Portland_cement_bag.jpg"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/cemento.png"));
         productos.add(new Producto(
                 getString(R.string.producto_latex),
                 getString(R.string.categoria_pintura),
                 54000,
-                "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Paint_can_and_brush.jpg/320px-Paint_can_and_brush.jpg"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/latex.png"));
         productos.add(new Producto(
                 getString(R.string.producto_tornillos),
                 getString(R.string.categoria_fijaciones),
                 3200,
-                "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Screws_01.jpg/320px-Screws_01.jpg"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/tornillos.png"));
         productos.add(new Producto(
                 getString(R.string.producto_griferia),
                 getString(R.string.categoria_sanitarios),
                 41000,
-                "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Chrome_faucet.jpg/320px-Chrome_faucet.jpg"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/griferia.png"));
     }
 
     private void mostrarProductos() {
