@@ -2,30 +2,32 @@ package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import android.widget.EditText;
-import com.google.firebase.firestore.FirebaseFirestore;
-import java.util.HashMap;
-import android.util.Log;
-import android.widget.LinearLayout;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
-import java.text.SimpleDateFormat;
 import java.util.Locale;
 import java.util.Map;
-
-
 
 public class PerfilActivity extends AppCompatActivity {
 
@@ -97,6 +99,7 @@ public class PerfilActivity extends AppCompatActivity {
 
         cargarPedidos(usuarioActual.getEmail());
     }
+
     private void cargarPedidos(String email) {
         LinearLayout llPedidos = findViewById(R.id.llPedidos);
 
@@ -112,9 +115,15 @@ public class PerfilActivity extends AppCompatActivity {
                         return;
                     }
 
-                    // Ordena por fecha, el más nuevo primero
-                    Collections.sort(pedidos, (a, b) ->
-                            b.getDate("fecha").compareTo(a.getDate("fecha")));
+                    // Ordena por fecha, el más nuevo primero (tolerando documentos sin fecha)
+                    Collections.sort(pedidos, (a, b) -> {
+                        Date fechaA = a.getDate("fecha");
+                        Date fechaB = b.getDate("fecha");
+                        if (fechaA == null && fechaB == null) return 0;
+                        if (fechaA == null) return 1;
+                        if (fechaB == null) return -1;
+                        return fechaB.compareTo(fechaA);
+                    });
 
                     for (DocumentSnapshot pedido : pedidos) {
                         llPedidos.addView(crearTexto(describirPedido(pedido)));
@@ -125,7 +134,7 @@ public class PerfilActivity extends AppCompatActivity {
                     llPedidos.addView(crearTexto(getString(R.string.pedidos_error)));
                 });
     }
-    // Fabrica una tarjeta con el texto que recibe
+
     private TextView crearTexto(String contenido) {
         TextView texto = new TextView(this);
         texto.setText(contenido);
@@ -147,7 +156,9 @@ public class PerfilActivity extends AppCompatActivity {
     // Arma el texto de un pedido: fecha, productos y total
     private String describirPedido(DocumentSnapshot pedido) {
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("es", "AR"));
-        StringBuilder detalle = new StringBuilder(formato.format(pedido.getDate("fecha")));
+        Date fecha = pedido.getDate("fecha");
+        String fechaTexto = fecha != null ? formato.format(fecha) : "-";
+        StringBuilder detalle = new StringBuilder(fechaTexto);
 
         List<Map<String, Object>> items = (List<Map<String, Object>>) pedido.get("items");
         if (items != null) {
