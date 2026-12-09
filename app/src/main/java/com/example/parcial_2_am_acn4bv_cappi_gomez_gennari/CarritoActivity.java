@@ -57,15 +57,21 @@ public class CarritoActivity extends AppCompatActivity {
                 return;
             }
 
+            FirebaseUser usuarioActual = FirebaseAuth.getInstance().getCurrentUser();
+            if (usuarioActual == null) {
+                Toast.makeText(this, R.string.toast_login_requerido, Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(CarritoActivity.this, LoginActivity.class));
+                return;
+            }
+
             double totalAbonado = miCarrito.calcularTotal();
             btnPagar.setEnabled(false);
-            guardarPedidoEnFirestore(totalAbonado);
+            guardarPedidoEnFirestore(usuarioActual, totalAbonado);
         });
     }
 
-    private void guardarPedidoEnFirestore(double totalAbonado) {
+    private void guardarPedidoEnFirestore(FirebaseUser user, double totalAbonado) {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
-        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
         List< Map<String, Object> > productosPedido = new ArrayList<>();
         for (ItemCarrito item : miCarrito.listaItems) {
@@ -77,7 +83,7 @@ public class CarritoActivity extends AppCompatActivity {
         }
 
         Map<String, Object> pedido = new HashMap<>();
-        pedido.put("usuario", user != null ? user.getEmail() : "invitado");
+        pedido.put("usuario", user.getEmail());
         pedido.put("total", totalAbonado);
         pedido.put("fecha", new Date());
         pedido.put("items", productosPedido);
