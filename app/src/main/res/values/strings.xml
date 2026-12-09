@@ -65,6 +65,7 @@
     <string name="error_campos_vacios">Por favor, complete todos los campos</string>
     <string name="login_exitoso">Bienvenido, %s!</string>
     <string name="error_login">Error al iniciar sesión: %s</string>
+    <string name="toast_login_requerido">Iniciá sesión para finalizar tu compra</string>
 
     <string name="error_password_corta">La contraseña debe tener al menos 6 caracteres</string>
     <string name="error_passwords_no_coinciden">Las contraseñas no coinciden</string>
