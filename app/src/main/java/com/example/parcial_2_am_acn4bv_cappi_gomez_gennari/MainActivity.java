@@ -22,6 +22,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.bumptech.glide.Glide;
+import com.google.android.material.button.MaterialButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -132,28 +133,15 @@ public class MainActivity extends AppCompatActivity {
     private void actualizarEstadoCategoria(int viewId, String categoria) {
         LinearLayout llCategoria = findViewById(viewId);
         if (categoriaSeleccionada.equals(categoria)) {
-            llCategoria.setBackgroundColor(ContextCompat.getColor(this, R.color.fondo_gris_claro));
+            llCategoria.setBackgroundResource(R.drawable.fondo_categoria_elegida);
         } else {
-            llCategoria.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+            llCategoria.setBackground(null);
         }
     }
 
     private void filtrarProductos(String texto) {
-        llProductos.removeAllViews();
-
-        TextView tvProductosDestacados = new TextView(this);
-        tvProductosDestacados.setText(R.string.productos_destacados);
-        tvProductosDestacados.setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.text_size_subtitle));
-        tvProductosDestacados.setTypeface(null, android.graphics.Typeface.BOLD);
-
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
+        llProductos.removeViews(2, llProductos.getChildCount() - 2);
         int margin = getResources().getDimensionPixelSize(R.dimen.padding_screen);
-        params.setMargins(0, margin, 0, margin);
-        tvProductosDestacados.setLayoutParams(params);
-
-        llProductos.addView(tvProductosDestacados);
 
         int agregados = 0;
         for (Producto p : productos) {
@@ -188,7 +176,10 @@ public class MainActivity extends AppCompatActivity {
                         String imagenUrl = doc.getString("imagenUrl");
 
                         if (nombre != null && categoria != null && precio != null && imagenUrl != null) {
-                            listaNube.add(new Producto(nombre, categoria, precio, imagenUrl));
+                            // Las fotos se borraron de main: se usa la última versión que las tiene
+                            imagenUrl = imagenUrl.replace("TP_FerreteriaJSJ_GrupoJSJ/main/",
+                                    "TP_FerreteriaJSJ_GrupoJSJ/099d52dfc848f29acce941013ed8bb8c60ebeb07/");
+                            listaNube.add(new Producto(nombre, categoria, precio, elegirFoto(imagenUrl)));
                         }
                     }
 
@@ -207,38 +198,70 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(this, R.string.toast_catalogo_firestore_error, Toast.LENGTH_SHORT).show());
     }
 
+    // Algunos productos usan una foto propia en lugar de la que viene de Firestore
+    private String elegirFoto(String urlFirestore) {
+        if (urlFirestore.endsWith("/inodoro.png")) {
+            return "https://arcencohogareasy.vtexassets.com/arquivos/ids/417190-500-auto?v=639071372493630000&width=500&height=auto&aspect=true";
+        }
+        if (urlFirestore.endsWith("/tarugos.jpg")) {
+            return "https://acdn-us.mitiendanube.com/stores/001/497/739/products/3975-90e0890ed45565268c16243989940870-480-0.webp";
+        }
+        if (urlFirestore.endsWith("/tirafondos.png")) {
+            return "https://http2.mlstatic.com/D_NQ_NP_657506-MLA95737517632_102025-O.webp";
+        }
+        if (urlFirestore.endsWith("/rodillo.jpg")) {
+            return "https://arcencohogareasy.vtexassets.com/arquivos/ids/301286-500-auto?v=637665765744630000&width=500&height=auto&aspect=true";
+        }
+        if (urlFirestore.endsWith("/ladrillo.jpg")) {
+            return "https://cdn.create.vista.com/api/media/small/21824713/stock-photo-red-brick-isolated-on-white-background";
+        }
+        if (urlFirestore.endsWith("/alicate.jpg")) {
+            return "https://us.123rf.com/450wm/elnur/elnur1506/elnur150602321/40903142-alicates-aislados-en-el-blanco.jpg?ver=6";
+        }
+        if (urlFirestore.endsWith("/carretilla.jpg")) {
+            return "https://acdn-us.mitiendanube.com/stores/002/199/725/products/carretilla-3a8558b493f0022a3717275424364991-480-0.webp";
+        }
+        if (urlFirestore.endsWith("/ducha.jpg")) {
+            return "https://arcencohogareasy.vtexassets.com/arquivos/ids/431065-500-auto?v=639258858620800000&width=500&height=auto&aspect=true";
+        }
+        if (urlFirestore.endsWith("/griferia.png")) {
+            return "https://arcencohogareasy.vtexassets.com/arquivos/ids/427622-500-auto?v=639219806180500000&width=500&height=auto&aspect=true";
+        }
+        return urlFirestore;
+    }
+
     private void cargarProductosLocales() {
         productos.clear();
         productos.add(new Producto(
                 getString(R.string.producto_martillo),
                 getString(R.string.categoria_herramientas),
                 8500,
-                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/martillo.png"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/099d52dfc848f29acce941013ed8bb8c60ebeb07/frontend/public/img/productos/martillo.png"));
         productos.add(new Producto(
                 getString(R.string.producto_taladro),
                 getString(R.string.categoria_herramientas),
                 68000,
-                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/taladro.png"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/099d52dfc848f29acce941013ed8bb8c60ebeb07/frontend/public/img/productos/taladro.png"));
         productos.add(new Producto(
                 getString(R.string.producto_cemento),
                 getString(R.string.categoria_construccion),
                 9200,
-                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/cemento.png"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/099d52dfc848f29acce941013ed8bb8c60ebeb07/frontend/public/img/productos/cemento.png"));
         productos.add(new Producto(
                 getString(R.string.producto_latex),
                 getString(R.string.categoria_pintura),
                 54000,
-                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/latex.png"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/099d52dfc848f29acce941013ed8bb8c60ebeb07/frontend/public/img/productos/latex.png"));
         productos.add(new Producto(
                 getString(R.string.producto_tornillos),
                 getString(R.string.categoria_fijaciones),
                 3200,
-                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/tornillos.png"));
+                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/099d52dfc848f29acce941013ed8bb8c60ebeb07/frontend/public/img/productos/tornillos.png"));
         productos.add(new Producto(
                 getString(R.string.producto_griferia),
                 getString(R.string.categoria_sanitarios),
                 41000,
-                "https://raw.githubusercontent.com/Genj32/TP_FerreteriaJSJ_GrupoJSJ/main/frontend/public/img/productos/griferia.png"));
+                "https://arcencohogareasy.vtexassets.com/arquivos/ids/427622-500-auto?v=639219806180500000&width=500&height=auto&aspect=true"));
     }
 
     private void mostrarProductos() {
@@ -295,7 +318,8 @@ public class MainActivity extends AppCompatActivity {
         tvPrecio.setTextColor(ContextCompat.getColor(this, R.color.rojo_principal));
         tvPrecio.setTypeface(null, android.graphics.Typeface.BOLD);
 
-        Button btnAgregar = new Button(this);
+        MaterialButton btnAgregar = new MaterialButton(this);
+        btnAgregar.setCornerRadius(getResources().getDimensionPixelSize(R.dimen.radio_boton));
         btnAgregar.setText(R.string.btn_agregar);
         btnAgregar.setTextColor(ContextCompat.getColor(this, R.color.blanco));
         btnAgregar.setBackgroundTintList(ColorStateList.valueOf(

@@ -47,6 +47,8 @@
 
     <EditText
         android:id="@+id/etEmailRegistro"
+        android:textColor="@color/texto_principal"
+        android:textColorHint="@color/texto_secundario"
         android:layout_width="0dp"
         android:layout_height="@dimen/auth_input_height"
         android:layout_marginHorizontal="@dimen/padding_screen"
@@ -61,6 +63,8 @@
 
     <EditText
         android:id="@+id/etPasswordRegistro"
+        android:textColor="@color/texto_principal"
+        android:textColorHint="@color/texto_secundario"
         android:layout_width="0dp"
         android:layout_height="@dimen/auth_input_height"
         android:layout_marginHorizontal="@dimen/padding_screen"
@@ -75,6 +79,8 @@
 
     <EditText
         android:id="@+id/etConfirmPasswordRegistro"
+        android:textColor="@color/texto_principal"
+        android:textColorHint="@color/texto_secundario"
         android:layout_width="0dp"
         android:layout_height="@dimen/auth_input_height"
         android:layout_marginHorizontal="@dimen/padding_screen"

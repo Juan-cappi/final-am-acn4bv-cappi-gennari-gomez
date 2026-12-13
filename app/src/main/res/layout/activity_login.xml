@@ -15,7 +15,7 @@
         android:layout_width="@dimen/auth_logo_size"
         android:layout_height="@dimen/auth_logo_size"
         android:layout_marginTop="@dimen/margin_auth_top"
-        android:src="@mipmap/ic_launcher"
+        android:src="@drawable/logo"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -48,6 +48,8 @@
     <!-- Input de Correo -->
     <EditText
         android:id="@+id/etEmail"
+        android:textColor="@color/texto_principal"
+        android:textColorHint="@color/texto_secundario"
         android:layout_width="0dp"
         android:layout_height="@dimen/auth_input_height"
         android:layout_marginHorizontal="@dimen/padding_screen"
@@ -63,6 +65,8 @@
     <!-- Input de Contraseña -->
     <EditText
         android:id="@+id/etPassword"
+        android:textColor="@color/texto_principal"
+        android:textColorHint="@color/texto_secundario"
         android:layout_width="0dp"
         android:layout_height="@dimen/auth_input_height"
         android:layout_marginHorizontal="@dimen/padding_screen"

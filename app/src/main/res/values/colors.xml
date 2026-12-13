@@ -8,12 +8,13 @@
     <!-- Fondos -->
     <color name="fondo_pantalla">#FFFFFF</color>
     <color name="fondo_tarjeta">#FFFFFF</color>
-    <color name="fondo_gris_claro">#F5F5F5</color>
+    <color name="fondo_gris_claro">#E4E4E4</color>
 
     <!-- Textos -->
     <color name="texto_principal">#1A1A1A</color>
-    <color name="texto_secundario">#757575</color>
+    <color name="texto_secundario">#4A4A4A</color>
 
     <!-- Bordes -->
-    <color name="borde_gris">#E0E0E0</color>
+    <color name="borde_gris">#BDBDBD</color>
+    <color name="fondo_barra">#F0F0F0</color>
 </resources>

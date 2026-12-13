@@ -20,6 +20,7 @@
 
         <ImageView
             android:id="@+id/ivLogo"
+            android:layout_marginStart="@dimen/padding_screen"
             android:layout_width="@dimen/logo_size"
             android:layout_height="@dimen/logo_size"
             android:contentDescription="@string/desc_logo"
@@ -27,6 +28,7 @@
 
         <TextView
             android:id="@+id/tvTituloApp"
+            android:textColor="@color/negro"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/spacing_medium"
@@ -53,6 +55,8 @@
 
     <EditText
         android:id="@+id/etBuscar"
+        android:textColor="@color/texto_principal"
+        android:textColorHint="@color/texto_secundario"
         android:layout_width="0dp"
         android:layout_height="@dimen/search_bar_height"
         android:layout_marginStart="@dimen/padding_screen"
@@ -71,9 +75,11 @@
         android:id="@+id/hsvCategorias"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/padding_screen"
-        android:layout_marginTop="@dimen/margin_categorias_top"
-        android:paddingStart="@dimen/padding_screen"
+        android:layout_marginHorizontal="@dimen/padding_screen"
+        android:layout_marginTop="@dimen/padding_screen"
+        android:background="@drawable/fondo_barra_categorias"
+        android:paddingHorizontal="@dimen/spacing_small"
+        android:paddingVertical="@dimen/spacing_medium"
         android:scrollbars="none"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
@@ -226,6 +232,7 @@
 
             <Button
                 android:id="@+id/btnLibrosApi"
+                android:textColor="@color/blanco"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/padding_screen"

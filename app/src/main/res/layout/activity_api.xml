@@ -8,6 +8,7 @@
 
     <Button
         android:id="@+id/btnConsultarApi"
+        android:textColor="@color/blanco"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/consultar_api_google_books"

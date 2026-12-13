@@ -109,9 +109,6 @@
     <string name="subtitulo_perfil">Cuenta activa</string>
     <string name="lbl_correo_perfil">Correo electrónico</string>
     <string name="lbl_estado_sesion">Sesión activa</string>
-<<<<<<< HEAD
-    <string name="btn_cerrar_sesion">Cerrar sesión</string>
-    <string name="toast_sesion_cerrada">Sesión cerrada correctamente</string>
     <string name="error_nombre_vacio">Ingresá tu nombre</string>
     <string name="error_direccion_vacia">Ingresá tu dirección</string>
     <string name="toast_cargar_datos_error">Error al cargar tus datos</string>
@@ -119,20 +116,9 @@
     <!-- FIRESTORE -->
     <string name="toast_pedido_guardado">Pedido registrado en la nube</string>
     <string name="toast_pedido_error">No se pudo guardar el pedido en la nube</string>
-    <string name="titulo_pedidos">Mis pedidos</string>
-    <string name="pedidos_error">No se pudieron cargar los pedidos</string>
-    <string name="total_pedido">Total: %s</string>
-    <string name="sin_pedidos">Todavía no hiciste pedidos</string>
-    <string name="toast_catalogo_firestore">Catálogo actualizado desde Firestore</string>
-    <string name="toast_datos_guardados">Datos guardados</string>
-    <string name="toast_datos_error">No se pudieron guardar los datos</string>
     <string name="toast_todas_categorias">Mostrando todas las categorías</string>
-    <string name="hint_nombre">Nombre</string>
-    <string name="hint_direccion">Dirección</string>
-=======
     <string name="hint_nombre">Nombre completo</string>
     <string name="hint_direccion">Dirección de envío</string>
->>>>>>> 666015ce8d5117321abc8c1c5fa961a77572684c
     <string name="btn_guardar_datos">Guardar datos</string>
     <string name="titulo_pedidos">Mis pedidos</string>
     <string name="btn_cerrar_sesion">Cerrar sesión</string>

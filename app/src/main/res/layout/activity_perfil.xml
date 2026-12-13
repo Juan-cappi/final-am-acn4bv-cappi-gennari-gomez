@@ -93,6 +93,8 @@
 
             <EditText
                 android:id="@+id/etNombrePerfil"
+                android:textColor="@color/texto_principal"
+                android:textColorHint="@color/texto_secundario"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/auth_input_height"
                 android:layout_marginTop="@dimen/spacing_medium"
@@ -103,6 +105,8 @@
 
             <EditText
                 android:id="@+id/etDireccionPerfil"
+                android:textColor="@color/texto_principal"
+                android:textColorHint="@color/texto_secundario"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/auth_input_height"
                 android:layout_marginTop="@dimen/spacing_medium"
