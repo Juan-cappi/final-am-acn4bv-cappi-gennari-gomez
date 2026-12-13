@@ -58,6 +58,8 @@
         android:id="@+id/btnVolverCatalogo"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_medium"
+        android:layout_marginBottom="@dimen/spacing_medium"
         android:minHeight="@dimen/boton_cantidad_size"
         android:text="@string/btn_volver_catalogo"
         android:textColor="@color/blanco"
