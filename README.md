@@ -1,33 +1,33 @@
 # JSJ Ferretería
 
 **Informe de la aplicación móvil Android (Java, Android Studio)**  
-*APLICACIONES MÓVILES • COMISIÓN ACN4BV • PARCIAL 2*
+*APLICACIONES MÓVILES • COMISIÓN ACN4BV • FINAL*
 
 | Dato | Detalle |
 |---|---|
 | **Materia** | Aplicaciones Móviles – Comisión ACN4BV |
 | **Profesor** | Sergio Medina |
 | **Integrantes** | Cappi, Juan Manuel · Gennari, Jonathan Marcelo · Gomez Pereyra, Santiago |
-| **Repositorio** | `parcial-2-am-acn4bv-cappi-gennari-gomez` |
+| **Repositorio** | `final-am-acn4bv-cappi-gennari-gomez` |
 | **Tecnologías** | Android (Java), Android Studio, Firebase Authentication, Firebase Firestore, Glide, Retrofit |
-| **Entrega** | Noviembre 2026 |
+| **Entrega** | Diciembre 2026 |
 
 ---
 
 ## 1. De qué trata la app
 
-**JSJ Ferretería** es una tienda online pensada para los clientes de una ferretería de barrio. Elegimos esta temática porque es un caso real, con productos que cualquiera conoce (martillos, cemento, pintura, tornillos) y un flujo de compra claro que nos permitía usar todo lo visto en la materia.
+**JSJ Ferretería** es una tienda online pensada para los clientes de una ferretería de barrio. Elegimos esta temática porque es un caso real, con productos que cualquiera conoce (martillos, cemento, pintura, tornillos) y un flujo de compra claro que nos permitió integrar todos los contenidos de la materia.
 
-En el Parcial 1 hicimos una sola pantalla: el catálogo. Para este Parcial 2 la app pasó a tener varias pantallas conectadas entre sí:
+La aplicación evolucionó desde un catálogo inicial en una sola pantalla hasta una versión **Final** completa y conectada a servicios en la nube:
 
 - Catálogo dinámico conectado a Cloud Firestore (con respaldo local), buscador en tiempo real y filtro por categoría.
-- Carrito compartido mediante patrón Singleton con cantidades, subtotales y total.
-- Pantalla de compra realizada.
-- Login y registro con Firebase Authentication.
-- Una pantalla de manuales y guías de bricolaje que consume la API pública de Open Library con Retrofit, accesible desde un botón del catálogo.
+- Formato de precios unificado en formato argentino (`$ 8.500,00`) en catálogo, carrito, comprobante de compra e historial de pedidos.
+- Carrito compartido mediante patrón Singleton con cantidades, subtotales, total y diseño alineado al mock.
+- Pantalla de compra realizada con comprobante del monto abonado.
+- Login, registro y recuperación de contraseña con Firebase Authentication.
+- Pantalla de perfil con correo del usuario, edición de datos personales con validación de campos vacíos, manejo de errores de carga, historial de pedidos en Firestore y cierre de sesión.
+- Pantalla de manuales y guías de bricolaje que consume la API pública de Open Library con Retrofit, accesible desde el catálogo.
 - Guardado del pedido en Firebase Firestore al pagar.
-- Pantalla de perfil con el correo del usuario logueado, datos personales e historial de pedidos y cierre de sesión.
-- Recuperación de contraseña desde el login (correo de restablecimiento de Firebase).
 
 ---
 
@@ -74,14 +74,14 @@ Es la pantalla inicial. Desde acá se llega al carrito, al login o al perfil (se
 
 ### 2.2 Carrito (`CarritoActivity`)
 
-Muestra los ítems acumulados en `Carrito.getInstance()` dentro de un `RecyclerView`.
+Muestra los ítems acumulados en `Carrito.getInstance()` dentro de un `RecyclerView` con diseño consistente con el mock.
 
 <img src="docs/mock-carrito.png" alt="Carrito con controles de cantidad, eliminar y total a pagar" width="260">
 
 *Figura 2. Carrito con controles de cantidad (+ / −), eliminar y total a pagar.*
 
 - Si se agrega un producto que ya estaba, se suma la cantidad en lugar de duplicar la tarjeta.
-- Los botones `+` y `−` cambian la cantidad (mínimo 1) y recalculan el subtotal y el total al instante.
+- Los botones `+` y `−` cambian la cantidad (mínimo 1) y recalculan el subtotal y el total al instante en formato argentino (`$ 0.000,00`).
 - Cada tarjeta tiene un botón **Eliminar**.
 - Al tocar **Pagar** se valida que el carrito no esté vacío; si lo está, aparece un `Toast` y no se avanza.
 - Si el carrito tiene productos, el pedido (usuario, productos con cantidad y subtotal, total y fecha) se registra en **Firebase Firestore**, en la colección `pedidos`. Recién cuando Firestore confirma el guardado, se vacía el carrito y se navega a la pantalla de compra realizada.
@@ -94,13 +94,13 @@ Muestra los ítems acumulados en `Carrito.getInstance()` dentro de un `RecyclerV
 
 *Figura 3. Confirmación de compra con el monto abonado.*
 
-Recibe por `Intent` el monto total (`total_pagado`) y lo muestra con dos decimales. El botón **Volver al catálogo** limpia el historial de pantallas (`FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK`) y regresa al catálogo con el carrito ya vacío.
+Recibe por `Intent` el monto total (`total_pagado`) y lo muestra formateado en pesos argentinos con dos decimales. El botón **Volver al catálogo** limpia el historial de pantallas (`FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK`) y regresa al catálogo con el carrito ya vacío.
 
 ---
 
 ### 2.4 Login y registro (`LoginActivity` y `RegistroActivity`)
 
-Se abren desde el ícono de usuario del catálogo. Usan **Firebase Authentication** con correo y contraseña.
+Se abren desde el ícono de usuario del catálogo. Usan **Firebase Authentication** con correo y contraseña, con todos sus estilos, colores y dimensiones centralizados en recursos XML.
 
 | <img src="docs/mock-login.png" alt="Inicio de sesión" width="240"> | <img src="docs/mock-register.png" alt="Registro de usuario" width="240"> |
 |:-------------------------------------------------------------------:| :---: |
@@ -121,7 +121,9 @@ Se abre al tocar el ícono de usuario del catálogo cuando ya hay una sesión in
 
 *Figura 6. Perfil del usuario.*
 
-- Muestra el correo electrónico de la cuenta de Firebase (`FirebaseAuth.getCurrentUser()`), permite guardar nombre y dirección en Firestore y consulta el historial de pedidos del usuario.
+- Muestra el correo electrónico de la cuenta de Firebase (`FirebaseAuth.getCurrentUser()`), permite editar y guardar **nombre** y **dirección** en Firestore y consulta el historial de pedidos del usuario.
+- **Validaciones y errores:** no permite guardar campos vacíos (muestra aviso con `setError` en el campo correspondiente) e informa con un `Toast` si falla la carga inicial de datos desde Firestore.
+- **Estilo unificado:** los campos de texto mantienen el mismo estilo visual que la pantalla de Login dentro de una tarjeta con borde (`fondo_tarjeta`).
 - El botón **Cerrar sesión** hace `signOut()`, avisa con un `Toast` y vuelve al catálogo.
 - El enlace **Volver al catálogo** cierra la pantalla.
 - Si por algún motivo no hay sesión, redirige a `LoginActivity`.
@@ -152,11 +154,11 @@ Se llega desde el botón **"Manuales y guías de bricolaje"** del catálogo. La 
 | `Producto.java` | Modelo del producto (nombre, categoría, precio, URL de imagen) |
 | `ItemCarrito.java` | Un producto con su cantidad; suma, resta (mínimo 1) y calcula el subtotal |
 | `Carrito.java` | Singleton (`getInstance()`) que mantiene el estado global del carrito: agrupa repetidos, calcula el total y vacía ítems (`vaciar()`) |
-| `CarritoActivity.java` | Arma el `RecyclerView`, muestra el total, valida el pago, registra el pedido en Firestore y vacía el carrito al confirmar |
+| `CarritoActivity.java` | Arma el `RecyclerView`, muestra el total en formato argentino, valida el pago, registra el pedido en Firestore y vacía el carrito al confirmar |
 | `CarritoAdapter.java` | Adaptador del `RecyclerView`: imágenes desde URL con Glide y eventos de `+`, `−` y Eliminar |
-| `CompraActivity.java` | Comprobante de compra y vuelta al catálogo |
+| `CompraActivity.java` | Comprobante de compra formateado y vuelta al catálogo |
 | `LoginActivity.java` | Inicio de sesión con Firebase y recuperación de contraseña |
-| `PerfilActivity.java` | Muestra el correo, datos personales e historial de pedidos desde Firestore y cierra la sesión |
+| `PerfilActivity.java` | Muestra el correo, valida y guarda datos personales en Firestore, maneja errores de carga, lista pedidos y cierra la sesión |
 | `RegistroActivity.java` | Alta de usuarios con validaciones y Firebase |
 | `ApiActivity.java` | Consulta la API de Open Library con Retrofit y muestra el resultado |
 | `GoogleBooksApi.java` | Interfaz de Retrofit con el pedido `GET search.json` |
@@ -167,7 +169,7 @@ Se llega desde el botón **"Manuales y guías de bricolaje"** del catálogo. La 
 
 ## 4. Librerías
 
-- **Firebase Authentication:** registro e inicio de sesión (proyecto `jsj-ferreteria`, configurado con `google-services.json`).
+- **Firebase Authentication:** registro, inicio de sesión y recuperación de contraseña (proyecto `jsj-ferreteria`, configurado con `google-services.json`).
 - **Firebase Firestore:** lee el catálogo de la colección `productos`, guarda los pedidos en `pedidos` y almacena datos de perfil en `usuarios`.
 - **Retrofit `2.9.0` con conversor Gson:** consulta la API de Open Library en `ApiActivity`.
 - **Glide `4.16.0`:** carga desde URL las imágenes de los productos en el catálogo y en el carrito (con placeholder y fallback) y la portada de los libros en `ApiActivity`.
@@ -177,15 +179,13 @@ Se llega desde el botón **"Manuales y guías de bricolaje"** del catálogo. La 
 
 ## 5. Diseño y recursos
 
-Usamos una paleta roja, negra y blanca, parecida a la de las ferreterías, y dejamos todo centralizado en `res/values/`:
+Usamos una paleta roja, negra y blanca, parecida a la de las ferreterías, y dejamos todo centralizado en `res/values/` (evitando valores hardcodeados en los layouts como `activity_login.xml`, `activity_main.xml` y `activity_perfil.xml`):
 
 | Archivo | Contenido |
 |---|---|
-| `colors.xml` | `rojo_principal` `#C8102E` (botones y precios), `negro` `#1A1A1A` (títulos), `blanco` `#FFFFFF`, `fondo_gris_claro` `#F5F5F5` (tarjetas e inputs), `texto_secundario` `#757575` (categorías) |
-| `strings.xml` | Todos los textos: nombres de productos, categorías, formularios, mensajes `Toast` y formato de precios |
+| `colors.xml` | `rojo_principal` `#C8102E` (botones y precios), `negro` `#1A1A1A` (títulos), `blanco` `#FFFFFF`, `fondo_gris_claro` `#F5F5F5` (inputs), `texto_secundario` `#757575` (categorías) |
+| `strings.xml` | Todos los textos: nombres de productos, categorías, formularios, validaciones, mensajes `Toast` y formato de precios |
 | `dimens.xml` | Márgenes, paddings, tamaños de íconos e imágenes, botones de cantidad y tamaños de texto |
-
-Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas de login y registro con el mismo estilo del catálogo.
 
 ---
 
@@ -199,7 +199,7 @@ Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas d
 | Informe por pantalla con flujo de uso y mock | Sección 2 de este informe |
 | `ConstraintLayout` | Layouts de las pantallas principales |
 | `LinearLayout` vertical y horizontal | Encabezado (horizontal), lista de productos (vertical) y tarjetas |
-| `Button` | "Agregar", "Pagar", "Ingresar", "Registrarse", "Volver al catálogo" |
+| `Button` | "Agregar", "Pagar", "Ingresar", "Registrarse", "Guardar datos", "Cerrar sesión", "Volver al catálogo" |
 | `TextView` | Títulos, nombres, categorías, precios y totales |
 | Contenido real con imágenes | Productos con nombre y precio reales, con foto e íconos de categoría |
 | Al menos un evento | `setOnClickListener` en botones e íconos y `TextWatcher` en el buscador |
@@ -211,7 +211,7 @@ Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas d
 | Punto | Dónde |
 |---|---|
 | Colores, strings y dimens organizados | `colors.xml`, `strings.xml`, `dimens.xml` |
-| Más interacciones | Buscador en vivo, filtro por categoría con deselección, `+/−/eliminar`, validación de carrito vacío |
+| Más interacciones | Buscador en vivo, filtro por categoría con deselección, `+/−/eliminar`, validación de carrito vacío y de perfil |
 | Pasaje de datos y uso de extras | Patrón Singleton (`Carrito.getInstance()`) e `Intent` con `total_pagado` |
 | Imágenes con una biblioteca | Glide (productos en catálogo y carrito, y portadas en Manuales) |
 | Imágenes desde una URL | `MainActivity`, `CarritoAdapter` y `ApiActivity` cargan imágenes remotas desde URL con Glide |
@@ -226,13 +226,11 @@ Respecto al Parcial 1 mejoramos el diseño del carrito y sumamos las pantallas d
 
 | Funcionalidad | Estado |
 |---|---|
-| Catálogo dinámico desde Firestore con imágenes y botón "Agregar" | Implementado |
-| Buscador por nombre y categoría | Implementado |
-| Filtro desde el carrusel de categorías | Implementado |
+| Catálogo dinámico desde Firestore con imágenes desde URL y botón "Agregar" | Implementado |
+| Buscador por nombre y categoría + filtro desde carrusel | Implementado |
 | Carrito compartido (Singleton) con `RecyclerView`, cantidades, subtotales y eliminar | Implementado |
-| Validación de carrito vacío y compra realizada | Implementado |
-| Login, registro, recuperación de contraseña y perfil con Firebase | Implementado |
-| Pedido guardado en Firestore al pagar | Implementado |
-| Consumo de API (Open Library) con Retrofit y acceso desde el catálogo | Implementado |
-| Imagen desde URL con Glide (portada del libro en Manuales) | Implementado |
-| Imágenes de los productos del catálogo desde URL | Implementado |
+| Formato de precios argentino unificado en toda la app | Implementado |
+| Validación de carrito vacío, guardado de pedido en Firestore y comprobante de compra | Implementado |
+| Login, registro y recuperación de contraseña con Firebase Authentication | Implementado |
+| Perfil con validación de campos, manejo de errores, datos personales e historial de pedidos | Implementado |
+| Consumo de API (Open Library) con Retrofit y portadas con Glide | Implementado |
