@@ -41,4 +41,8 @@
         <dimen name="alto_portada">200dp</dimen>
         <dimen name="texto_resultado_api">14sp</dimen>
         <dimen name="radio_boton">14dp</dimen>
+        <dimen name="borde_boton">2dp</dimen>
+        <dimen name="contador_size">18dp</dimen>
+        <dimen name="texto_contador">10sp</dimen>
+        <dimen name="detalle_imagen_alto">260dp</dimen>
 </resources>

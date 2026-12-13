@@ -15,6 +15,10 @@ public class Producto implements Serializable {
         this.imagenUrl = imagenUrl;
     }
 
+    public static String formatearPrecio(double valor) {
+        return String.format(new java.util.Locale("es", "AR"), "$ %,.2f", valor);
+    }
+
     public String getNombre() {
         return nombre;
     }

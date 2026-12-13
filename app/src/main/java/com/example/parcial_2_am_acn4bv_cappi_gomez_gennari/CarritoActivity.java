@@ -2,6 +2,7 @@ package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -49,6 +50,9 @@ public class CarritoActivity extends AppCompatActivity {
         RecyclerView rvCarrito = findViewById(R.id.rvCarrito);
         rvCarrito.setLayoutManager(new LinearLayoutManager(this));
         rvCarrito.setAdapter(new CarritoAdapter(miCarrito.listaItems, this::actualizarTotal));
+
+        // Cierra el carrito y vuelve al catálogo sin vaciarlo
+        findViewById(R.id.btnSeguirComprando).setOnClickListener(v -> finish());
 
         btnPagar = findViewById(R.id.btnPagar);
         btnPagar.setOnClickListener(v -> {
@@ -104,6 +108,9 @@ public class CarritoActivity extends AppCompatActivity {
     }
 
     private void actualizarTotal() {
-        totalPagar.setText(getString(R.string.total_a_pagar, miCarrito.calcularTotal()));
+        totalPagar.setText(getString(R.string.total_a_pagar,
+                Producto.formatearPrecio(miCarrito.calcularTotal())));
+        findViewById(R.id.tvCarritoVacio).setVisibility(
+                miCarrito.listaItems.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

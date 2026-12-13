@@ -35,6 +35,20 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvTituloCarrito" />
 
+    <TextView
+        android:id="@+id/tvCarritoVacio"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/mensaje_carrito_vacio"
+        android:textColor="@color/texto_secundario"
+        android:textSize="@dimen/text_size_subtitle"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/rvCarrito"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/rvCarrito" />
+
     <View
         android:id="@+id/divisorCarrito"
         android:layout_width="0dp"
@@ -70,6 +84,22 @@
         android:text="@string/btn_pagar"
         android:textColor="@color/blanco"
         app:backgroundTint="@color/rojo_principal"
+        app:layout_constraintBottom_toTopOf="@id/btnSeguirComprando"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnSeguirComprando"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/spacing_medium"
+        android:layout_marginBottom="@dimen/spacing_medium"
+        android:minHeight="@dimen/boton_cantidad_size"
+        android:text="@string/btn_volver_catalogo"
+        android:textColor="@color/rojo_principal"
+        app:backgroundTint="@color/blanco"
+        app:strokeColor="@color/rojo_principal"
+        app:strokeWidth="@dimen/borde_boton"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

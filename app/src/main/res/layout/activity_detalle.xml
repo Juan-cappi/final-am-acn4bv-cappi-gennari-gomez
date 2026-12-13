@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="@dimen/spacing_large">
+
+        <ImageView
+            android:id="@+id/ivDetalleFoto"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/detalle_imagen_alto"
+            android:layout_marginTop="@dimen/padding_screen"
+            android:contentDescription="@string/desc_foto_producto"
+            android:scaleType="fitCenter"
+            android:layout_marginHorizontal="@dimen/padding_screen"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvDetalleNombre"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:textColor="@color/negro"
+            android:textSize="@dimen/text_size_auth_title"
+            android:textStyle="bold"
+            android:layout_marginHorizontal="@dimen/padding_screen"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivDetalleFoto" />
+
+        <TextView
+            android:id="@+id/tvDetalleCategoria"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:textColor="@color/texto_secundario"
+            android:textSize="@dimen/text_size_product_name"
+            android:layout_marginHorizontal="@dimen/padding_screen"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvDetalleNombre" />
+
+        <TextView
+            android:id="@+id/tvDetallePrecio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_medium"
+            android:textColor="@color/rojo_principal"
+            android:textSize="@dimen/text_size_auth_title"
+            android:textStyle="bold"
+            android:layout_marginHorizontal="@dimen/padding_screen"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvDetalleCategoria" />
+
+        <Button
+            android:id="@+id/btnDetalleAgregar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_large"
+            android:text="@string/btn_agregar_carrito"
+            android:textColor="@color/blanco"
+            app:backgroundTint="@color/rojo_principal"
+            android:layout_marginHorizontal="@dimen/padding_screen"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvDetallePrecio" />
+
+        <Button
+            android:id="@+id/btnDetalleVolver"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_small"
+            android:text="@string/btn_volver_catalogo"
+            android:textColor="@color/rojo_principal"
+            app:backgroundTint="@color/blanco"
+            app:strokeColor="@color/rojo_principal"
+            app:strokeWidth="@dimen/borde_boton"
+            android:layout_marginHorizontal="@dimen/padding_screen"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnDetalleAgregar" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

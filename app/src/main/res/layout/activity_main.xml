@@ -37,12 +37,29 @@
             android:textSize="@dimen/text_size_title"
             android:textStyle="bold" />
 
-        <ImageView
-            android:id="@+id/ivCarrito"
-            android:layout_width="@dimen/icon_size_header"
-            android:layout_height="@dimen/icon_size_header"
-            android:contentDescription="@string/desc_carrito"
-            app:srcCompat="@drawable/ic_shopping_cart" />
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/ivCarrito"
+                android:layout_width="@dimen/icon_size_header"
+                android:layout_height="@dimen/icon_size_header"
+                android:contentDescription="@string/desc_carrito"
+                app:srcCompat="@drawable/ic_shopping_cart" />
+
+            <TextView
+                android:id="@+id/tvContadorCarrito"
+                android:layout_width="@dimen/contador_size"
+                android:layout_height="@dimen/contador_size"
+                android:layout_gravity="top|end"
+                android:background="@drawable/fondo_contador"
+                android:gravity="center"
+                android:textColor="@color/blanco"
+                android:textSize="@dimen/texto_contador"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <ImageView
             android:id="@+id/ivUsuario"

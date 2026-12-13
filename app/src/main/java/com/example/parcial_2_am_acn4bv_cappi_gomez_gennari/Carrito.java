@@ -37,6 +37,14 @@ public class Carrito implements Serializable {
         return total;
     }
 
+    public int cantidadTotal() {
+        int cantidad = 0;
+        for (ItemCarrito item : listaItems) {
+            cantidad = cantidad + item.getCantidad();
+        }
+        return cantidad;
+    }
+
     public void vaciarCarrito() {
         listaItems.clear();
     }

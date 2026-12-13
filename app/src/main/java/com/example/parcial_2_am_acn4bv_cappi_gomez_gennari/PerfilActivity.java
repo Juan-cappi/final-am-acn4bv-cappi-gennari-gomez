@@ -23,6 +23,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -132,9 +133,15 @@ public class PerfilActivity extends AppCompatActivity {
                         return;
                     }
 
-                    // Ordena por fecha, el más nuevo primero
-                    Collections.sort(pedidos, (a, b) ->
-                            b.getDate("fecha").compareTo(a.getDate("fecha")));
+                    // Ordena por fecha, el más nuevo primero (los que no tienen fecha van al final)
+                    Collections.sort(pedidos, (a, b) -> {
+                        Date fechaA = a.getDate("fecha");
+                        Date fechaB = b.getDate("fecha");
+                        if (fechaA == null && fechaB == null) return 0;
+                        if (fechaA == null) return 1;
+                        if (fechaB == null) return -1;
+                        return fechaB.compareTo(fechaA);
+                    });
 
                     for (DocumentSnapshot pedido : pedidos) {
                         llPedidos.addView(crearTexto(describirPedido(pedido)));
@@ -168,7 +175,8 @@ public class PerfilActivity extends AppCompatActivity {
     // Arma el texto de un pedido: fecha, productos y total
     private String describirPedido(DocumentSnapshot pedido) {
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("es", "AR"));
-        StringBuilder detalle = new StringBuilder(formato.format(pedido.getDate("fecha")));
+        Date fecha = pedido.getDate("fecha");
+        StringBuilder detalle = new StringBuilder(fecha != null ? formato.format(fecha) : "-");
 
         List<?> items = (List<?>) pedido.get("items");
         if (items != null) {

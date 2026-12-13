@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.TypedValue;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
@@ -104,6 +105,19 @@ public class MainActivity extends AppCompatActivity {
         pintarCategorias();
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        actualizarContador();
+    }
+
+    private void actualizarContador() {
+        TextView tvContador = findViewById(R.id.tvContadorCarrito);
+        int cantidad = miCarrito.cantidadTotal();
+        tvContador.setText(String.valueOf(cantidad));
+        tvContador.setVisibility(cantidad > 0 ? View.VISIBLE : View.GONE);
+    }
+
     private void configurarCategoria(int viewId, String categoria) {
         LinearLayout llCategoria = findViewById(viewId);
         llCategoria.setOnClickListener(v -> {
@@ -112,7 +126,7 @@ public class MainActivity extends AppCompatActivity {
                 etBuscar.setText("");
                 pintarCategorias();
                 filtrarProductos("");
-                Toast.makeText(this, "Mostrando todas las categorías", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.toast_todas_categorias, Toast.LENGTH_SHORT).show();
             } else {
                 categoriaSeleccionada = categoria;
                 etBuscar.setText("");
@@ -327,6 +341,7 @@ public class MainActivity extends AppCompatActivity {
 
         btnAgregar.setOnClickListener(v -> {
             miCarrito.agregarProducto(p);
+            actualizarContador();
             Toast.makeText(this, getString(R.string.toast_producto_agregado, p.getNombre()), Toast.LENGTH_SHORT).show();
         });
 
@@ -337,6 +352,13 @@ public class MainActivity extends AppCompatActivity {
 
         tarjeta.addView(imageView);
         tarjeta.addView(contenedorTextos);
+
+        // Al tocar la tarjeta se abre el detalle y se le envía el producto
+        tarjeta.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, DetalleActivity.class);
+            intent.putExtra(DetalleActivity.EXTRA_PRODUCTO, p);
+            startActivity(intent);
+        });
 
         return tarjeta;
     }
