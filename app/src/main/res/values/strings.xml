@@ -51,7 +51,7 @@
     <!-- PANTALLA CARRITO -->
     <string name="titulo_carrito">Tu carrito</string>
     <string name="btn_pagar">Pagar</string>
-    <string name="total_a_pagar">Total a pagar: %s</string>
+    <string name="total_a_pagar">Total a pagar: $ %1$,.2f</string>
     <string name="correo_electr_nico">Correo electrónico</string>
     <string name="contrase_a">Contraseña</string>
     <string name="ingresa_tu_cuenta">Ingresa tu cuenta</string>
@@ -61,10 +61,11 @@
     <string name="no_tenes_cuenta">¿No tenes cuenta?</string>
     <string name="registrate">Registrate</string>
     <string name="toast_carrito_vacio">El carrito esta vacio</string>
-    <string name="monto_pagado">Total pagado: %s</string>
+    <string name="monto_pagado">Total pagado: %1$s</string>
     <string name="error_campos_vacios">Por favor, complete todos los campos</string>
     <string name="login_exitoso">Bienvenido, %s!</string>
     <string name="error_login">Error al iniciar sesión: %s</string>
+    <string name="toast_login_requerido">Iniciá sesión para finalizar tu compra</string>
 
     <string name="error_password_corta">La contraseña debe tener al menos 6 caracteres</string>
     <string name="error_passwords_no_coinciden">Las contraseñas no coinciden</string>
@@ -89,7 +90,6 @@
     <string name="api_error">Error al consultar la API.</string>
     <string name="api_sin_resultados">No se encontraron resultados.</string>
     <string name="btn_libros_api">Manuales y guias de bricolaje </string>
-    <string name="desc_portada">Portada del primer manual</string>
 
     <!-- VALIDACIONES AUTH -->
     <string name="error_email_vacio">Ingresá tu correo electrónico</string>
@@ -101,14 +101,15 @@
     <string name="error_firebase_usuario_no_existe">No existe una cuenta con ese correo</string>
     <string name="error_firebase_email_en_uso">Ese correo ya está registrado</string>
     <string name="error_firebase_red">Sin conexión a internet. Revisá tu red</string>
-    <string name="reset_password_enviado">Te enviamos un correo a %1$s para restablecer tu contraseña</string>
+    <string name="reset_password_enviado">Te enviamos un correo de recuperación a %1$s</string>
     <string name="error_reset_password">No se pudo enviar el correo: %1$s</string>
 
     <!-- PERFIL -->
     <string name="titulo_perfil">Mi Perfil</string>
-    <string name="subtitulo_perfil">Datos de tu cuenta</string>
+    <string name="subtitulo_perfil">Cuenta activa</string>
     <string name="lbl_correo_perfil">Correo electrónico</string>
     <string name="lbl_estado_sesion">Sesión activa</string>
+<<<<<<< HEAD
     <string name="btn_cerrar_sesion">Cerrar sesión</string>
     <string name="toast_sesion_cerrada">Sesión cerrada correctamente</string>
     <string name="error_nombre_vacio">Ingresá tu nombre</string>
@@ -128,6 +129,24 @@
     <string name="toast_todas_categorias">Mostrando todas las categorías</string>
     <string name="hint_nombre">Nombre</string>
     <string name="hint_direccion">Dirección</string>
+=======
+    <string name="hint_nombre">Nombre completo</string>
+    <string name="hint_direccion">Dirección de envío</string>
+>>>>>>> 666015ce8d5117321abc8c1c5fa961a77572684c
     <string name="btn_guardar_datos">Guardar datos</string>
+    <string name="titulo_pedidos">Mis pedidos</string>
+    <string name="btn_cerrar_sesion">Cerrar sesión</string>
+    <string name="toast_sesion_cerrada">Sesión cerrada</string>
+    <string name="desc_portada">Portada del primer manual</string>
+    <string name="toast_datos_guardados">Datos guardados correctamente</string>
+    <string name="toast_datos_error">Error al guardar los datos</string>
+    <string name="sin_pedidos">Todavía no realizaste ningún pedido</string>
+    <string name="pedidos_error">No se pudo cargar el historial de pedidos</string>
+    <string name="total_pedido">Total: %1$s</string>
 
+    <!-- CATALOGO Y CARRITO FIRESTORE -->
+    <string name="toast_catalogo_firestore">Catálogo actualizado desde Firestore</string>
+    <string name="toast_catalogo_firestore_error">No se pudo actualizar el catálogo. Mostrando productos locales</string>
+    <string name="sin_productos_busqueda">No se encontraron productos</string>
+    <string name="error_guardar_pedido">No se pudo registrar el pedido. Revisá tu conexión e intentá de nuevo</string>
 </resources>
