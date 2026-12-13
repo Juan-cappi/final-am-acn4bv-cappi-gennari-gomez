@@ -111,6 +111,9 @@
     <string name="lbl_estado_sesion">Sesión activa</string>
     <string name="btn_cerrar_sesion">Cerrar sesión</string>
     <string name="toast_sesion_cerrada">Sesión cerrada correctamente</string>
+    <string name="error_nombre_vacio">Ingresá tu nombre</string>
+    <string name="error_direccion_vacia">Ingresá tu dirección</string>
+    <string name="toast_cargar_datos_error">Error al cargar tus datos</string>
 
     <!-- FIRESTORE -->
     <string name="toast_pedido_guardado">Pedido registrado en la nube</string>

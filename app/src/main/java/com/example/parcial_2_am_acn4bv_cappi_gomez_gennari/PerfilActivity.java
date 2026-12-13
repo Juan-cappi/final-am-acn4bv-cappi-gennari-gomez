@@ -2,30 +2,31 @@ package com.example.parcial_2_am_acn4bv_cappi_gomez_gennari;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
-import android.widget.EditText;
-import com.google.firebase.firestore.FirebaseFirestore;
-import java.util.HashMap;
-import android.util.Log;
-import android.widget.LinearLayout;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
-import java.text.SimpleDateFormat;
 import java.util.Locale;
 import java.util.Map;
-
-
 
 public class PerfilActivity extends AppCompatActivity {
 
@@ -70,9 +71,23 @@ public class PerfilActivity extends AppCompatActivity {
         Button btnGuardar = findViewById(R.id.btnGuardarDatos);
 
         btnGuardar.setOnClickListener(v -> {
+            String nombre = etNombre.getText().toString().trim();
+            String direccion = etDireccion.getText().toString().trim();
+
+            if (nombre.isEmpty()) {
+                etNombre.setError(getString(R.string.error_nombre_vacio));
+                etNombre.requestFocus();
+                return;
+            }
+            if (direccion.isEmpty()) {
+                etDireccion.setError(getString(R.string.error_direccion_vacia));
+                etDireccion.requestFocus();
+                return;
+            }
+
             HashMap<String, Object> datos = new HashMap<>();
-            datos.put("nombre", etNombre.getText().toString().trim());
-            datos.put("direccion", etDireccion.getText().toString().trim());
+            datos.put("nombre", nombre);
+            datos.put("direccion", direccion);
 
             FirebaseFirestore.getInstance()
                     .collection("usuarios")
@@ -93,10 +108,15 @@ public class PerfilActivity extends AppCompatActivity {
                         etNombre.setText(documento.getString("nombre"));
                         etDireccion.setText(documento.getString("direccion"));
                     }
+                })
+                .addOnFailureListener(e -> {
+                    Log.e("PerfilActivity", "Error al cargar datos del usuario", e);
+                    Toast.makeText(this, R.string.toast_cargar_datos_error, Toast.LENGTH_SHORT).show();
                 });
 
         cargarPedidos(usuarioActual.getEmail());
     }
+
     private void cargarPedidos(String email) {
         LinearLayout llPedidos = findViewById(R.id.llPedidos);
 
@@ -125,6 +145,7 @@ public class PerfilActivity extends AppCompatActivity {
                     llPedidos.addView(crearTexto(getString(R.string.pedidos_error)));
                 });
     }
+
     // Fabrica una tarjeta con el texto que recibe
     private TextView crearTexto(String contenido) {
         TextView texto = new TextView(this);
@@ -149,9 +170,10 @@ public class PerfilActivity extends AppCompatActivity {
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("es", "AR"));
         StringBuilder detalle = new StringBuilder(formato.format(pedido.getDate("fecha")));
 
-        List<Map<String, Object>> items = (List<Map<String, Object>>) pedido.get("items");
+        List<?> items = (List<?>) pedido.get("items");
         if (items != null) {
-            for (Map<String, Object> item : items) {
+            for (Object obj : items) {
+                Map<?, ?> item = (Map<?, ?>) obj;
                 detalle.append("\n")
                         .append(item.get("cantidad"))
                         .append(" x ")
